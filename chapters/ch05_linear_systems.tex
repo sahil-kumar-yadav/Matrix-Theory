@@ -1,0 +1,95 @@
+\chapter{Systems of Linear Equations}
+\label{ch:systems}
+
+\section{Matrix form \texorpdfstring{$A\mathbf{x}=\mathbf{b}$}{Ax = b}}
+
+\paragraph{What is it?}
+A system of $m$ linear equations in $n$ unknowns,
+$a_{i1}x_1+\cdots+a_{in}x_n=b_i$ ($i=1,\dots,m$), written as
+$A\vv x=\vv b$ with $A=[a_{ij}]$ ($m\times n$), $\vv x\in\R^n$, $\vv b\in\R^m$.
+It is \emph{homogeneous} if $\vv b=\zero$, otherwise non-homogeneous.
+It is \emph{consistent} if it has at least one solution.
+
+\paragraph{What does it mean?}
+By the column view (Section~1.2), $A\vv x=x_1\vv a_1+\cdots+x_n\vv a_n$. So the
+system asks: \emph{can $\vv b$ be built as a linear combination of the columns
+of $A$, and with which coefficients?} The row picture is the other view: each
+equation is a line/plane/hyperplane, and solutions are their common intersection.
+
+\section{Consistency}
+
+\begin{theorem}[Consistency]\label{thm:consistent}
+$A\vv x=\vv b$ is consistent $\iff$ $\vv b$ is a linear combination of the columns
+of $A$ $\iff$ $\rank[A\mid\vv b]=\rank A$.
+\end{theorem}
+\begin{proof}
+The first equivalence is the column view: a solution $\vv x$ \emph{is} a set of
+coefficients. For the second, row-reduce $[A\mid\vv b]$; the pivots in the first
+$n$ columns are exactly those of $A$. An extra pivot appears in the last column
+precisely when some row becomes $(0\ \cdots\ 0\mid c)$ with $c\ne0$, i.e.\ the
+equation $0=c$, which is impossible. So no extra pivot $\iff$ consistent
+$\iff\rank[A\mid\vv b]=\rank A$.
+\end{proof}
+
+\section{Structure of the solutions}
+
+\begin{theorem}[General solution]
+If $A\vv x_p=\vv b$, then every solution of $A\vv x=\vv b$ is $\vv x=\vv x_p+\vv z$
+with $A\vv z=\zero$, and every such $\vv x$ is a solution.
+\end{theorem}
+\begin{proof}
+If $A\vv x=\vv b$ then $A(\vv x-\vv x_p)=\vv b-\vv b=\zero$, so $\vv z=\vv x-\vv x_p$
+solves the homogeneous system. Conversely $A(\vv x_p+\vv z)=\vv b+\zero=\vv b$.
+\end{proof}
+
+The homogeneous system always has the solution $\vv x=\zero$ (the trivial one),
+so it is always consistent. If the system is consistent, the number of solutions
+is therefore decided by the homogeneous part alone (with $r=\rank A$):
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Case & Condition & Solutions \\
+\midrule
+Inconsistent & $\rank[A\mid\vv b]>r$ & none \\
+Consistent, $r=n$ & no free variables & exactly one \\
+Consistent, $r<n$ & $n-r$ free variables & infinitely many \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Method.}
+(1) Row-reduce $[A\mid\vv b]$ to echelon form. (2) If a row $(0\cdots0\mid c)$ with
+$c\ne0$ appears, stop: inconsistent. (3) Otherwise give each free column a
+parameter and solve for the pivot variables from the bottom row upward
+(back substitution). (4) Write the answer as $\vv x_p+t_1\vv z_1+\cdots$.
+
+\begin{example}
+Take $B$ from Example~\ref{ex:B} and $\vv b=(3,7,4)$ (this is $\vv b_1+\vv b_2$,
+so consistent by Theorem~\ref{thm:consistent}). Reducing $[B\mid\vv b]$ with
+$R_2-2R_1$, $R_3-R_1$, $R_3-R_2$ gives rows
+$(1,2,1\mid3)$, $(0,1,1\mid1)$, $(0,0,0\mid0)$. Let $x_3=t$: $x_2=1-t$,
+$x_1=3-2(1-t)-t=1+t$. Hence
+\[
+\vv x=\colvec{1\\1\\0}+t\colvec{1\\-1\\1}.
+\]
+The particular solution is $(1,1,0)$ and $(1,-1,1)$ spans the homogeneous
+solutions found in Example~\ref{ex:B}. Check $t=1$: $2\vv b_1+0\vv b_2+1\vv b_3=(3,7,4)$. \checkmark
+
+For $\vv b=(3,7,5)$ the same steps give last row $(0,0,0\mid1)$, i.e.\ $0=1$:
+inconsistent, because $(3,7,5)$ is not a combination of the columns.
+\end{example}
+
+\begin{misconception}
+\begin{itemize}
+\item ``More unknowns than equations'' does not guarantee a solution: it only
+guarantees that \emph{if} one exists, there are infinitely many.
+\item The row picture (intersecting hyperplanes) and column picture
+(combination of columns) describe the same system; use whichever is easier.
+\end{itemize}
+\end{misconception}
+
+\begin{keyresult}
+$A\vv x=\vv b$ is solvable iff $\vv b$ is a combination of the columns of $A$; all solutions
+are $\vv x_p+(\text{solutions of }A\vv x=\zero)$.
+\end{keyresult}

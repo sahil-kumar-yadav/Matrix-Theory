@@ -1,0 +1,59 @@
+\chapter*{How to Read These Notes}
+\addcontentsline{toc}{chapter}{How to Read These Notes}
+
+These notes aim to \emph{teach} Matrix Theory, not just list formulas.
+Every topic tries to answer five questions:
+
+\begin{enumerate}
+\item \textbf{What is it?} A simple but mathematically complete definition.
+\item \textbf{Why does it exist?} The problem or need that created the concept.
+\item \textbf{What does it mean?} The intuition behind it.
+\item \textbf{What does it do?} Its purpose and significance.
+\item \textbf{How does it work?} The mechanism, properties and applications.
+\end{enumerate}
+
+Each topic is a \verb|\section| built from the following run-in headings, using
+only those that help understanding (see \verb|templates/concept_template.tex|):
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Heading & Content \\
+\midrule
+What is it? & definition, with all conditions stated \\
+Why do we need it? & the problem that forces the concept \\
+What does it mean? & intuition \\
+Notation & every symbol explained \\
+How does it work? & step-by-step mechanism, with justification \\
+Properties & each with the reason it holds \\
+Examples & simple first, then harder; reasoning explained \\
+Geometry / real world & how to picture it, where it appears \\
+Connections & links to earlier and later topics \\
+Common misunderstandings & look-alike concepts, typical errors \\
+When do we use it? & how to recognise a situation that needs it \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A reader who has not met a concept before should be able to understand it,
+see why it is needed, and use it from its section alone.
+
+\section*{Notation}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$A$ is $m\times n$ & $m$ rows, $n$ columns; $A$ maps $\R^n\to\R^m$ \\
+$\vv v,\ \zero$ & vector, zero vector \\
+$r=\rank(A)$ & number of pivots of $A$ \\
+$\Col(A)\subseteq\R^m$ & column space \\
+$\Col(A\T)\subseteq\R^n$ & row space \\
+$\Nul(A)\subseteq\R^n$ & null space (kernel) \\
+$\Nul(A\T)\subseteq\R^m$ & left null space \\
+$A\T$ & transpose of $A$ \\
+\bottomrule
+\end{tabular}
+\end{center}

@@ -1,0 +1,63 @@
+% =====================================================================
+%  preamble.tex  --  packages, environments and notation for the notes
+% =====================================================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.2}
+
+% ---------- Notation --------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\vv}[1]{\mathbf{#1}}          % vectors are bold lowercase
+\newcommand{\zero}{\mathbf{0}}            % zero vector
+\newcommand{\colvec}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\Col}{\mathcal{C}}            % C(A)   column space, C(A^T) row space
+\newcommand{\Nul}{\mathcal{N}}            % N(A)   null space,   N(A^T) left null space
+\DeclareMathOperator{\Span}{Span}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\nullity}{nullity}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Img}{Im}
+\newcommand{\T}{^{\mathsf T}}             % transpose: A\T
+
+% ---------- Theorem-like environments (numbered inside each chapter) --
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% ---------- Boxes -----------------------------------------------------
+% Key result of a topic
+\newtcolorbox{keyresult}{
+  breakable, colback=blue!4, colframe=blue!55!black, boxrule=0.8pt, arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  title={Key result}, fonttitle=\bfseries\small}
+% Common misunderstandings
+\newtcolorbox{misconception}{
+  breakable, colback=red!4, colframe=red!60!black, boxrule=0.6pt, arc=2pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt,
+  title={Common misunderstandings}, fonttitle=\bfseries\small}
+% Topics still to be written
+\newtcolorbox{planned}{
+  breakable, colback=gray!8, colframe=gray!60, boxrule=0.6pt, arc=2pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt,
+  title={Planned topics (to be written)}, fonttitle=\bfseries\small}

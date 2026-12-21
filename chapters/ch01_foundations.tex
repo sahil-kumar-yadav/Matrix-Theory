@@ -1,0 +1,114 @@
+\chapter{Foundations of Matrices}
+\label{ch:foundations}
+
+\begin{planned}
+\begin{itemize}
+\item Order and elements of a matrix; equality of matrices
+\item Types of matrices (square, diagonal, identity, triangular, symmetric, \dots)
+\end{itemize}
+\end{planned}
+
+\section{Vectors and \texorpdfstring{$\mathbb{R}^n$}{R\textasciicircum n}}
+
+\paragraph{What is it?}
+A \emph{scalar} is a single real number. A \emph{vector} in $\R^n$ is an
+\emph{ordered} list of $n$ real numbers, written as a column:
+\[
+\vv v=\colvec{v_1\\v_2\\\vdots\\v_n},\qquad v_i\in\R .
+\]
+$\R^n$ is the set of all such lists. Two vectors are equal exactly when all
+corresponding entries are equal.
+
+\paragraph{Why do we need it?}
+Many quantities need several numbers at once: a position needs $x,y,z$; a data
+point has many features. Packing them into one object lets us do arithmetic on
+the whole quantity in one step, and lets geometry (direction, length, angle)
+enter algebra.
+
+\paragraph{What does it mean?}
+Three equivalent pictures: a \emph{point} with coordinates $(v_1,\dots,v_n)$,
+an \emph{arrow} from the origin to that point, or a \emph{list of features}.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.8]
+\draw[gray!40,very thin] (-0.5,-0.5) grid (4,4);
+\draw[->] (-0.5,0)--(4.3,0) node[right]{$x$};
+\draw[->] (0,-0.5)--(0,4.3) node[above]{$y$};
+\draw[->,very thick,blue!70!black] (0,0)--(2,3) node[above right]{$\vv v=(2,3)$};
+\fill (2,3) circle (1.5pt);
+\end{tikzpicture}
+\caption{The vector $(2,3)$ as an arrow from the origin.}
+\end{figure}
+
+\paragraph{How does it work?}
+Operations act entry by entry:
+\[
+\vv u+\vv v=\colvec{u_1+v_1\\\vdots\\u_n+v_n},\qquad
+c\,\vv v=\colvec{cv_1\\\vdots\\cv_n}\quad(c\in\R).
+\]
+Geometrically, addition places arrows head to tail (parallelogram rule) and
+$c\vv v$ stretches the arrow by $c$ (and flips it if $c<0$).
+
+\begin{example}
+For $\vv u=\colvec{1\\2}$, $\vv v=\colvec{3\\4}$: $\ \vv u+\vv v=\colvec{4\\6}$ and
+$2\vv u=\colvec{2\\4}$. Both results are again in $\R^2$: adding vectors or
+scaling them never leaves the space. This \emph{closure} is the seed of the
+idea of a vector space (Chapter~\ref{ch:vector-spaces}).
+\end{example}
+
+\begin{misconception}
+\begin{itemize}
+\item A vector is not just an arrow: the same list of numbers may be a point,
+a velocity or a feature list.
+\item Order matters: $(2,3)\ne(3,2)$.
+\item $\R^2$ and $\R^3$ are different spaces: $(2,3)$ is not an element of $\R^3$.
+\end{itemize}
+\end{misconception}
+
+\section{Matrices}
+
+\paragraph{What is it?}
+An $m\times n$ \emph{matrix} $A=[a_{ij}]$ is a rectangular array of real numbers
+with $m$ rows and $n$ columns; $a_{ij}$ is the entry in row $i$, column $j$.
+It organises numbers that describe relationships between quantities, and it
+\emph{acts} on vectors: an $m\times n$ matrix turns an input $\vv x\in\R^n$ into
+an output $A\vv x\in\R^m$.
+
+\paragraph{Why do we need it?}
+A system of $m$ linear equations in $n$ unknowns is a tangle of $mn$
+coefficients. A matrix stores all coefficients in one object and lets us write
+the whole system as one equation $A\vv x=\vv b$ (Chapter~\ref{ch:systems}). The
+same object also describes linear transformations (Section~\ref{sec:lintrans}).
+
+\paragraph{How does it work: the product $A\vv x$.}
+Define $(A\vv x)_i=\sum_{j=1}^{n}a_{ij}x_j$ for $i=1,\dots,m$. This
+reads in two ways.
+
+\emph{Row view:} each entry of $A\vv x$ is the dot product of a row of $A$ with $\vv x$.
+
+\emph{Column view:} write $\vv a_1,\dots,\vv a_n\in\R^m$ for the columns of $A$.
+Grouping the sum by $j$ instead of $i$ gives
+\[
+A\vv x=\sum_{j=1}^{n}x_j\,\vv a_j=x_1\vv a_1+x_2\vv a_2+\cdots+x_n\vv a_n .
+\]
+\begin{keyresult}
+$A\vv x$ is a linear combination of the columns of $A$, with the entries of
+$\vv x$ as coefficients. Almost everything later (span, column space, solvability
+of $A\vv x=\vv b$) grows from this one sentence.
+\end{keyresult}
+
+\begin{example}
+Let $A=\begin{pmatrix}1&2\\3&4\\5&6\end{pmatrix}$ ($3\times2$) and
+$\vv x=\colvec{1\\1}$. Row view: $(1\cdot1+2\cdot1,\ 3+4,\ 5+6)=(3,7,11)$.
+Column view: $1\colvec{1\\3\\5}+1\colvec{2\\4\\6}=\colvec{3\\7\\11}$. The two agree.
+Note the input lives in $\R^2$ (number of columns) and the output in $\R^3$ (number of rows).
+\end{example}
+
+\begin{misconception}
+\begin{itemize}
+\item ``$m\times n$'' means rows $\times$ columns, and the map goes
+$\R^{n}\to\R^{m}$: the \emph{input} size is the number of columns.
+\item A matrix is not only a table: its meaning comes from what it does to vectors.
+\end{itemize}
+\end{misconception}
