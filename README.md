@@ -1,34 +1,19 @@
-# Matrix Theory – Concept Notes
+# Matrix Theory – Notes
 
-LaTeX notes that explain *why* each concept exists, *what* it means and *how* it works.
-Edit in Overleaf (synced with this repo) or build locally: `latexmk -pdf main.tex`.
+LaTeX notes. Build with `latexmk -pdf main.tex` (or edit in Overleaf).
 
-## Structure
+Layout: **Main topic** (`\chapter`) → **Subtopic** (`\section`) → definition, example, important points.
 
 ```
-main.tex                      document root (includes every chapter)
-preamble.tex                  packages, notation macros, theorem and box environments
-templates/concept_template.tex  skeleton for a new topic (copy, then delete unused headings)
+main.tex          document root
+preamble.tex      packages, notation, definition/example/theorem/keyresult environments
 chapters/
-  preface.tex                 the five questions, section headings, notation table
-  ch01_foundations.tex        vectors, matrices (A x as a combination of columns)
-  ch02_matrix_operations.tex  planned
-  ch03_determinants.tex       planned
-  ch04_inverse_and_rank.tex   row operations, echelon form, pivots, rank
-  ch05_linear_systems.tex     Ax = b, consistency, structure of solutions
-  ch06_vector_spaces_and_transformations.tex
-                              vector spaces, subspaces, span, independence, basis,
-                              dimension, four fundamental subspaces, rank-nullity,
-                              orthogonality, linear transformations, invertible matrix theorem
-  ch07_eigenvalues_eigenvectors.tex  planned
+  ch01_vector.tex
+  ch02_vector_space.tex           (vector space, properties, examples, subspace)
+  ch03_span.tex                   (span, spanning set, span vs spanning set)
+  ch04_linear_independence.tex
+  ch05_basis_dimension.tex
+  ch06_matrix_rank_nullity.tex
+  ch07_four_fundamental_subspaces.tex  (4 subspaces, rank-nullity, worked question)
+templates/concept_template.tex    skeleton for a new topic
 ```
-
-Chapters marked *planned* contain only a list of topics to be written.
-
-## Writing rules
-
-Every topic answers: What is it? Why does it exist? What does it mean? What does it do?
-How does it work? Use only the headings that help (see `templates/concept_template.tex`).
-No unexplained formulas, no skipped steps in key derivations, examples explain their reasoning.
-
-To compile a single chapter while writing, uncomment `\includeonly{...}` in `main.tex`.

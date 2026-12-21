@@ -1,0 +1,49 @@
+\chapter{Matrix, Rank and Nullity}
+
+\section{Matrix}
+
+\begin{definition}[Matrix]
+A matrix is a rectangular arrangement of numbers in rows and columns.
+\end{definition}
+
+\begin{example}
+\[
+A=\begin{bmatrix}1&2\\3&4\\5&6\end{bmatrix}
+\]
+is a $3\times2$ matrix: number of rows $=3$, number of columns $=2$.
+\end{example}
+
+A matrix can be viewed as a transformation that maps vectors from one space to another:
+\[
+A_{3\times2}\,x_{2\times1}=b_{3\times1}.
+\]
+It maps a 2-dimensional input vector into a 3-dimensional output vector.
+
+\section{Rank}
+
+\begin{definition}[Rank]
+Rank is the number of linearly independent rows or columns of a matrix. It represents the
+number of independent dimensions or directions captured by the matrix.
+\end{definition}
+
+More precisely,
+\[
+\rank(A)=\text{number of pivot positions}.
+\]
+It also equals the dimension of the column space and the dimension of the row space.
+
+\begin{example}
+\[
+A=\begin{bmatrix}1&2\\2&4\\3&6\end{bmatrix}.
+\]
+All rows are multiples of the first row. Similarly, the second column is twice the first
+column. Therefore there is only one independent row and one independent column, so
+$\rank(A)=1$.
+\end{example}
+
+\section{Nullity}
+
+\begin{definition}[Nullity]
+Nullity is the dimension of the null space of a matrix. In simple words, it is the number of
+independent solutions (free variables) of the homogeneous equation $Ax=0$.
+\end{definition}

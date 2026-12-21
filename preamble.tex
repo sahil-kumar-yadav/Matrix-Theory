@@ -25,8 +25,9 @@
 \newcommand{\vv}[1]{\mathbf{#1}}          % vectors are bold lowercase
 \newcommand{\zero}{\mathbf{0}}            % zero vector
 \newcommand{\colvec}[1]{\begin{pmatrix}#1\end{pmatrix}}
-\newcommand{\Col}{\mathcal{C}}            % C(A)   column space, C(A^T) row space
-\newcommand{\Nul}{\mathcal{N}}            % N(A)   null space,   N(A^T) left null space
+\newcommand{\Col}{\mathcal{C}}            % C(A)  column space
+\newcommand{\Row}{\mathcal{R}}            % R(A)  row space = C(A^T)
+\newcommand{\Nul}{\mathcal{N}}            % N(A)  null space, N(A^T) left null space
 \DeclareMathOperator{\Span}{Span}
 \DeclareMathOperator{\rank}{rank}
 \DeclareMathOperator{\nullity}{nullity}
@@ -51,13 +52,3 @@
   breakable, colback=blue!4, colframe=blue!55!black, boxrule=0.8pt, arc=2pt,
   left=6pt, right=6pt, top=4pt, bottom=4pt,
   title={Key result}, fonttitle=\bfseries\small}
-% Common misunderstandings
-\newtcolorbox{misconception}{
-  breakable, colback=red!4, colframe=red!60!black, boxrule=0.6pt, arc=2pt,
-  left=6pt, right=6pt, top=3pt, bottom=3pt,
-  title={Common misunderstandings}, fonttitle=\bfseries\small}
-% Topics still to be written
-\newtcolorbox{planned}{
-  breakable, colback=gray!8, colframe=gray!60, boxrule=0.6pt, arc=2pt,
-  left=6pt, right=6pt, top=3pt, bottom=3pt,
-  title={Planned topics (to be written)}, fonttitle=\bfseries\small}

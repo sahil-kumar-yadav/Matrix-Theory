@@ -1,0 +1,78 @@
+\chapter{Basis and Dimension}
+
+\section{Basis}
+
+\begin{definition}[Basis]
+A basis is a set of vectors that satisfies \textbf{two} conditions:
+\begin{enumerate}
+\item The vectors are linearly independent.
+\item The vectors span the entire vector space.
+\end{enumerate}
+Both conditions must be satisfied.
+\end{definition}
+
+\begin{example}
+Consider
+\[
+v_1=\begin{bmatrix}1\\0\end{bmatrix},\quad v_2=\begin{bmatrix}0\\1\end{bmatrix}.
+\]
+They are linearly independent and they span the entire $\mathbb{R}^2$. Therefore
+\[
+B=\left\{\begin{bmatrix}1\\0\end{bmatrix},\begin{bmatrix}0\\1\end{bmatrix}\right\}
+\]
+is a basis of $\mathbb{R}^2$. These are called the \emph{standard basis} vectors.
+\end{example}
+
+\subsection*{Why do we need a basis?}
+
+A basis provides the minimum set of independent vectors required to represent every vector
+in a space. For example, every vector in $\mathbb{R}^2$ can be represented as
+\[
+v=a\begin{bmatrix}1\\0\end{bmatrix}+b\begin{bmatrix}0\\1\end{bmatrix}.
+\]
+For $v=\begin{bmatrix}5\\7\end{bmatrix}$ the basis representation is $v=5e_1+7e_2$, and this
+representation is \emph{unique} because the basis vectors are linearly independent.
+
+\section{Dimension}
+
+\begin{definition}[Dimension]
+The dimension of a vector space is the number of vectors in a basis of that space. It
+represents the number of independent directions needed to describe the space.
+\end{definition}
+
+\begin{center}
+\begin{tabular}{@{}cc@{}}
+\toprule
+Vector space & Dimension \\
+\midrule
+$\mathbb{R}^1$ & 1 \\
+$\mathbb{R}^2$ & 2 \\
+$\mathbb{R}^3$ & 3 \\
+$\mathbb{R}^4$ & 4 \\
+$\mathbb{R}^n$ & $n$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{example}
+Consider
+\[
+B=\left\{\begin{bmatrix}1\\0\\0\end{bmatrix},\begin{bmatrix}0\\1\\0\end{bmatrix},\begin{bmatrix}0\\0\\1\end{bmatrix}\right\}.
+\]
+There are three vectors in this basis. Therefore $\dim(\mathbb{R}^3)=3$.
+\end{example}
+
+\section{Basis vs spanning set}
+
+\begin{example}
+Suppose
+\[
+v_1=\begin{bmatrix}1\\0\end{bmatrix},\quad v_2=\begin{bmatrix}0\\1\end{bmatrix},\quad v_3=\begin{bmatrix}1\\1\end{bmatrix}.
+\]
+These three vectors span $\mathbb{R}^2$, but they are linearly dependent because
+$v_3=v_1+v_2$. So they form a spanning set, but not a basis.
+\end{example}
+
+\begin{keyresult}
+A basis must be both independent and spanning.
+\end{keyresult}

@@ -1,0 +1,66 @@
+\chapter{Span}
+
+\section{Span}
+
+\begin{definition}[Span]
+Span is the collection of all possible vectors that we can generate using linear
+combinations of given vectors.
+\end{definition}
+
+\textbf{Alternative definition.} The span of a set of vectors is the set of all possible
+linear combinations of those vectors. It represents the entire space that can be generated
+using the given vectors.
+
+\begin{example}
+Suppose
+\[
+v_1=\begin{bmatrix}1\\0\end{bmatrix},\quad v_2=\begin{bmatrix}0\\1\end{bmatrix}.
+\]
+Their span is
+\[
+\Span(v_1,v_2)=\left\{a\begin{bmatrix}1\\0\end{bmatrix}+b\begin{bmatrix}0\\1\end{bmatrix}:a,b\in\mathbb{R}\right\}
+=\left\{\begin{bmatrix}a\\b\end{bmatrix}:a,b\in\mathbb{R}\right\}.
+\]
+This means they can generate every possible vector in $\mathbb{R}^2$. Therefore
+$\Span(v_1,v_2)=\mathbb{R}^2$.
+\end{example}
+
+\begin{example}
+Suppose we have only one vector $v_1=\begin{bmatrix}1\\2\end{bmatrix}$. Its span is
+\[
+\Span(v_1)=\left\{a\begin{bmatrix}1\\2\end{bmatrix}:a\in\mathbb{R}\right\},
+\]
+which is a line passing through the origin.
+\end{example}
+
+\textbf{So remember:}
+\begin{itemize}
+\item One nonzero vector in $\mathbb{R}^2$ generally spans a line.
+\item Two linearly independent vectors in $\mathbb{R}^2$ span the entire plane.
+\item Three linearly independent vectors in $\mathbb{R}^3$ span the entire 3D space.
+\end{itemize}
+
+\section{Spanning set}
+
+\begin{definition}[Spanning set]
+A spanning set is a collection of vectors whose linear combinations can generate every
+vector in the given vector space.
+\end{definition}
+
+\section{Span vs spanning set}
+
+\begin{center}
+\begin{tabular}{@{}p{5.5cm}p{5.5cm}@{}}
+\toprule
+Span & Spanning set \\
+\midrule
+A collection of generated vectors & The original collection of vectors \\
+Represents the space generated & Represents the generators \\
+Example: $\mathbb{R}^2$ & Example: $\{(1,0),(0,1)\}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keyresult}
+Vectors generate the span. The collection of generating vectors is the spanning set.
+\end{keyresult}

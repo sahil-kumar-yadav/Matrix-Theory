@@ -1,0 +1,207 @@
+\chapter{Four Fundamental Subspaces}
+
+For an $m\times n$ matrix $A$, there are four fundamental subspaces:
+\begin{enumerate}
+\item Column space: subspace of $\mathbb{R}^m$.
+\item Row space: subspace of $\mathbb{R}^n$.
+\item Null space: subspace of $\mathbb{R}^n$.
+\item Left null space: subspace of $\mathbb{R}^m$.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+\section{Column space}
+
+\begin{definition}[Column space]
+The column space $C(A)$ is the set of all possible linear combinations of the columns of a
+matrix. It is also called the \emph{range} or \emph{image} of the matrix.
+\end{definition}
+
+\begin{example}
+Let $A=\begin{bmatrix}1&2\\2&4\\3&6\end{bmatrix}$. Its columns are
+\[
+c_1=\begin{bmatrix}1\\2\\3\end{bmatrix},\quad c_2=\begin{bmatrix}2\\4\\6\end{bmatrix},
+\]
+and $c_2=2c_1$. Therefore
+\[
+C(A)=\Span\left\{\begin{bmatrix}1\\2\\3\end{bmatrix}\right\},
+\]
+a line through the origin in $\mathbb{R}^3$.
+\end{example}
+
+\textbf{Important points}
+\begin{itemize}
+\item Column space is a subspace of $\mathbb{R}^m$.
+\item Its basis consists of independent columns (the pivot columns) of the original matrix.
+\item Its dimension equals the rank of the matrix: $\dim(C(A))=\rank(A)$.
+\item $b\in C(A)$ if and only if there exists $x$ such that $Ax=b$.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{Row space}
+
+\begin{definition}[Row space]
+The row space $R(A)$ is the set of all possible linear combinations of the rows of a matrix.
+\end{definition}
+
+\begin{example}
+For the same $A=\begin{bmatrix}1&2\\2&4\\3&6\end{bmatrix}$, the rows are
+$r_1=[1,2]$, $r_2=[2,4]$, $r_3=[3,6]$. All rows are multiples of the first row, so
+\[
+R(A)=\Span\{[1,2]\}.
+\]
+\end{example}
+
+\textbf{Important points}
+\begin{itemize}
+\item Row space is a subspace of $\mathbb{R}^n$.
+\item Its basis can be obtained from the nonzero rows of the row echelon form.
+\item Its dimension equals the rank: $\dim(R(A))=\rank(A)$.
+\item $R(A)=C(A^T)$. So $y\in R(A)$ if and only if there exists $z$ such that $y=A^Tz$
+(that is, $y$ is a combination of the rows of $A$).
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{Null space (kernel)}
+
+\begin{definition}[Null space]
+The null space $N(A)$ contains all vectors $x$ that satisfy $Ax=0$. In simple words, it
+contains all input vectors that the matrix transforms into the zero vector.
+\end{definition}
+
+\begin{example}
+Let $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$ and $x=\begin{bmatrix}x_1\\x_2\end{bmatrix}$. We solve
+\[
+\begin{bmatrix}1&2\\2&4\end{bmatrix}\begin{bmatrix}x_1\\x_2\end{bmatrix}=\begin{bmatrix}0\\0\end{bmatrix}.
+\]
+This gives $x_1+2x_2=0$, so $x_1=-2x_2$. Let $x_2=t$. Then
+\[
+x=\begin{bmatrix}-2t\\t\end{bmatrix}=t\begin{bmatrix}-2\\1\end{bmatrix},
+\qquad
+N(A)=\Span\left\{\begin{bmatrix}-2\\1\end{bmatrix}\right\}.
+\]
+\end{example}
+
+\textbf{Important points}
+\begin{itemize}
+\item Null space is a subspace of $\mathbb{R}^n$.
+\item It is obtained by solving $Ax=0$.
+\item Its dimension is called nullity: $\dim(N(A))=\nullity(A)$.
+\item It tells us how many independent directions are mapped to zero.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{Left null space}
+
+\begin{definition}[Left null space]
+The left null space $N(A^T)$ contains all vectors $y$ satisfying $A^Ty=0$, where $A^T$ is
+the transpose of $A$.
+\end{definition}
+
+\begin{example}
+Let $A=\begin{bmatrix}1&2\\2&4\\3&6\end{bmatrix}$. Its transpose is
+$A^T=\begin{bmatrix}1&2&3\\2&4&6\end{bmatrix}$. With $y=\begin{bmatrix}y_1\\y_2\\y_3\end{bmatrix}$,
+solving $A^Ty=0$ gives
+\[
+y_1+2y_2+3y_3=0,
+\]
+and the second equation is just twice the first. There are two free variables, so the left
+null space has dimension $2$.
+\end{example}
+
+\textbf{Important points}
+\begin{itemize}
+\item Left null space is a subspace of $\mathbb{R}^m$.
+\item It is the null space of $A^T$.
+\item It is obtained by solving $A^Ty=0$.
+\item Its dimension is $m-\rank(A)$.
+\end{itemize}
+
+% ------------------------------------------------------------------
+\section{Comparison of the four fundamental subspaces}
+
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Subspace & Definition & Belongs to & Dimension \\
+\midrule
+Column space & $C(A)$ & $\mathbb{R}^m$ & $r$ \\
+Row space & $C(A^T)$ & $\mathbb{R}^n$ & $r$ \\
+Null space & $N(A)$ & $\mathbb{R}^n$ & $n-r$ \\
+Left null space & $N(A^T)$ & $\mathbb{R}^m$ & $m-r$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $m$ = number of rows, $n$ = number of columns, $r$ = rank of the matrix.
+
+% ------------------------------------------------------------------
+\section{Rank--nullity theorem}
+
+\begin{theorem}[Rank--nullity]
+\[
+\rank(A)+\nullity(A)=n,
+\]
+where $\rank(A)$ is the number of independent columns, $\nullity(A)$ is the dimension of the
+null space, and $n$ is the number of columns.
+\end{theorem}
+
+\begin{example}
+Let $A=\begin{bmatrix}1&2&3\\2&4&6\end{bmatrix}$: 2 rows, 3 columns, and rank $=1$ because only
+one column is independent. From the theorem, $1+\nullity(A)=3$, so $\nullity(A)=2$.
+\end{example}
+
+% ------------------------------------------------------------------
+\section{Question: find all four subspaces}
+
+Let $A=\begin{bmatrix}1&2&3\\2&4&6\end{bmatrix}$, a $2\times3$ matrix.
+
+\paragraph{Step 1: Rank.}
+Apply $R_2\to R_2-2R_1$:
+\[
+\begin{bmatrix}1&2&3\\2&4&6\end{bmatrix}\to\begin{bmatrix}1&2&3\\0&0&0\end{bmatrix}.
+\]
+There is one pivot, so $\rank(A)=1$.
+
+\paragraph{Step 2: Column space.}
+The pivot column is the first column, so a basis is
+$\left\{\begin{bmatrix}1\\2\end{bmatrix}\right\}$ and $\dim(C(A))=1$.
+
+\emph{Important:} identify the pivot column positions using row reduction, but take the
+corresponding columns from the \emph{original} matrix.
+
+\paragraph{Step 3: Row space.}
+Take the nonzero rows of the row echelon form: $\{[1,2,3]\}$, so $\dim(R(A))=1$.
+
+\paragraph{Step 4: Null space.}
+Solve $Ax=0$: $x_1+2x_2+3x_3=0$. Let $x_2=s$, $x_3=t$. Then $x_1=-2s-3t$, so
+\[
+x=\begin{bmatrix}-2s-3t\\s\\t\end{bmatrix}
+=s\begin{bmatrix}-2\\1\\0\end{bmatrix}+t\begin{bmatrix}-3\\0\\1\end{bmatrix}.
+\]
+A basis for the null space is
+$\left\{\begin{bmatrix}-2\\1\\0\end{bmatrix},\begin{bmatrix}-3\\0\\1\end{bmatrix}\right\}$,
+so $\nullity(A)=2$.
+
+\paragraph{Step 5: Left null space.}
+Solve $A^Ty=0$ with $A^T=\begin{bmatrix}1&2\\2&4\\3&6\end{bmatrix}$ and
+$y=\begin{bmatrix}y_1\\y_2\end{bmatrix}$. The equation is $y_1+2y_2=0$. Let $y_2=t$; then
+\[
+y=t\begin{bmatrix}-2\\1\end{bmatrix}.
+\]
+A basis for the left null space is $\left\{\begin{bmatrix}-2\\1\end{bmatrix}\right\}$, so its
+dimension is $1$.
+
+\paragraph{Final result.}
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Fundamental subspace & Dimension \\
+\midrule
+Column space & 1 \\
+Row space & 1 \\
+Null space & 2 \\
+Left null space & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Check with the rank--nullity theorem: $1+2=3=n$. Also $1+1=2=m$.
