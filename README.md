@@ -15,5 +15,8 @@ chapters/
   ch05_basis_dimension.tex
   ch06_matrix_rank_nullity.tex
   ch07_four_fundamental_subspaces.tex  (4 subspaces, rank-nullity, worked question)
+  ch08_homogeneous_systems.tex
+  ch09_invertible_matrix_theorem.tex
+  ch10_important_formulas.tex     (formula sheet)
 templates/concept_template.tex    skeleton for a new topic
 ```
