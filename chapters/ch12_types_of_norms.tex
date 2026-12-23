@@ -1,0 +1,75 @@
+\chapter{Types of Vector Norms}
+
+Suppose $x=(x_1,x_2,\dots,x_n)$. There are different ways to measure its length.
+
+\section{\texorpdfstring{$L^1$}{L1} norm (sum norm)}
+
+\begin{definition}[$L^1$ norm]
+\[
+\boxed{\|x\|_1=\sum_{i=1}^n|x_i|}
+\]
+It adds all absolute values.
+\end{definition}
+
+\begin{example}
+$x=(3,4)$: $\|x\|_1=3+4=7$.
+\end{example}
+
+\section{\texorpdfstring{$L^2$}{L2} norm (Euclidean norm)}
+
+\begin{definition}[$L^2$ norm]
+\[
+\boxed{\|x\|_2=\sqrt{\sum_{i=1}^n|x_i|^2}}
+\]
+It calculates the ordinary geometrical length.
+\end{definition}
+
+\begin{example}
+$x=(3,4)$: $\|x\|_2=\sqrt{9+16}=5$.
+\end{example}
+
+\section{\texorpdfstring{$L^\infty$}{Linf} norm (maximum norm)}
+
+\begin{definition}[$L^\infty$ norm]
+\[
+\boxed{\|x\|_\infty=\max_i|x_i|}
+\]
+It selects the largest absolute component.
+\end{definition}
+
+\begin{example}
+$x=(3,4,-8,2)$: $\|x\|_\infty=8$.
+\end{example}
+
+\section{General \texorpdfstring{$L^p$}{Lp} norm}
+
+\begin{definition}[$L^p$ norm]
+For $p\ge1$,
+\[
+\boxed{\|x\|_p=\left(\sum_{i=1}^n|x_i|^p\right)^{1/p}}
+\]
+\end{definition}
+
+\begin{itemize}
+\item $p=1$: sum norm.
+\item $p=2$: Euclidean norm.
+\item $p\to\infty$: maximum norm.
+\end{itemize}
+
+\section{\texorpdfstring{$L^0$}{L0} pseudo-norm}
+
+\begin{definition}[$L^0$ pseudo-norm]
+\[
+\boxed{\|x\|_0=\text{number of nonzero components}}
+\]
+\end{definition}
+
+\begin{example}
+$x=(5,0,3,0,2)$: $\|x\|_0=3$.
+\end{example}
+
+\textbf{Important:} $L^0$ is not a genuine norm because it violates homogeneity.
+
+\section{\texorpdfstring{$L^p$}{Lp} for \texorpdfstring{$0<p<1$}{0<p<1}}
+
+These functions are not norms because they violate the triangle inequality.

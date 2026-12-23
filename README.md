@@ -18,5 +18,11 @@ chapters/
   ch08_homogeneous_systems.tex
   ch09_invertible_matrix_theorem.tex
   ch10_important_formulas.tex     (formula sheet)
+  ch11_norm_inner_product.tex     (norm, seminorm, inner product, Cauchy-Schwarz, parallelogram)
+  ch12_types_of_norms.tex         (L1, L2, Linf, Lp, L0)
+  ch13_equivalent_norms_continuity.tex  (equivalence, continuity, unit sphere, pre-norm)
+  ch14_dual_norm.tex
+  ch15_holder_inequality.tex
+  ch16_norm_formulas.tex          (formula sheet)
 templates/concept_template.tex    skeleton for a new topic
 ```

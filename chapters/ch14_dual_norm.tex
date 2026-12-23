@@ -1,0 +1,117 @@
+\chapter{Dual Norm}
+
+\section{Dual norm}
+
+\begin{definition}[Dual norm]
+A dual norm measures the maximum possible inner product with a vector of unit norm:
+\[
+\boxed{f_D(y)=\max_{f(x)=1}|y^Hx|}
+\]
+Here $f(x)$ is the original norm or pre-norm, $f_D(y)$ is the dual norm, and $y^Hx$ is the
+inner product.
+\end{definition}
+
+\textbf{Simple meaning.} The dual norm finds the maximum inner-product value when the other
+vector has a fixed norm of $1$.
+
+\begin{example}[Dual of $L^2$]
+\[
+\|y\|_{2,D}=\max_{\|x\|_2=1}|y^Hx|.
+\]
+By Cauchy--Schwarz, $|y^Hx|\le\|y\|_2\|x\|_2$. Since $\|x\|_2=1$,
+\[
+\boxed{\|y\|_{2,D}=\|y\|_2}.
+\]
+The $L^2$ norm is self-dual.
+\end{example}
+
+\section{Properties of the dual norm}
+
+\begin{enumerate}
+\item Positivity: $f_D(y)>0$ if $y\neq0$.
+\item Homogeneity: $\boxed{f_D(cy)=|c|\,f_D(y)}$.
+\item Triangle inequality: $\boxed{f_D(y+z)\le f_D(y)+f_D(z)}$.
+\end{enumerate}
+
+\textbf{Remember:} the dual of a pre-norm satisfies the norm properties under the
+finite-dimensional assumptions of the lecture.
+
+\section{Generalized Cauchy--Schwarz inequality}
+
+\begin{theorem}[Generalized Cauchy--Schwarz]
+\[
+\boxed{|y^Hx|\le f(x)\,f_D(y)}
+\]
+\end{theorem}
+
+\textbf{Meaning.} The inner product can be bounded using the original norm and its dual norm.
+This generalizes the ordinary Cauchy--Schwarz inequality.
+
+\section{Important properties of dual norms}
+
+\paragraph{A. Scaling property.}
+If $g(x)=cf(x)$ with $c>0$, then
+\[
+\boxed{g_D(y)=\frac1c\,f_D(y)}.
+\]
+
+\paragraph{B. Order reversal.}
+If $f(x)\le g(x)$, then
+\[
+\boxed{f_D(y)\ge g_D(y)}.
+\]
+The inequality reverses when taking dual norms.
+
+\paragraph{C. Double dual inequality.}
+\[
+\boxed{f_{DD}(x)\le f(x)}.
+\]
+For genuine norms in finite-dimensional spaces,
+\[
+\boxed{f_{DD}(x)=f(x)}.
+\]
+
+\section{Duals of \texorpdfstring{$L^1$}{L1}, \texorpdfstring{$L^2$}{L2} and \texorpdfstring{$L^\infty$}{Linf}}
+
+\begin{center}
+\begin{tabular}{@{}cc@{}}
+\toprule
+Original norm & Dual norm \\
+\midrule
+$L^1$ & $L^\infty$ \\
+$L^2$ & $L^2$ \\
+$L^\infty$ & $L^1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\[
+\boxed{\|y\|_{1,D}=\|y\|_\infty},\qquad
+\boxed{\|y\|_{2,D}=\|y\|_2},\qquad
+\boxed{\|y\|_{\infty,D}=\|y\|_1}.
+\]
+
+\begin{keyresult}
+$L^1$ and $L^\infty$ are dual to each other. $L^2$ is its own dual.
+\end{keyresult}
+
+\section{Self-dual norm}
+
+\begin{definition}[Self-dual norm]
+A norm is self-dual when its dual is equal to itself:
+\[
+\boxed{\|x\|=\|x\|_D}.
+\]
+\end{definition}
+
+\begin{example}
+$\|x\|_{2,D}=\|x\|_2$: the Euclidean norm is self-dual.
+\end{example}
+
+\begin{theorem}[Self-dual theorem]
+\[
+\boxed{\|x\|=c\|x\|_D\iff\|x\|=\sqrt c\,\|x\|_2}
+\]
+\end{theorem}
+
+This means a norm proportional to its dual must be a scaled Euclidean norm.
