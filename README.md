@@ -24,5 +24,6 @@ chapters/
   ch14_dual_norm.tex
   ch15_holder_inequality.tex
   ch16_norm_formulas.tex          (formula sheet)
+  ch17_matrix_norms.tex           (matrix norm, examples, induced norm, comparison)
 templates/concept_template.tex    skeleton for a new topic
 ```

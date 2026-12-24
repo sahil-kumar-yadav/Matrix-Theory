@@ -1,0 +1,884 @@
+
+\chapter{Matrix Norms}
+
+% ================================================================
+\section{Definition of Matrix Norm}
+
+\begin{definition}[Matrix Norm]
+A function
+\[
+||| \cdot ||| : M_n \rightarrow \mathbb{R}
+\]
+is called a matrix norm if, for all $A,B\in M_n$ and
+$c\in\mathbb{F}$, it satisfies the following properties:
+\end{definition}
+
+\begin{enumerate}
+\item \textbf{Non-negativity:}
+\[
+|||A||| \geq 0
+\]
+
+\item \textbf{Positivity (Definiteness):}
+\[
+|||A|||=0 \quad \Longleftrightarrow \quad A=0
+\]
+
+\item \textbf{Homogeneity:}
+\[
+|||cA|||=|c|\,|||A|||
+\]
+
+\item \textbf{Sub-additivity (Triangle inequality):}
+\[
+|||A+B||| \leq |||A|||+|||B|||
+\]
+
+\item \textbf{Sub-multiplicativity:}
+\[
+|||AB||| \leq |||A|||\,|||B|||
+\]
+\end{enumerate}
+
+\textbf{Important points:}
+\begin{itemize}
+\item If positivity (the condition $|||A|||=0\Rightarrow A=0$)
+is omitted, the function is called a semi-matrix norm
+(with the other norm properties retained).
+
+\item If sub-multiplicativity is omitted, the function is a
+general norm on the vector space $M_n$, rather than necessarily
+a matrix norm.
+\end{itemize}
+
+% ----------------------------------------------------------------
+\section{Some Important Results of Matrix Norms}
+
+\subsection{Result 1: Norm of the Square of a Matrix}
+
+Using sub-multiplicativity,
+\[
+|||AB||| \leq |||A|||\,|||B|||
+\]
+
+Taking $B=A$, we get
+\[
+\boxed{|||A^2||| \leq |||A|||^2}
+\]
+
+\subsection{Result 2: Idempotent Matrix}
+
+\begin{definition}[Idempotent Matrix]
+A matrix $A$ is called idempotent if
+\[
+A^2=A.
+\]
+\end{definition}
+
+For an idempotent matrix,
+\[
+|||A^2||| \leq |||A|||^2
+\]
+
+Since $A^2=A$,
+\[
+|||A||| \leq |||A|||^2.
+\]
+
+Therefore, if $A\neq 0$,
+\[
+\boxed{|||A||| \geq 1}
+\]
+
+\textbf{Note:} If $A=0$, its norm is zero.
+
+\subsection{Result 3: Nonsingular Matrix}
+
+If $A$ is nonsingular, then $A^{-1}$ exists.
+
+We know that
+\[
+AA^{-1}=I.
+\]
+
+Using sub-multiplicativity,
+\[
+|||AA^{-1}||| \leq |||A|||\,|||A^{-1}|||.
+\]
+
+Therefore,
+\[
+\boxed{|||I||| \leq |||A|||\,|||A^{-1}|||}
+\]
+
+Also, putting $A=I$ in the sub-multiplicativity property,
+\[
+|||I^2||| \leq |||I|||^2.
+\]
+
+Since $I^2=I$ and $|||I|||\neq 0$,
+\[
+|||I||| \leq |||I|||^2
+\]
+
+Hence,
+\[
+|||I||| \geq 1.
+\]
+
+Therefore,
+\[
+\boxed{|||A|||\,|||A^{-1}||| \geq 1}
+\]
+
+\textbf{Important:} We can conclude that the product of the two
+norms is at least one. We cannot conclude that each individual
+norm is at least one.
+
+% ================================================================
+\section{Examples of Matrix Norms}
+
+% ----------------------------------------------------------------
+\subsection{Example 1: The \texorpdfstring{$\ell_1$}{l1}-Norm}
+
+\begin{definition}
+For a matrix $A=[a_{ij}]\in M_n$, the $\ell_1$-norm is defined as
+\[
+\boxed{
+\|A\|_1 =
+\sum_{i=1}^{n}\sum_{j=1}^{n}|a_{ij}|
+}
+\]
+It is the sum of the absolute values of all the entries of the
+matrix.
+\end{definition}
+
+\paragraph{Question:}
+Is the $\ell_1$-norm a matrix norm?
+
+\paragraph{Proof:}
+
+We need to verify the matrix norm properties.
+
+Non-negativity, positivity, homogeneity and triangle inequality
+follow directly from the corresponding properties of absolute
+values.
+
+We only need to prove sub-multiplicativity:
+\[
+\|AB\|_1\leq \|A\|_1\|B\|_1.
+\]
+
+By definition,
+\[
+\|AB\|_1
+=
+\sum_{i=1}^{n}\sum_{j=1}^{n}|(AB)_{ij}|.
+\]
+
+Using matrix multiplication,
+\[
+(AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}.
+\]
+
+Therefore,
+\[
+\|AB\|_1
+=
+\sum_{i=1}^{n}\sum_{j=1}^{n}
+\left|\sum_{k=1}^{n}a_{ik}b_{kj}\right|.
+\]
+
+Using the triangle inequality,
+\[
+\begin{aligned}
+\|AB\|_1
+&\leq
+\sum_{i=1}^{n}\sum_{j=1}^{n}
+\sum_{k=1}^{n}|a_{ik}b_{kj}|\\
+&=
+\sum_{i=1}^{n}
+\sum_{j=1}^{n}
+\sum_{k=1}^{n}
+|a_{ik}|\,|b_{kj}|.
+\end{aligned}
+\]
+
+Since all terms are non-negative, we can introduce another
+independent index $m$:
+\[
+\begin{aligned}
+\|AB\|_1
+&\leq
+\sum_{i=1}^{n}
+\sum_{j=1}^{n}
+\sum_{k=1}^{n}
+\sum_{m=1}^{n}
+|a_{ik}|\,|b_{mj}|.
+\end{aligned}
+\]
+
+Now rearrange the summations:
+\[
+\begin{aligned}
+\|AB\|_1
+&\leq
+\left(
+\sum_{i=1}^{n}\sum_{k=1}^{n}|a_{ik}|
+\right)
+\left(
+\sum_{m=1}^{n}\sum_{j=1}^{n}|b_{mj}|
+\right).
+\end{aligned}
+\]
+
+By the definition of the $\ell_1$-norm,
+\[
+\boxed{
+\|AB\|_1\leq \|A\|_1\|B\|_1
+}
+\]
+
+Hence, the $\ell_1$-norm is a matrix norm.
+
+\hfill $\square$
+
+\textbf{Important idea:}
+\begin{itemize}
+\item $i,j$ come from the definition of the matrix norm.
+\item $k$ comes from matrix multiplication.
+\item $m$ is introduced to make the two factors independent.
+\end{itemize}
+
+% ----------------------------------------------------------------
+\subsection{Example 2: The \texorpdfstring{$\ell_2$}{l2}-Norm (Frobenius Norm)}
+
+\begin{definition}
+The Frobenius norm, also called the Schur norm or
+Hilbert--Schmidt norm, is defined as
+\[
+\boxed{
+\|A\|_2 =
+\sqrt{\operatorname{tr}(AA^*)}
+}
+\]
+
+where $A^*$ is the conjugate transpose of $A$.
+
+In terms of matrix entries,
+\[
+\boxed{
+\|A\|_2 =
+\left(
+\sum_{i=1}^{n}\sum_{j=1}^{n}|a_{ij}|^2
+\right)^{1/2}
+}
+\]
+\end{definition}
+
+\textbf{Note:} this $\|\cdot\|_2$ is the entrywise $\ell_2$-norm of the matrix. It is
+different from the induced matrix 2-norm (Section on induced norms below) built from the
+vector $L^2$ norm.
+
+\paragraph{Question:}
+Show that the Frobenius norm is a matrix norm.
+
+\paragraph{Proof:}
+
+Non-negativity, positivity, homogeneity and triangle inequality
+follow from the corresponding properties of the Euclidean norm
+on the vector of matrix entries.
+
+We only need to prove sub-multiplicativity:
+\[
+\|AB\|_2\leq \|A\|_2\|B\|_2.
+\]
+
+By definition,
+\[
+\|AB\|_2
+=
+\left(
+\sum_{i=1}^{n}\sum_{j=1}^{n}
+|(AB)_{ij}|^2
+\right)^{1/2}.
+\]
+
+Using matrix multiplication,
+\[
+=
+\left(
+\sum_{i=1}^{n}\sum_{j=1}^{n}
+\left|\sum_{k=1}^{n}a_{ik}b_{kj}\right|^2
+\right)^{1/2}.
+\]
+
+Using the Cauchy--Schwarz inequality,
+\[
+\left|\sum_{k=1}^{n}a_{ik}b_{kj}\right|^2
+\leq
+\left(\sum_{k=1}^{n}|a_{ik}|^2\right)
+\left(\sum_{k=1}^{n}|b_{kj}|^2\right).
+\]
+
+Substituting this inequality,
+\[
+\begin{aligned}
+\|AB\|_2
+&\leq
+\left(
+\sum_{i=1}^{n}\sum_{j=1}^{n}
+\left(\sum_{k=1}^{n}|a_{ik}|^2\right)
+\left(\sum_{k=1}^{n}|b_{kj}|^2\right)
+\right)^{1/2}.
+\end{aligned}
+\]
+
+Now rearrange the summations:
+\[
+\begin{aligned}
+\|AB\|_2
+&\leq
+\left[
+\left(
+\sum_{i=1}^{n}\sum_{k=1}^{n}|a_{ik}|^2
+\right)
+\left(
+\sum_{j=1}^{n}\sum_{k=1}^{n}|b_{kj}|^2
+\right)
+\right]^{1/2}.
+\end{aligned}
+\]
+
+Separating the square roots,
+\[
+\begin{aligned}
+\|AB\|_2
+&\leq
+\left(
+\sum_{i=1}^{n}\sum_{k=1}^{n}|a_{ik}|^2
+\right)^{1/2}\\
+&\qquad \times
+\left(
+\sum_{k=1}^{n}\sum_{j=1}^{n}|b_{kj}|^2
+\right)^{1/2}.
+\end{aligned}
+\]
+
+By the definition of the Frobenius norm,
+\[
+\boxed{
+\|AB\|_2\leq \|A\|_2\|B\|_2
+}
+\]
+
+Hence, the Frobenius norm is a matrix norm.
+
+\hfill $\square$
+
+\textbf{Important idea:}
+
+We use the Cauchy--Schwarz inequality to separate the two
+matrices into two independent sums.
+
+% ----------------------------------------------------------------
+\subsection{Example 3: The \texorpdfstring{$\ell_\infty$}{l-inf}-Norm}
+
+\begin{definition}
+For a matrix $A=[a_{ij}]\in M_n$, the $\ell_\infty$-norm
+defined in the reference material is
+\[
+\boxed{
+\|A\|_\infty =
+\max_{1\leq i,j\leq n}|a_{ij}|
+}
+\]
+
+It is simply the maximum absolute value among all the entries
+of the matrix.
+\end{definition}
+
+\paragraph{Question:}
+Is the $\ell_\infty$-norm a matrix norm?
+
+\paragraph{Answer:}
+
+It satisfies:
+\begin{itemize}
+\item Non-negativity.
+\item Positivity.
+\item Homogeneity.
+\item Triangle inequality.
+\end{itemize}
+
+However, it does not satisfy sub-multiplicativity.
+
+Therefore, it is a norm on the vector space $M_n$, but it is
+not a matrix norm.
+
+\paragraph{Counterexample:}
+
+Consider
+\[
+J=
+\begin{bmatrix}
+1&1\\
+1&1
+\end{bmatrix}.
+\]
+
+Calculating its square,
+\[
+J^2=
+\begin{bmatrix}
+1&1\\
+1&1
+\end{bmatrix}
+\begin{bmatrix}
+1&1\\
+1&1
+\end{bmatrix}
+=
+\begin{bmatrix}
+2&2\\
+2&2
+\end{bmatrix}
+=2J.
+\]
+
+Now,
+\[
+\|J\|_\infty=1.
+\]
+
+Also,
+\[
+\begin{aligned}
+\|J^2\|_\infty
+&=\|2J\|_\infty\\
+&=2\|J\|_\infty\\
+&=2.
+\end{aligned}
+\]
+
+But
+\[
+\|J\|_\infty^2=1^2=1.
+\]
+
+Therefore,
+\[
+\|J^2\|_\infty=2>1=\|J\|_\infty^2.
+\]
+
+Hence,
+\[
+\boxed{
+\|J^2\|_\infty>\|J\|_\infty^2
+}
+\]
+
+So sub-multiplicativity fails.
+
+Therefore, the $\ell_\infty$-norm is not a matrix norm.
+
+\hfill $\square$
+
+% ----------------------------------------------------------------
+\subsection{Example 4: Scaled \texorpdfstring{$\ell_\infty$}{l-inf}-Norm}
+
+Although the $\ell_\infty$-norm is not a matrix norm, we can
+define a scaled version as
+\[
+\boxed{
+N(A)=n\|A\|_\infty
+}
+\]
+
+We will show that this is a matrix norm.
+
+\paragraph{Proof:}
+
+Non-negativity, positivity, homogeneity and triangle inequality
+follow directly from the corresponding properties of
+$\|\cdot\|_\infty$.
+
+We only need to prove sub-multiplicativity.
+
+By definition,
+\[
+N(AB)=n\|AB\|_\infty.
+\]
+
+Therefore,
+\[
+N(AB)=
+n\max_{1\leq i,j\leq n}|(AB)_{ij}|.
+\]
+
+Using matrix multiplication,
+\[
+=
+n\max_{1\leq i,j\leq n}
+\left|\sum_{k=1}^{n}a_{ik}b_{kj}\right|.
+\]
+
+Using the triangle inequality,
+\[
+\leq
+n\max_{1\leq i,j\leq n}
+\sum_{k=1}^{n}|a_{ik}||b_{kj}|.
+\]
+
+Since
+\[
+|a_{ik}|\leq \|A\|_\infty
+\]
+and
+\[
+|b_{kj}|\leq \|B\|_\infty,
+\]
+
+we get
+\[
+\begin{aligned}
+N(AB)
+&\leq
+n\max_{1\leq i,j\leq n}
+\sum_{k=1}^{n}
+\|A\|_\infty\|B\|_\infty\\
+&=
+n\max_{1\leq i,j\leq n}
+n\|A\|_\infty\|B\|_\infty\\
+&=
+n^2\|A\|_\infty\|B\|_\infty.
+\end{aligned}
+\]
+
+Since
+\[
+N(A)=n\|A\|_\infty
+\]
+and
+\[
+N(B)=n\|B\|_\infty,
+\]
+
+we obtain
+\[
+\boxed{
+N(AB)\leq N(A)N(B)
+}
+\]
+
+Hence, the scaled $\ell_\infty$-norm is a matrix norm.
+
+\hfill $\square$
+
+\textbf{Conclusion:}
+\begin{itemize}
+\item The ordinary $\ell_\infty$-norm is not a matrix norm.
+\item The scaled $\ell_\infty$-norm $N(A)=n\|A\|_\infty$
+is a matrix norm.
+\end{itemize}
+
+% ================================================================
+\section{Induced Matrix Norm}
+
+\subsection{Definition}
+
+\begin{definition}[Induced Matrix Norm]
+Let $\|\cdot\|$ be a vector norm on $\mathbb{C}^n$.
+
+The induced matrix norm is defined as
+\[
+\boxed{
+|||A|||=\max_{\|x\|=1}\|Ax\|
+}
+\]
+
+In simple words, it measures the maximum amount by which
+the matrix $A$ can stretch a unit vector.
+\end{definition}
+
+Equivalent definitions are
+\[
+|||A||| =
+\max_{\|x\|\leq 1}\|Ax\|
+\]
+
+and
+\[
+\boxed{
+|||A|||=\max_{x\neq 0}\frac{\|Ax\|}{\|x\|}
+}
+\]
+
+For a general vector norm, the maximum is taken over all
+nonzero vectors.
+
+% ----------------------------------------------------------------
+\subsection{Properties of Induced Matrix Norm}
+
+The induced matrix norm satisfies the following properties:
+
+\begin{enumerate}
+\item \textbf{Identity property:}
+\[
+|||I|||=1
+\]
+
+\item \textbf{Important inequality:}
+For any $A\in M_n$ and $y\in\mathbb{C}^n$,
+\[
+\boxed{
+\|Ay\|\leq |||A|||\|y\|
+}
+\]
+
+\item \textbf{Sub-multiplicativity:}
+\[
+\boxed{
+|||AB|||\leq |||A|||\,|||B|||
+}
+\]
+
+\item \textbf{Dual norm representation:}
+\[
+\boxed{
+|||A||| =
+\max_{\|x\|=1,\ \|y\|_D=1}
+|y^*Ax|
+}
+\]
+where $\|\cdot\|_D$ is the dual norm of the vector norm
+$\|\cdot\|$.
+\end{enumerate}
+
+Therefore, the induced matrix norm is a matrix norm.
+
+% ----------------------------------------------------------------
+\subsection{Proof of the Properties}
+
+\paragraph{(a) Prove that $|||I|||=1$.}
+
+By definition,
+\[
+|||I|||=\max_{\|x\|=1}\|Ix\|.
+\]
+
+Since $Ix=x$,
+\[
+|||I|||=\max_{\|x\|=1}\|x\|.
+\]
+
+For every unit vector, $\|x\|=1$.
+
+Therefore,
+\[
+\boxed{|||I|||=1}
+\]
+
+\paragraph{(b) Prove that $\|Ay\|\leq |||A|||\|y\|$.}
+
+If $y=0$, the result is obvious.
+
+If $y\neq 0$, then
+\[
+\left\|\frac{y}{\|y\|}\right\|=1.
+\]
+
+Using the definition of induced matrix norm,
+\[
+|||A|||=
+\max_{\|x\|=1}\|Ax\|.
+\]
+
+Since $y/\|y\|$ is a unit vector,
+\[
+|||A|||\geq
+\left\|A\frac{y}{\|y\|}\right\|.
+\]
+
+Using homogeneity of the vector norm,
+\[
+|||A|||\geq
+\frac{\|Ay\|}{\|y\|}.
+\]
+
+Multiplying both sides by $\|y\|$,
+\[
+\boxed{
+\|Ay\|\leq |||A|||\|y\|
+}
+\]
+
+This property is very important in the proof of
+sub-multiplicativity.
+
+\paragraph{(c) Prove that the induced matrix norm is
+sub-multiplicative.}
+
+We need to prove
+\[
+|||AB|||\leq |||A|||\,|||B|||.
+\]
+
+By definition,
+\[
+|||AB|||=\max_{\|x\|=1}\|ABx\|.
+\]
+
+Using the inequality proved in part (b),
+\[
+\|ABx\|\leq |||A|||\|Bx\|.
+\]
+
+Again, applying part (b) to matrix $B$,
+\[
+\|Bx\|\leq |||B|||\|x\|.
+\]
+
+Combining these inequalities,
+\[
+\|ABx\|
+\leq |||A|||\,|||B|||\|x\|.
+\]
+
+Taking maximum over all unit vectors,
+\[
+\begin{aligned}
+|||AB|||
+&=\max_{\|x\|=1}\|ABx\|\\
+&\leq
+\max_{\|x\|=1}
+|||A|||\,|||B|||\|x\|\\
+&=
+|||A|||\,|||B|||.
+\end{aligned}
+\]
+
+Therefore,
+\[
+\boxed{
+|||AB|||\leq |||A|||\,|||B|||
+}
+\]
+
+Hence, sub-multiplicativity is proved.
+
+\hfill $\square$
+
+\paragraph{(d) Dual norm representation.}
+
+The dual norm of a vector norm $\|\cdot\|$ is defined as
+\[
+\|y\|_D=
+\max_{\|x\|=1}|y^*x|.
+\]
+
+The dual norm satisfies
+\[
+\|z\|=\max_{\|y\|_D=1}|y^*z|.
+\]
+
+Using $z=Ax$,
+\[
+\|Ax\|=\max_{\|y\|_D=1}|y^*Ax|.
+\]
+
+Therefore,
+\[
+\begin{aligned}
+|||A|||
+&=\max_{\|x\|=1}\|Ax\|\\
+&=\max_{\|x\|=1}
+\max_{\|y\|_D=1}|y^*Ax|.
+\end{aligned}
+\]
+
+Combining the two maximizations,
+\[
+\boxed{
+|||A||| =
+\max_{\substack{\|x\|=1\\\|y\|_D=1}}
+|y^*Ax|
+}
+\]
+
+This completes the proof.
+
+% ================================================================
+\section{Comparison of Matrix Norms}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Norm & Definition & Matrix Norm?\\
+\midrule
+$\ell_1$-norm &
+$\displaystyle\sum_{i=1}^{n}\sum_{j=1}^{n}|a_{ij}|$
+& Yes\\[8pt]
+
+Frobenius norm &
+$\displaystyle
+\left(\sum_{i=1}^{n}\sum_{j=1}^{n}|a_{ij}|^2\right)^{1/2}
+$
+& Yes\\[12pt]
+
+$\ell_\infty$-norm &
+$\displaystyle\max_{i,j}|a_{ij}|$
+& No\\[8pt]
+
+Scaled $\ell_\infty$-norm &
+$\displaystyle n\max_{i,j}|a_{ij}|$
+& Yes\\[8pt]
+
+Induced matrix norm &
+$\displaystyle\max_{\|x\|=1}\|Ax\|$
+& Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ================================================================
+\section{Important Points for Examination}
+
+\begin{enumerate}
+\item Every matrix norm is a vector norm on the matrix space
+that additionally satisfies sub-multiplicativity.
+
+\item Sub-multiplicativity means
+\[
+|||AB|||\leq |||A|||\,|||B|||.
+\]
+
+\item For any matrix norm,
+\[
+|||A^2|||\leq |||A|||^2.
+\]
+
+\item For an idempotent matrix $A^2=A$, if $A\neq 0$,
+\[
+|||A|||\geq 1.
+\]
+
+\item For a nonsingular matrix,
+\[
+|||A|||\,|||A^{-1}|||\geq 1.
+\]
+
+\item The Frobenius norm is a matrix norm.
+
+\item The ordinary maximum-entry norm is not a matrix norm.
+
+\item The scaled maximum-entry norm $N(A)=n\|A\|_\infty$
+is a matrix norm.
+
+\item Every induced matrix norm is a matrix norm.
+
+\item The induced matrix norm satisfies
+\[
+\|Ax\|\leq |||A|||\|x\|.
+\]
+\end{enumerate}
