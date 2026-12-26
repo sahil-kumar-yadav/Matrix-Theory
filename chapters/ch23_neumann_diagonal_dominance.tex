@@ -1,0 +1,58 @@
+\chapter{Neumann Series and Invertibility}
+
+\section{Neumann series theorem}
+
+\begin{theorem}[Neumann series]
+If $\boxed{\mn{I-A}<1}$, then $A$ is nonsingular and
+\[
+\boxed{A^{-1}=\sum_{k=0}^{\infty}(I-A)^k}
+\]
+\end{theorem}
+\begin{proof}
+Let $B=I-A$, so $\mn{B}<1$. Since $\mn{B^k}\le\mn{B}^k$, the series $C=\sum_{k\ge0}B^k$ converges.
+For the partial sum $C_N=I+B+\cdots+B^N$,
+\[
+(I-B)C_N=I-B^{N+1}\to I\quad(N\to\infty),
+\]
+because $\mn{B^{N+1}}\le\mn{B}^{N+1}\to0$. So $(I-B)C=I$, and similarly $C(I-B)=I$. Thus
+$C=(I-B)^{-1}=A^{-1}$.
+\end{proof}
+
+\textbf{Do not confuse two results.}
+\begin{itemize}
+\item \emph{Invertibility:} $\mn{I-A}<1\Rightarrow A$ is invertible (Neumann series).
+\item \emph{Convergence of powers:} $\mn{A}<1\Rightarrow A^k\to0$, and consequently $\rho(A)<1$.
+\end{itemize}
+
+\textbf{Application.} The Neumann series can approximate a matrix inverse without performing the
+inversion, which is useful in iterative and low-complexity MIMO detection algorithms.
+
+\section{Diagonal dominance (L\'evy--Desplanques theorem)}
+
+\begin{definition}[Strict row diagonal dominance]
+$A=[a_{ij}]\in\mathbb{C}^{n\times n}$ is strictly row diagonally dominant if
+\[
+\boxed{|a_{ii}|>\sum_{j\ne i}|a_{ij}|}\quad\text{for every row }i.
+\]
+\end{definition}
+
+\begin{theorem}[L\'evy--Desplanques]
+A strictly row diagonally dominant matrix is nonsingular.
+\end{theorem}
+\begin{proof}
+All $a_{ii}\ne0$, so $D=\operatorname{diag}(a_{11},\dots,a_{nn})$ is invertible. Let
+$B=I-D^{-1}A$: its diagonal is zero and $b_{ij}=-a_{ij}/a_{ii}$ for $j\ne i$. Then
+\[
+\mn{B}_\infty=\max_i\sum_{j\ne i}\frac{|a_{ij}|}{|a_{ii}|}<1 .
+\]
+Since $\mn{I-D^{-1}A}=\mn{B}_\infty<1$, the Neumann series theorem shows $D^{-1}A$ is nonsingular.
+As $D$ is nonsingular, so is $A=D(D^{-1}A)$.
+\end{proof}
+
+\begin{example}
+$A=\begin{bmatrix}5&1&1\\1&6&2\\1&1&4\end{bmatrix}$: $5>1+1$, $6>1+2$, $4>1+1$. Hence $A$ is nonsingular.
+\end{example}
+
+\textbf{Application.} Checking invertibility without a determinant; convergence of the Jacobi and
+Gauss--Seidel iterations; analysis of numerical systems and certain covariance matrices. It is a
+sufficient condition, not a necessary one.

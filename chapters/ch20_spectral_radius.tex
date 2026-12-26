@@ -1,0 +1,66 @@
+\chapter{Spectral Radius}
+
+\section{Spectral radius}
+
+\begin{definition}[Spectral radius]
+Let $\sigma(A)=\{\lambda_1,\dots,\lambda_n\}$ be the eigenvalues of a square matrix $A$. Its
+spectral radius is the largest absolute value of its eigenvalues:
+\[
+\boxed{\rho(A)=\max_i|\lambda_i|}
+\]
+\end{definition}
+
+\begin{example}
+$A=\begin{bmatrix}2&0\\0&-5\end{bmatrix}$ has eigenvalues $2$ and $-5$, so $\rho(A)=5$.
+\end{example}
+
+The spectral radius measures the largest eigenvalue magnitude, not the largest singular value.
+These two quantities are generally different.
+
+\section{Spectral radius and matrix norm}
+
+\begin{theorem}
+For any matrix norm and every eigenvalue $\lambda$ of $A$,
+\[
+\boxed{|\lambda|\le\rho(A)\le\mn{A}}
+\]
+\end{theorem}
+\begin{proof}
+Let $Ax=\lambda x$ with $x\ne0$, and let $\mathbf1$ be the vector of ones. The matrix
+$X=x\mathbf1^T$ is nonzero and $AX=(Ax)\mathbf1^T=\lambda X$. Taking norms and using
+submultiplicativity,
+\[
+|\lambda|\,\mn{X}=\mn{AX}\le\mn{A}\,\mn{X}.
+\]
+Since $\mn{X}\ne0$, $|\lambda|\le\mn{A}$. This holds for every eigenvalue; take the maximum.
+\end{proof}
+
+\textbf{Interpretation.} The spectral radius is a lower bound on every matrix norm. The norm is
+not necessarily equal to $\rho(A)$, but the next theorem shows it can be made arbitrarily close.
+
+\section{A matrix norm close to the spectral radius}
+
+\begin{theorem}
+For any $A\in\mathbb{C}^{n\times n}$ and any $\epsilon>0$ there is a matrix norm with
+\[
+\boxed{\rho(A)\le\mn{A}\le\rho(A)+\epsilon}
+\]
+\end{theorem}
+\begin{proof}
+The lower bound is the previous theorem. For the upper bound, use the Schur decomposition
+$A=U\Delta U^H$, with $U$ unitary and $\Delta=[d_{ij}]$ upper triangular with diagonal
+$\lambda_1,\dots,\lambda_n$. For $0<t<1$ let $D_t=\operatorname{diag}(1,t,\dots,t^{n-1})$. Then
+\[
+(D_t^{-1}\Delta D_t)_{ij}=t^{\,j-i}d_{ij}\quad(i<j),
+\]
+the diagonal is unchanged and the entries below the diagonal are $0$. As $t\to0^+$ all
+off-diagonal entries tend to $0$, so the maximum column sum
+$\mn{D_t^{-1}\Delta D_t}_1=\max_j\bigl(|\lambda_j|+\sum_{i<j}t^{j-i}|d_{ij}|\bigr)\to\rho(A)$.
+Choose $t$ so small that this is $\le\rho(A)+\epsilon$. With $S=D_t^{-1}U^H$ we have
+$SAS^{-1}=D_t^{-1}\Delta D_t$, hence the norm $\mn{A}_S=\mn{SAS^{-1}}_1$ (a matrix norm by
+Chapter~19) satisfies $\rho(A)\le\mn{A}_S\le\rho(A)+\epsilon$.
+\end{proof}
+
+\textbf{Correction to the original notes.} The scaling must be $D_t^{-1}\Delta D_t$ (entries
+$t^{j-i}d_{ij}$). With $D_t\Delta D_t^{-1}$ the entries are $t^{i-j}d_{ij}$ with $i<j$, which
+grow as $t\to0$ instead of vanishing.

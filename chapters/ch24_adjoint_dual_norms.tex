@@ -1,0 +1,59 @@
+\chapter{Adjoint Norm and Dual Norm}
+
+Two different concepts are discussed here; do not confuse them.
+
+\section{Adjoint matrix norm}
+
+\begin{definition}[Adjoint matrix norm]
+Given a matrix norm $\mn{A}$, its adjoint is
+\[
+\boxed{\mn{A}'=\mn{A^H}}
+\]
+It is again a matrix norm: $\mn{AB}'=\mn{B^HA^H}\le\mn{B^H}\mn{A^H}=\mn{A}'\mn{B}'$.
+\end{definition}
+
+\begin{example}
+\[
+\mn{A}_1'=\mn{A^H}_1=\mn{A}_\infty,\qquad
+\mn{A}_\infty'=\mn{A}_1,\qquad
+\mn{A}_2'=\mn{A^H}_2=\mn{A}_2.
+\]
+\end{example}
+
+A norm is \emph{self-adjoint} if $\mn{A}'=\mn{A}$ for all $A$. The spectral norm is self-adjoint.
+
+\section{Dual vector norm}
+
+\begin{definition}[Dual vector norm]
+\[
+\boxed{\|y\|_D=\max_{\|x\|=1}|y^Hx|}
+\]
+It measures the maximum possible inner product with a unit vector.
+\end{definition}
+
+\begin{center}
+\begin{tabular}{@{}cc@{}}
+\toprule
+Original vector norm & Dual vector norm \\
+\midrule
+$\ell_1$ & $\ell_\infty$ \\
+$\ell_\infty$ & $\ell_1$ \\
+$\ell_2$ & $\ell_2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Dual matrix norm}
+
+\begin{definition}[Dual matrix norm]
+For a matrix norm on $\mathbb{C}^{n\times n}$, the dual norm uses the Frobenius (trace) inner product:
+\[
+\boxed{\mn{A}_D=\max_{\mn{B}\le1}|\operatorname{tr}(B^HA)|}
+\]
+\end{definition}
+
+\begin{keyresult}
+Adjoint matrix norm: $\mn{A^H}$. Dual matrix norm: defined through the trace inner product.
+They are different. The induced $1$, $2$ and $\infty$ norms are the most important to remember; the
+dual norm is more specialized.
+\end{keyresult}

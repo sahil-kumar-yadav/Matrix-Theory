@@ -1,0 +1,71 @@
+\chapter{Matrix Convergence and Gelfand's Formula}
+
+\section{Matrix convergence}
+
+\begin{definition}[Convergence to zero]
+A sequence of matrices $A_k$ converges to zero if $\displaystyle\lim_{k\to\infty}A_k=0$.
+\end{definition}
+
+For a square matrix $A$ we study the sequence $A,A^2,A^3,\dots$ The question: \emph{under what
+condition does $A^k\to0$?} The answer is given by the spectral radius.
+
+\begin{theorem}[Main theorem]
+\[
+\boxed{\lim_{k\to\infty}A^k=0\iff\rho(A)<1}
+\]
+All eigenvalues must lie strictly inside the unit circle.
+\end{theorem}
+\begin{proof}
+\emph{Necessity.} Let $Ax=\lambda x$, $x\ne0$. Then $A^kx=\lambda^kx$. Since $A^k\to0$,
+$\lambda^kx\to0$, and as $x\ne0$, $\lambda^k\to0$, which forces $|\lambda|<1$. This holds for every
+eigenvalue, so $\rho(A)<1$.
+
+\emph{Sufficiency.} Let $\rho(A)<1$ and choose $\epsilon>0$ with $\rho(A)+\epsilon<1$. By
+Chapter~20 there is a matrix norm with $\mn{A}\le\rho(A)+\epsilon<1$. By submultiplicativity
+$\mn{A^k}\le\mn{A}^k\to0$, hence $A^k\to0$.
+\end{proof}
+
+\begin{example}
+$A=\begin{bmatrix}0.5&100\\0&0.5\end{bmatrix}$ has both eigenvalues $0.5$, so $\rho(A)=0.5<1$ and
+$A^k\to0$. But $\mn{A}_\infty=100.5$.
+\end{example}
+
+\textbf{Important distinction.}
+\begin{itemize}
+\item $\rho(A)<1$ is necessary and sufficient for $A^k\to0$.
+\item $\mn{A}<1$ for some matrix norm is sufficient, but a particular norm may exceed $1$ even
+though $A^k\to0$ (as in the example). By the sufficiency proof, $\rho(A)<1$ if and only if
+\emph{some} matrix norm satisfies $\mn{A}<1$.
+\end{itemize}
+
+\section{Gelfand's formula}
+
+\begin{theorem}[Gelfand formula]
+For any matrix norm,
+\[
+\boxed{\rho(A)=\lim_{k\to\infty}\mn{A^k}^{1/k}}
+\]
+\end{theorem}
+\begin{proof}
+\emph{Lower bound.} The eigenvalues of $A^k$ are $\lambda_i^k$ (from the Schur form,
+$A^k=U\Delta^kU^H$ with $\Delta^k$ triangular with diagonal $\lambda_i^k$), so $\rho(A^k)=\rho(A)^k$.
+By Chapter~20, $\rho(A)^k=\rho(A^k)\le\mn{A^k}$, hence $\rho(A)\le\mn{A^k}^{1/k}$.
+
+\emph{Upper bound.} Fix $\epsilon>0$ and take the norm $\mn{\cdot}_\epsilon$ of Chapter~20 with
+$\mn{A}_\epsilon\le\rho(A)+\epsilon$. Then $\mn{A^k}_\epsilon\le\mn{A}_\epsilon^k\le(\rho(A)+\epsilon)^k$.
+By equivalence of norms (Chapter~21) there is $C>0$ with $\mn{X}\le C\mn{X}_\epsilon$, so
+\[
+\mn{A^k}^{1/k}\le C^{1/k}(\rho(A)+\epsilon)\xrightarrow[k\to\infty]{}\rho(A)+\epsilon .
+\]
+Since $\epsilon$ is arbitrary, $\limsup\mn{A^k}^{1/k}\le\rho(A)$. Together with the lower bound the
+limit exists and equals $\rho(A)$.
+\end{proof}
+
+\textbf{Correction to the original notes.} The step ``$\mn{A}\le\rho+\epsilon$ for some norm, hence
+$\mn{A^k}^{1/k}\le\rho+\epsilon$'' is valid only for the special norm $\mn{\cdot}_\epsilon$; passing
+to a given norm needs the constant $C$ from norm equivalence.
+
+\textbf{Application.} Gelfand's formula connects matrix powers with eigenvalue behavior. It is
+useful in stability analysis of iterative algorithms, convergence of iterative linear solvers,
+stability of discrete-time communication and signal-processing systems, and analysis of repeated
+linear transformations.

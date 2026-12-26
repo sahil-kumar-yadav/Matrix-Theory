@@ -1,0 +1,37 @@
+\chapter{Similarity Transformation of Matrix Norms}
+
+\section{Theorem}
+
+\begin{theorem}[Similarity transformation of a matrix norm]
+Let $\mn{\cdot}$ be a matrix norm and $S$ a nonsingular matrix. Then
+\[
+\boxed{\mn{A}_S=\mn{SAS^{-1}}}
+\]
+is also a matrix norm.
+\end{theorem}
+\begin{proof}
+Non-negativity, homogeneity and the triangle inequality follow from the original norm;
+positivity uses that $S$ is nonsingular ($SAS^{-1}=0\iff A=0$). For submultiplicativity,
+insert $S^{-1}S=I$:
+\[
+\mn{AB}_S=\mn{SABS^{-1}}=\mn{(SAS^{-1})(SBS^{-1})}\le\mn{SAS^{-1}}\,\mn{SBS^{-1}}=\mn{A}_S\mn{B}_S .
+\]
+\end{proof}
+
+\section{Connection with induced norms}
+
+Suppose $\mn{\cdot}$ is induced by a vector norm $\|x\|$. Define a new vector norm
+$\|x\|_S=\|Sx\|$. The matrix norm it induces is
+\[
+\max_{\|x\|_S=1}\|Ax\|_S=\max_{\|Sx\|=1}\|SAx\|.
+\]
+Let $y=Sx$, so $x=S^{-1}y$:
+\[
+\boxed{\mn{A}_S=\max_{\|y\|=1}\|SAS^{-1}y\|},
+\]
+which is exactly the induced norm of $SAS^{-1}$.
+
+\textbf{Why is this important?} A similarity transformation changes the representation of a
+matrix without changing its eigenvalues, but it can change the matrix norm. This lets us choose a
+suitable norm to show that a matrix is contractive or convergent (Chapters~20 and~22). It is also
+related to numerical preconditioning, where a change of coordinates can improve numerical behavior.

@@ -1,0 +1,37 @@
+\chapter{Important Formulas: Matrix Norms and Condition Numbers}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{4.6cm}p{9cm}@{}}
+\toprule
+Topic & Important formula \\
+\midrule
+Induced matrix norm & $\mn{A}=\max_{\|x\|=1}\|Ax\|$ \\
+Maximum column sum & $\mn{A}_1=\max_j\sum_i|a_{ij}|$ \\
+Maximum row sum & $\mn{A}_\infty=\max_i\sum_j|a_{ij}|$ \\
+Spectral norm & $\mn{A}_2=\sigma_{\max}(A)=\sqrt{\lambda_{\max}(A^HA)}$ \\
+Spectral radius & $\rho(A)=\max_i|\lambda_i|$ \\
+Spectral radius inequality & $\rho(A)\le\mn{A}$ \\
+Matrix convergence & $A^k\to0\iff\rho(A)<1$ \\
+Gelfand formula & $\rho(A)=\lim_{k\to\infty}\mn{A^k}^{1/k}$ \\
+Neumann condition & $\mn{I-A}<1$ \\
+Neumann inverse & $A^{-1}=\sum_{k=0}^{\infty}(I-A)^k$ \\
+Condition number & $\kappa(A)=\mn{A}\mn{A^{-1}}$ \\
+Spectral condition number & $\kappa_2(A)=\sigma_{\max}(A)/\sigma_{\min}(A)$ \\
+Perturbation invertibility & $\mn{A^{-1}\Delta A}<1$ \\
+Diagonal dominance & $|a_{ii}|>\sum_{j\ne i}|a_{ij}|$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Important distinctions to avoid mistakes}
+
+\begin{enumerate}
+\item $\rho(A)<1$ is necessary and sufficient for $A^k\to0$.
+\item $\mn{A}<1$ is sufficient, but not necessary, for $A^k\to0$.
+\item $\mn{I-A}<1$ guarantees that $A$ is invertible.
+\item $\rho(A)\le\mn{A}$ holds for every matrix norm.
+\item A large condition number means the problem is sensitive to perturbations; it does not
+necessarily mean the matrix is singular.
+\item The spectral norm is the largest singular value, not necessarily the largest absolute eigenvalue.
+\end{enumerate}

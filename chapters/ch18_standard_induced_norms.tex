@@ -1,0 +1,135 @@
+\chapter{Standard Induced Matrix Norms}
+
+\section{Meaning of the induced norm}
+
+Recall the induced matrix norm of Chapter~17:
+\[
+\mn{A}=\max_{x\neq0}\frac{\|Ax\|}{\|x\|}=\max_{\|x\|=1}\|Ax\|.
+\]
+
+\textbf{Physical interpretation.} Consider $y=Ax$, where $x$ is the input vector, $A$ the linear
+transformation and $y$ the output vector. The induced norm measures the \emph{maximum
+amplification} that $A$ can produce. If $\mn{A}=5$, then $\|Ax\|\le5\|x\|$ for every $x$:
+the transformation cannot amplify the input norm by more than a factor $5$.
+
+\textbf{Application.} In wireless communication $y=Hx+n$ ($H$ channel matrix, $x$ transmitted
+symbols, $n$ noise, $y$ received signal). $\mn{H}$ characterizes how much the channel can
+amplify a signal, and $\mn{H^{-1}}$ becomes important in the design of a Zero-Forcing receiver.
+
+\section{Maximum column sum norm}
+
+\begin{definition}[Maximum column sum norm]
+For $A=[a_{ij}]\in\mathbb{C}^{n\times n}$,
+\[
+\boxed{\mn{A}_1=\max_{1\le j\le n}\sum_{i=1}^{n}|a_{ij}|}
+\]
+In words: calculate the sum of absolute values in every column and select the maximum. It is
+induced by the vector $\ell_1$-norm $\|x\|_1=\sum_{i}|x_i|$.
+\end{definition}
+
+\begin{example}
+\[
+A=\begin{bmatrix}1&-2&3\\4&5&-6\\-1&2&3\end{bmatrix}.
+\]
+Column sums: $C_1=1+4+1=6$, $C_2=2+5+2=9$, $C_3=3+6+3=12$. Therefore $\mn{A}_1=12$.
+\end{example}
+
+\begin{theorem}
+$\displaystyle\mn{A}_1=\max_{\|x\|_1=1}\|Ax\|_1$.
+\end{theorem}
+\begin{proof}
+Let the columns of $A$ be $a_1,\dots,a_n$, so $Ax=\sum_j a_jx_j$.
+
+\emph{($\le$)} By the triangle inequality and homogeneity,
+\[
+\|Ax\|_1\le\sum_{j}|x_j|\,\|a_j\|_1\le\Bigl(\sum_j|x_j|\Bigr)\max_k\|a_k\|_1=\|x\|_1\,\mn{A}_1 .
+\]
+For $\|x\|_1=1$ this gives $\max_{\|x\|_1=1}\|Ax\|_1\le\mn{A}_1$.
+
+\emph{($\ge$)} Choose $x=e_k$, the $k$-th standard basis vector, where column $k$ has the largest
+sum. Then $\|e_k\|_1=1$ and $Ae_k=a_k$, so $\max_{\|x\|_1=1}\|Ax\|_1\ge\|a_k\|_1=\max_k\|a_k\|_1=\mn{A}_1$.
+\end{proof}
+
+\section{Maximum row sum norm}
+
+\begin{definition}[Maximum row sum norm]
+\[
+\boxed{\mn{A}_\infty=\max_{1\le i\le n}\sum_{j=1}^{n}|a_{ij}|}
+\]
+In words: calculate the sum of absolute values in every row and select the maximum. It is
+induced by the vector norm $\|x\|_\infty=\max_j|x_j|$.
+\end{definition}
+
+\begin{example}
+For the same $A$: $R_1=1+2+3=6$, $R_2=4+5+6=15$, $R_3=1+2+3=6$. Therefore $\mn{A}_\infty=15$.
+\end{example}
+
+\begin{theorem}
+$\displaystyle\mn{A}_\infty=\max_{\|x\|_\infty=1}\|Ax\|_\infty$.
+\end{theorem}
+\begin{proof}
+\emph{($\le$)} $|(Ax)_i|\le\sum_j|a_{ij}||x_j|\le\bigl(\sum_j|a_{ij}|\bigr)\|x\|_\infty$. Taking the maximum
+over $i$: $\|Ax\|_\infty\le\mn{A}_\infty\|x\|_\infty$.
+
+\emph{($\ge$)} Let row $k$ have the maximum absolute row sum and define
+\[
+z_j=\begin{cases}\overline{a_{kj}}/|a_{kj}|,&a_{kj}\ne0\\1,&a_{kj}=0.\end{cases}
+\]
+Then $\|z\|_\infty=1$ and $a_{kj}z_j=|a_{kj}|$, so $(Az)_k=\sum_j|a_{kj}|=\mn{A}_\infty$. Hence
+$\|Az\|_\infty\ge\mn{A}_\infty$.
+\end{proof}
+
+\textbf{Note.} For complex matrices the conjugate in $z_j$ is necessary; $a_{kj}/|a_{kj}|$ would not
+give $a_{kj}z_j=|a_{kj}|$.
+
+\section{Spectral norm (2-norm)}
+
+\begin{definition}[Spectral norm]
+The spectral norm is the matrix norm induced by the Euclidean vector norm
+$\|x\|_2=\sqrt{\sum_i|x_i|^2}$:
+\[
+\boxed{\mn{A}_2=\max_{\|x\|_2=1}\|Ax\|_2=\sigma_{\max}(A)}
+\]
+where $\sigma_{\max}(A)$ is the largest singular value of $A$.
+\end{definition}
+
+\begin{proof}[Proof using the SVD]
+Write $A=U\Sigma V^H$ with $U,V$ unitary and $\Sigma=\operatorname{diag}(\sigma_1,\dots,\sigma_n)$,
+$\sigma_1\ge\cdots\ge\sigma_n\ge0$. Unitary matrices preserve Euclidean norms, so
+$\|Ax\|_2=\|\Sigma V^Hx\|_2$. Put $y=V^Hx$; then $\|y\|_2=\|x\|_2$ and
+\[
+\mn{A}_2=\max_{\|y\|_2=1}\|\Sigma y\|_2,\qquad
+\|\Sigma y\|_2^2=\sum_{i}\sigma_i^2|y_i|^2\le\sigma_1^2\sum_i|y_i|^2=\sigma_1^2 .
+\]
+Equality is attained at $y=e_1$. Therefore $\mn{A}_2=\sigma_1(A)$.
+\end{proof}
+
+\textbf{Connection with eigenvalues.}
+\[
+\boxed{\mn{A}_2=\sqrt{\lambda_{\max}(A^HA)}}
+\]
+because $\|Ax\|_2^2=x^HA^HAx$, whose maximum over unit vectors is the largest eigenvalue of $A^HA$.
+
+\textbf{Application.} In MIMO communication $y=Hx+n$, the singular values of $H$ describe the
+strength of independent spatial modes: a large singular value is a strong mode, a small one a
+weak mode, and a zero singular value is a mode that cannot be recovered uniquely. The spectral
+norm is the maximum channel amplification; the smallest singular value is especially important
+for Zero-Forcing detection.
+
+\section{Summary of the three norms}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Matrix norm & Definition & Induced by \\
+\midrule
+Maximum column sum & $\max_j\sum_i|a_{ij}|$ & $\ell_1$-norm \\
+Maximum row sum & $\max_i\sum_j|a_{ij}|$ & $\ell_\infty$-norm \\
+Spectral norm & $\sigma_{\max}(A)$ & $\ell_2$-norm \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keyresult}
+$\mn{A}_1=\mn{A^T}_\infty$, and for complex matrices $\mn{A}_1=\mn{A^H}_\infty$.
+\end{keyresult}

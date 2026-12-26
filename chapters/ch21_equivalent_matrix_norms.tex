@@ -1,0 +1,19 @@
+\chapter{Equivalent Matrix Norms}
+
+\section{Theorem}
+
+\begin{theorem}[Equivalence of matrix norms]
+Any two norms on a finite-dimensional vector space are equivalent (Chapter~13). Since
+$\mathbb{C}^{n\times n}$ is finite-dimensional, any two matrix norms
+$\mn{\cdot}_\alpha$, $\mn{\cdot}_\beta$ on it are equivalent: there are constants $c_1,c_2>0$ with
+\[
+\boxed{c_1\mn{A}_\alpha\le\mn{A}_\beta\le c_2\mn{A}_\alpha}\quad\text{for every }A.
+\]
+\end{theorem}
+
+\textbf{Meaning.} Different matrix norms give different numerical values for the same matrix, but
+they measure the same underlying notion of convergence: $A_k\to0$ under one matrix norm if and only
+if $A_k\to0$ under any other.
+
+\textbf{Why is this important?} You may use the infinity norm for one proof and the spectral norm for
+another; conclusions about matrix convergence remain valid.

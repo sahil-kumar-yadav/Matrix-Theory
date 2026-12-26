@@ -1,0 +1,68 @@
+\chapter{Perturbation of the Matrix Inverse}
+
+\section{Problem}
+
+We want $A^{-1}$, but because of computational or measurement errors we actually have
+$B=A+\Delta A$, where $A$ is the original matrix, $\Delta A$ the perturbation and $B$ the perturbed
+matrix. Questions: (1) when is $B$ still invertible? (2) how much does $B^{-1}$ differ from $A^{-1}$?
+
+\section{Condition for invertibility}
+
+\begin{theorem}
+\[
+\boxed{\mn{A^{-1}\Delta A}<1\ \Longrightarrow\ A+\Delta A\text{ is nonsingular}}
+\]
+\end{theorem}
+\begin{proof}
+Write $B=A(I+E)$ with $E=A^{-1}\Delta A$. Since $\mn{I-(I+E)}=\mn{E}<1$, the Neumann series theorem
+(Chapter~23) shows $I+E$ is invertible. Both $A$ and $I+E$ are invertible, so $B$ is invertible.
+\end{proof}
+
+\section{Difference between the two inverses}
+
+Since $\Delta A=B-A$,
+\[
+A^{-1}\Delta A\,B^{-1}=A^{-1}(B-A)B^{-1}=A^{-1}BB^{-1}-A^{-1}AB^{-1},
+\]
+so
+\[
+\boxed{A^{-1}-B^{-1}=A^{-1}\Delta A\,B^{-1}}
+\]
+
+\section{Upper bound on the perturbed inverse}
+
+From the identity above, $B^{-1}=A^{-1}-(A^{-1}\Delta A)B^{-1}$. Taking norms,
+\[
+\mn{B^{-1}}\le\mn{A^{-1}}+\mn{A^{-1}\Delta A}\,\mn{B^{-1}},
+\]
+so $\bigl(1-\mn{A^{-1}\Delta A}\bigr)\mn{B^{-1}}\le\mn{A^{-1}}$. Therefore, when $\mn{A^{-1}\Delta A}<1$,
+\[
+\boxed{\mn{B^{-1}}\le\frac{\mn{A^{-1}}}{1-\mn{A^{-1}\Delta A}}}
+\]
+
+\section{Bound on the inverse error}
+
+From $A^{-1}-B^{-1}=(A^{-1}\Delta A)B^{-1}$ and the bound above,
+\[
+\boxed{\mn{A^{-1}-B^{-1}}\le\frac{\mn{A^{-1}}\,\mn{A^{-1}\Delta A}}{1-\mn{A^{-1}\Delta A}}}
+\]
+Using $\mn{A^{-1}\Delta A}\le\mn{A^{-1}}\mn{\Delta A}$ in the numerator gives the weaker but simpler form
+\[
+\boxed{\mn{A^{-1}-B^{-1}}\le\frac{\mn{A^{-1}}^2\mn{\Delta A}}{1-\mn{A^{-1}\Delta A}}}
+\]
+\textbf{Correction to the original notes.} The two forms are not equal: the first is at least as
+tight as the second.
+
+\section{Relative error bound}
+
+Divide by $\mn{A^{-1}}$ and use $\mn{A^{-1}}\mn{\Delta A}=\kappa(A)\dfrac{\mn{\Delta A}}{\mn{A}}$ (the
+condition number $\kappa(A)$ is defined in Chapter~26). Since $\mn{A^{-1}\Delta A}\le\kappa(A)\mn{\Delta A}/\mn{A}$,
+the denominator can be replaced by a smaller one, giving
+\[
+\boxed{\frac{\mn{A^{-1}-B^{-1}}}{\mn{A^{-1}}}\le
+\frac{\kappa(A)\dfrac{\mn{\Delta A}}{\mn{A}}}{1-\kappa(A)\dfrac{\mn{\Delta A}}{\mn{A}}}},
+\qquad\text{provided }\ \kappa(A)\frac{\mn{\Delta A}}{\mn{A}}<1 .
+\]
+\textbf{What it tells us.} The error depends on the condition number of $A$ and on the relative size
+of the perturbation. Even a small perturbation can produce a large inverse error if the matrix is
+ill-conditioned.

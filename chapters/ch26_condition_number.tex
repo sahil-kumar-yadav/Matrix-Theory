@@ -1,0 +1,81 @@
+\chapter{Condition Number}
+
+\section{Condition number}
+
+\begin{definition}[Condition number]
+For a nonsingular matrix $A$ and a matrix norm,
+\[
+\boxed{\kappa(A)=\mn{A}\,\mn{A^{-1}}},\qquad\text{and}\quad\kappa(A)=\infty\text{ for singular }A.
+\]
+It measures how sensitive a matrix problem is to small perturbations.
+\end{definition}
+
+\begin{itemize}
+\item \textbf{Well-conditioned} (stable): small condition number, generally close to $1$; small
+input errors give relatively small output errors.
+\item \textbf{Ill-conditioned} (sensitive): large condition number; small input errors can give
+large output errors.
+\end{itemize}
+
+\begin{theorem}
+$\kappa(A)\ge1$.
+\end{theorem}
+\begin{proof}
+$I=AA^{-1}$, so by submultiplicativity $\mn{I}\le\mn{A}\mn{A^{-1}}=\kappa(A)$. For induced norms
+$\mn{I}=1$; for any matrix norm $\mn{I}\ge1$ (Chapter~17). Hence $\kappa(A)\ge1$.
+\end{proof}
+
+\section{Condition number in the spectral norm}
+
+Since $\mn{A}_2=\sigma_{\max}(A)$ and $\mn{A^{-1}}_2=1/\sigma_{\min}(A)$,
+\[
+\boxed{\kappa_2(A)=\frac{\sigma_{\max}(A)}{\sigma_{\min}(A)}}
+\]
+
+\begin{example}
+$\sigma_{\max}=100$, $\sigma_{\min}=0.01$: $\kappa_2(A)=100/0.01=10000$, a highly ill-conditioned matrix.
+\end{example}
+
+\section{Properties}
+
+\begin{enumerate}
+\item \textbf{Product:} $\boxed{\kappa(AB)\le\kappa(A)\kappa(B)}$, because
+$\mn{AB}\mn{B^{-1}A^{-1}}\le\mn{A}\mn{B}\mn{B^{-1}}\mn{A^{-1}}$.
+\item \textbf{Unitary matrices:} $\boxed{\kappa_2(UAV)=\kappa_2(A)}$ for unitary $U,V$, because unitary
+transformations preserve singular values.
+\end{enumerate}
+
+\section{A priori error bound for linear systems}
+
+We want to solve $Ax=b$ ($A$ nonsingular, $b\ne0$), but solve a perturbed system
+\[
+(A+\Delta A)\tilde x=b+\Delta b,\qquad\tilde x=x+\Delta x .
+\]
+Here $\|\cdot\|$ is a vector norm and $\mn{\cdot}$ a compatible (e.g.\ induced) matrix norm, so
+$\|Ax\|\le\mn{A}\|x\|$.
+
+\textbf{Derivation.} Expanding $(A+\Delta A)(x+\Delta x)=b+\Delta b$ and using $Ax=b$,
+\[
+A\Delta x+\Delta A\,x+\Delta A\,\Delta x=\Delta b\ \Longrightarrow\
+(A+\Delta A)\Delta x=\Delta b-\Delta A\,x,
+\]
+\[
+\boxed{\Delta x=(A+\Delta A)^{-1}(\Delta b-\Delta A\,x)}
+\]
+Taking norms and using $\mn{(A+\Delta A)^{-1}}\le\mn{A^{-1}}/(1-\mn{A^{-1}\Delta A})$ (Chapter~25),
+\[
+\|\Delta x\|\le\frac{\mn{A^{-1}}}{1-\mn{A^{-1}\Delta A}}\bigl(\|\Delta b\|+\mn{\Delta A}\|x\|\bigr).
+\]
+Divide by $\|x\|$. From $b=Ax$, $\|b\|\le\mn{A}\|x\|$, so $1/\|x\|\le\mn{A}/\|b\|$ and
+$\|\Delta b\|/\|x\|\le\mn{A}\|\Delta b\|/\|b\|$. Hence
+\[
+\boxed{\frac{\|\Delta x\|}{\|x\|}\le\frac{\kappa(A)}{1-\mn{A^{-1}\Delta A}}
+\left(\frac{\|\Delta b\|}{\|b\|}+\frac{\mn{\Delta A}}{\mn{A}}\right)}
+\]
+Using $\mn{A^{-1}\Delta A}\le\kappa(A)\mn{\Delta A}/\mn{A}$, the convenient version is
+\[
+\boxed{\frac{\|\Delta x\|}{\|x\|}\le\frac{\kappa(A)}{1-\kappa(A)\dfrac{\mn{\Delta A}}{\mn{A}}}
+\left(\frac{\|\Delta b\|}{\|b\|}+\frac{\mn{\Delta A}}{\mn{A}}\right)},
+\quad\text{provided }\ \kappa(A)\frac{\mn{\Delta A}}{\mn{A}}<1 .
+\]
+This requires $b\ne0$ because it contains $\|\Delta b\|/\|b\|$.

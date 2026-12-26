@@ -1,0 +1,43 @@
+\chapter{Applications in Communication and Signal Processing}
+
+\section{Zero-Forcing detection in MIMO}
+
+For the MIMO channel $y=Hx+n$, a Zero-Forcing receiver estimates $\hat x=H^{-1}y$. Substituting,
+\[
+\boxed{\hat x=H^{-1}(Hx+n)=x+H^{-1}n}
+\]
+so the noise is multiplied by $H^{-1}$. If $H$ has a very small singular value,
+$\sigma_{\min}(H)\approx0$, then $\|H^{-1}\|_2=1/\sigma_{\min}(H)$ becomes very large and the noise is
+amplified severely. This is a fundamental limitation of Zero-Forcing detection, and the reason MMSE
+detection is often preferred in noisy or poorly conditioned channels.
+
+\begin{example}
+$H=\begin{bmatrix}1&0\\0&0.01\end{bmatrix}$ has singular values $\sigma_1=1$, $\sigma_2=0.01$, so
+$\kappa_2(H)=1/0.01=100$. The second spatial stream is much weaker than the first. The ZF receiver
+uses $H^{-1}=\begin{bmatrix}1&0\\0&100\end{bmatrix}$, so the noise in the second stream is amplified by
+a factor $100$.
+\end{example}
+
+\section{Where these tools appear}
+
+\begin{itemize}
+\item \textbf{MIMO detection:} matrix norms and condition numbers describe channel amplification,
+noise enhancement and the stability of ZF and MMSE receivers.
+\item \textbf{OFDM channel estimation and equalization:} estimation involves solving linear systems;
+conditioning affects accuracy and numerical stability.
+\item \textbf{Radar detection and estimation:} eigenvalues and condition numbers of covariance matrices
+affect covariance inversion, adaptive filtering and detector stability.
+\item \textbf{Iterative signal-processing algorithms:} repeated updates with a matrix depend on the
+spectral radius for convergence and stability.
+\item \textbf{Channel equalization:} inverse filtering and linear equalizers become sensitive to noise
+and estimation errors when the channel matrix is ill-conditioned.
+\end{itemize}
+
+\section{Four connections to understand best}
+
+\begin{itemize}
+\item \textbf{Matrix norms:} how much can a channel or linear transformation amplify a signal?
+\item \textbf{Spectral radius:} will an iterative signal-processing algorithm converge?
+\item \textbf{Condition number:} will small channel estimation errors produce large detection errors?
+\item \textbf{Neumann series:} can a matrix inverse be approximated by a convergent series?
+\end{itemize}

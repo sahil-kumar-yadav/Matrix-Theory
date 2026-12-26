@@ -25,5 +25,16 @@ chapters/
   ch15_holder_inequality.tex
   ch16_norm_formulas.tex          (formula sheet)
   ch17_matrix_norms.tex           (matrix norm, examples, induced norm, comparison)
+  ch18_standard_induced_norms.tex  (column sum, row sum, spectral norm)
+  ch19_similarity_transformation.tex
+  ch20_spectral_radius.tex
+  ch21_equivalent_matrix_norms.tex
+  ch22_matrix_convergence.tex     (A^k -> 0, Gelfand formula)
+  ch23_neumann_diagonal_dominance.tex
+  ch24_adjoint_dual_norms.tex
+  ch25_perturbation_inverse.tex
+  ch26_condition_number.tex       (condition number, a priori error bound)
+  ch27_applications.tex           (ZF/MIMO and other applications)
+  ch28_matrix_norm_formulas.tex   (formula sheet)
 templates/concept_template.tex    skeleton for a new topic
 ```
