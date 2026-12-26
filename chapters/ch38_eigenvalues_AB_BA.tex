@@ -1,0 +1,23 @@
+\chapter{Eigenvalues of \texorpdfstring{$AB$ and $BA$}{AB and BA}}
+\label{ch:abba}
+
+Let $A\in M_{m,n}$ and $B\in M_{n,m}$ with $m\le n$. Then $AB$ is $m\times m$ and $BA$ is $n\times n$.
+
+\begin{theorem}
+\[
+\boxed{p_{BA}(t)=t^{\,n-m}\,p_{AB}(t)}
+\]
+So the eigenvalues of $BA$ are those of $AB$ together with $n-m$ additional zeros (counting algebraic
+multiplicities).
+\end{theorem}
+\begin{proof}
+For $t\ne0$ compute $\det\begin{bmatrix}tI_m&A\\B&I_n\end{bmatrix}$ in two ways using Schur complements:
+\[
+\det(I_n)\det(tI_m-AB)=\det(tI_m)\det\bigl(I_n-\tfrac1tBA\bigr)=t^{m-n}\det(tI_n-BA).
+\]
+Hence $\det(tI_n-BA)=t^{n-m}\det(tI_m-AB)$ for all $t\ne0$, and therefore as polynomials.
+\end{proof}
+
+\textbf{Special case $m=n$.} $AB$ and $BA$ have the same characteristic polynomial. If $A$ or $B$ is
+nonsingular they are similar: $A^{-1}(AB)A=BA$ (and $B(AB)B^{-1}=BA$ if $B$ is nonsingular), so
+$\boxed{AB\sim BA}$.

@@ -1,0 +1,39 @@
+\chapter{Left Eigenvectors}
+\label{ch:left-eig}
+
+\section{Definition}
+
+\begin{definition}[Left eigenvector]
+A nonzero $y\in\mathbb{C}^n$ is a left eigenvector of $A$ for $\lambda$ if
+\[
+\boxed{y^HA=\lambda y^H}
+\]
+For real matrices, $y^TA=\lambda y^T$. (The vectors $x$ with $Ax=\lambda x$ are the \emph{right}
+eigenvectors.)
+\end{definition}
+
+Taking conjugate transposes, $y^HA=\lambda y^H\iff A^Hy=\overline\lambda y$: a left eigenvector of $A$ is
+an eigenvector of $A^H$ for $\overline\lambda$ (consistent with $\sigma(A^H)=\overline{\sigma(A)}$,
+Chapter~\ref{ch:eig-properties}). For $\lambda=0$ this is the left null space $\Nul(A^T)$ of
+Chapter~\ref{ch:four-subspaces}.
+
+\section{Left and right eigenvectors}
+
+\begin{theorem}
+If $Ax=\lambda x$ and $y^HA=\mu y^H$, then
+\[
+\boxed{\lambda\ne\mu\implies y^Hx=0}
+\]
+\end{theorem}
+\begin{proof}
+$y^HAx=\lambda y^Hx$ and $y^HAx=\mu y^Hx$, so $(\lambda-\mu)y^Hx=0$.
+\end{proof}
+
+A left eigenvector for one eigenvalue is orthogonal (in the complex inner-product sense) to a right
+eigenvector for a different eigenvalue.
+
+\section{Left and right eigenvectors of similar matrices}
+
+Let $B=S^{-1}AS$. If $Bx=\lambda x$ then $A(Sx)=\lambda(Sx)$, so $\boxed{Sx\text{ is a right eigenvector of }A}$.
+If $y^HB=\lambda y^H$ then $y^HS^{-1}A=\lambda y^HS^{-1}$, i.e.\ $(S^{-H}y)^HA=\lambda(S^{-H}y)^H$, so
+$\boxed{S^{-H}y\text{ is a left eigenvector of }A}$, where $S^{-H}=(S^{-1})^H$.

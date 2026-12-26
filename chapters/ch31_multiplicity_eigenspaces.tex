@@ -1,0 +1,75 @@
+\chapter{Eigenvalue Multiplicity and Eigenspaces}
+\label{ch:multiplicity}
+
+\section{Algebraic multiplicity}
+
+\begin{definition}[Algebraic multiplicity]
+If $p_A(t)=(t-\lambda)^kq(t)$ with $q(\lambda)\ne0$, then $\boxed{\mathrm{AM}(\lambda)=k}$: the number of
+times $\lambda$ is a root of the characteristic polynomial.
+\end{definition}
+
+\begin{example}
+$p_A(t)=(t-2)^3(t-5)^2$: eigenvalue $2$ has $\mathrm{AM}=3$ and eigenvalue $5$ has $\mathrm{AM}=2$.
+\end{example}
+
+\section{Eigenspace and geometric multiplicity}
+
+\begin{definition}[Eigenspace]
+\[
+\boxed{E_\lambda(A)=\Nul(A-\lambda I)}
+\]
+It contains the zero vector, but only its nonzero elements are eigenvectors.
+\end{definition}
+
+\begin{definition}[Geometric multiplicity]
+\[
+\boxed{\mathrm{GM}(\lambda)=\dim\Nul(A-\lambda I)}
+\]
+the number of linearly independent eigenvectors associated with $\lambda$.
+\end{definition}
+
+\section{Relationship between AM and GM}
+
+\begin{theorem}
+For every eigenvalue, $\boxed{1\le\mathrm{GM}(\lambda)\le\mathrm{AM}(\lambda)}$.
+\end{theorem}
+\begin{proof}
+$\mathrm{GM}\ge1$ because $A-\lambda I$ is singular. Let $g=\mathrm{GM}(\lambda)$ and take a basis of
+$E_\lambda$; extend it to a basis of $\mathbb{C}^n$ and let $S$ be the matrix of these basis vectors.
+Then $S^{-1}AS=\begin{bmatrix}\lambda I_g&*\\0&C\end{bmatrix}$, so
+$p_A(t)=(t-\lambda)^g\det(tI-C)$ (Chapter~\ref{ch:similarity}), which gives $\mathrm{AM}\ge g$.
+\end{proof}
+
+\begin{definition}[Types of eigenvalues]
+\begin{itemize}
+\item \textbf{Simple:} $\mathrm{AM}=1$.
+\item \textbf{Semisimple:} $\mathrm{AM}=\mathrm{GM}$.
+\item \textbf{Defective:} $\mathrm{GM}<\mathrm{AM}$.
+\end{itemize}
+A matrix is defective if at least one eigenvalue is defective, and non-defective if all its
+eigenvalues are semisimple.
+\end{definition}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Condition & Classification \\
+\midrule
+$\mathrm{AM}=\mathrm{GM}=1$ & Simple and semisimple \\
+$\mathrm{AM}=\mathrm{GM}>1$ & Semisimple, not simple \\
+$\mathrm{AM}>\mathrm{GM}$ & Defective \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{example}
+\begin{itemize}
+\item $A_1=\begin{bmatrix}1&0\\0&2\end{bmatrix}$: eigenvalues $1,2$, each with $\mathrm{AM}=\mathrm{GM}=1$
+(simple and semisimple).
+\item $A_2=\begin{bmatrix}1&0\\0&1\end{bmatrix}$: $p_A(t)=(t-1)^2$, $\mathrm{AM}=2$ and $A_2-I=0$ gives
+$\mathrm{GM}=2$ (semisimple, not simple).
+\item $A_3=\begin{bmatrix}1&1\\0&1\end{bmatrix}$: $p_A(t)=(t-1)^2$, $\mathrm{AM}=2$. $A_3-I=\begin{bmatrix}0&1\\0&0\end{bmatrix}$
+forces $x_2=0$, so only one independent eigenvector: $\mathrm{GM}=1$. The eigenvalue and the
+matrix are defective.
+\end{itemize}
+\end{example}

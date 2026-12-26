@@ -1,4 +1,5 @@
 \chapter{Matrix Convergence and Gelfand's Formula}
+\label{ch:convergence}
 
 \section{Matrix convergence}
 
@@ -47,7 +48,7 @@ For any matrix norm,
 \]
 \end{theorem}
 \begin{proof}
-\emph{Lower bound.} The eigenvalues of $A^k$ are $\lambda_i^k$ (from the Schur form,
+\emph{Lower bound.} The eigenvalues of $A^k$ are $\lambda_i^k$ (spectral mapping, Chapter~\ref{ch:poly-matrix}; from the Schur form,
 $A^k=U\Delta^kU^H$ with $\Delta^k$ triangular with diagonal $\lambda_i^k$), so $\rho(A^k)=\rho(A)^k$.
 By Chapter~20, $\rho(A)^k=\rho(A^k)\le\mn{A^k}$, hence $\rho(A)\le\mn{A^k}^{1/k}$.
 

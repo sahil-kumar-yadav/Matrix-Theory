@@ -1,0 +1,72 @@
+\chapter{Eigenvalues and Eigenvectors}
+\label{ch:eigen}
+
+\section{Definition}
+
+\begin{definition}[Eigenvalue and eigenvector]
+Let $A$ be an $n\times n$ matrix. A \emph{nonzero} vector $x$ is an eigenvector of $A$ if
+\[
+\boxed{Ax=\lambda x}
+\]
+for some scalar $\lambda$, called the corresponding eigenvalue.
+\end{definition}
+
+In simple words, multiplying an eigenvector by $A$ only scales it by $\lambda$ (reversing it if
+$\lambda<0$): the line spanned by $x$ is not changed. The zero vector cannot be an eigenvector.
+
+\section{Computing eigenvalues}
+
+Rearranging $Ax=\lambda x$ gives $(A-\lambda I)x=0$. Since $x\ne0$, this homogeneous system has a
+nontrivial solution, so $A-\lambda I$ is singular (Chapter~\ref{ch:invertible}). Therefore
+\[
+\boxed{\det(A-\lambda I)=0}\qquad\text{(characteristic equation)}.
+\]
+
+\begin{definition}[Characteristic polynomial]
+For $A\in M_n$,
+\[
+\boxed{p_A(t)=\det(tI-A)}
+\]
+is a polynomial of degree $n$. The eigenvalues are the roots of $p_A(t)=0$.
+\end{definition}
+
+The conventions $\det(tI-A)$ and $\det(A-tI)$ differ only by the factor $(-1)^n$, so they give the
+same eigenvalues.
+
+\section{Computing eigenvectors}
+
+For each eigenvalue $\lambda$, solve the homogeneous system
+\[
+\boxed{(A-\lambda I)x=0}
+\]
+Its nonzero solutions are the eigenvectors. Any nonzero scalar multiple of an eigenvector is also
+an eigenvector.
+
+\begin{example}
+Let $A=\begin{bmatrix}7&-2\\4&1\end{bmatrix}$. Then
+\[
+\begin{vmatrix}7-\lambda&-2\\4&1-\lambda\end{vmatrix}=(7-\lambda)(1-\lambda)+8=\lambda^2-8\lambda+15=(\lambda-3)(\lambda-5),
+\]
+so $\lambda_1=5$, $\lambda_2=3$.
+
+\emph{For $\lambda_1=5$:} $A-5I=\begin{bmatrix}2&-2\\4&-4\end{bmatrix}$, so $x_1=x_2$ and
+$x^{(1)}=\begin{bmatrix}1\\1\end{bmatrix}$. Check: $Ax^{(1)}=(5,5)^T$. \checkmark
+
+\emph{For $\lambda_2=3$:} $A-3I=\begin{bmatrix}4&-2\\4&-2\end{bmatrix}$, so $2x_1=x_2$ and
+$x^{(2)}=\begin{bmatrix}1\\2\end{bmatrix}$. Check: $Ax^{(2)}=(3,6)^T=3x^{(2)}$. \checkmark
+\end{example}
+
+\section{Spectrum}
+
+\begin{definition}[Spectrum]
+The spectrum of $A$ is the set of its eigenvalues:
+\[
+\boxed{\sigma(A)=\{\lambda\in\mathbb{C}:\det(A-\lambda I)=0\}}
+\]
+\end{definition}
+
+In the example, $\sigma(A)=\{3,5\}$. The spectral radius $\rho(A)=\max_{\lambda\in\sigma(A)}|\lambda|$ is
+studied in Chapter~\ref{ch:spectral-radius}.
+
+\textbf{Notation.} $\sigma(A)$ is the spectrum (set of eigenvalues), while $\sigma_{\max}$,
+$\sigma_{\min}$ with subscripts denote singular values (Chapter~\ref{ch:induced}).

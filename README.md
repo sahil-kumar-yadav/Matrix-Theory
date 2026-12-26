@@ -36,5 +36,9 @@ chapters/
   ch26_condition_number.tex       (condition number, a priori error bound)
   ch27_applications.tex           (ZF/MIMO and other applications)
   ch28_matrix_norm_formulas.tex   (formula sheet)
+  ch29-ch41: eigenvalues & eigenvectors, properties, multiplicity/eigenspaces, independence,
+             similarity (+Schur), diagonalization, polynomial of a matrix, existence, simultaneous
+             diagonalization, AB vs BA, left eigenvectors, Hermitian matrices, Rayleigh quotient
+  ch42_eigenvalue_formulas.tex    (formula sheet)
 templates/concept_template.tex    skeleton for a new topic
 ```

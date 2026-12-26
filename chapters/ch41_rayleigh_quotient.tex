@@ -1,0 +1,34 @@
+\chapter{Quadratic Optimization and the Rayleigh Quotient}
+\label{ch:rayleigh}
+
+Consider, for a real symmetric matrix $A$,
+\[
+\boxed{\begin{aligned}\text{maximize}\quad&x^TAx\\\text{subject to}\quad&x^Tx=1\end{aligned}}
+\]
+The objective $x^TAx$ is a \emph{quadratic form}; the constraint keeps $x$ on the unit sphere.
+
+\section{Lagrange multiplier method}
+
+\paragraph{Step 1: Lagrangian.} $L(x,\lambda)=x^TAx-\lambda(x^Tx-1)$.
+
+\paragraph{Step 2: Differentiate.} $\dfrac{\partial(x^TAx)}{\partial x}=(A+A^T)x=2Ax$ (since $A=A^T$)
+and $\dfrac{\partial(x^Tx)}{\partial x}=2x$. So $\dfrac{\partial L}{\partial x}=2Ax-2\lambda x=0$, i.e.
+\[
+\boxed{Ax=\lambda x},
+\]
+exactly the eigenvalue equation.
+
+\paragraph{Step 3: Value.} Multiplying by $x^T$ and using $x^Tx=1$: $x^TAx=\lambda$. The optimum is
+therefore an eigenvalue, and the largest possible value is the largest one:
+\[
+\boxed{\max_{x^Tx=1}x^TAx=\lambda_{\max}(A)}
+\]
+attained at a unit eigenvector for $\lambda_{\max}$ (the Rayleigh quotient maximum principle).
+
+\textbf{Second proof.} By the spectral theorem write $x=Qy$ with $\|y\|=1$; then
+$x^TAx=\sum_i\lambda_iy_i^2\le\lambda_{\max}\sum_iy_i^2=\lambda_{\max}$, with equality for
+$y=e_{\max}$. Similarly the minimum is $\lambda_{\min}(A)$.
+
+\textbf{Connection.} For a complex Hermitian matrix the same holds with $x^HAx$. Applying it to the
+Hermitian matrix $A^HA$ gives $\max_{\|x\|_2=1}\|Ax\|_2^2=\max x^HA^HAx=\lambda_{\max}(A^HA)$, which is why
+$\mn{A}_2=\sqrt{\lambda_{\max}(A^HA)}$ in Chapter~\ref{ch:induced}.

@@ -1,0 +1,57 @@
+\chapter{Hermitian Matrices}
+\label{ch:hermitian}
+
+\section{Definition}
+
+\begin{definition}[Hermitian matrix]
+A square complex matrix is Hermitian if
+\[
+\boxed{A=A^H}.
+\]
+For a real matrix this reads $A=A^T$: a \emph{real symmetric} matrix.
+\end{definition}
+
+\begin{example}
+$A=\begin{bmatrix}2&1+j\\1-j&3\end{bmatrix}$ is Hermitian; $B=\begin{bmatrix}2&1\\1&3\end{bmatrix}$ is real
+symmetric (and Hermitian).
+\end{example}
+
+\section{Real eigenvalues}
+
+\begin{theorem}
+Every eigenvalue of a Hermitian matrix is real.
+\end{theorem}
+\begin{proof}
+Let $Ax=\lambda x$, $x\ne0$. Multiplying by $x^H$: $x^HAx=\lambda x^Hx$ (1). Taking the complex conjugate of
+(1) and using $A^H=A$: $x^HAx=\overline\lambda x^Hx$ (2). Subtracting, $(\lambda-\overline\lambda)x^Hx=0$,
+and $x^Hx>0$, so $\lambda=\overline\lambda$.
+\end{proof}
+
+\section{Orthogonal eigenvectors}
+
+\begin{theorem}
+For a Hermitian matrix, eigenvectors corresponding to distinct eigenvalues are orthogonal.
+\end{theorem}
+\begin{proof}
+Let $Ax=\lambda x$ and $Ay=\mu y$ with $\lambda\ne\mu$. Since $A=A^H$ and $\mu$ is real,
+$y^HA=(Ay)^H=\mu y^H$, so $y$ is also a \emph{left} eigenvector for $\mu$. By Chapter~\ref{ch:left-eig},
+$\lambda\ne\mu$ implies $y^Hx=0$.
+\end{proof}
+
+\section{Spectral theorem}
+
+\begin{theorem}[Spectral theorem for Hermitian matrices]
+Every Hermitian matrix is unitarily diagonalizable:
+\[
+\boxed{A=U\Lambda U^H},
+\]
+with $U$ unitary ($U^HU=UU^H=I$, columns are orthonormal eigenvectors) and $\Lambda$ real diagonal. For a
+real symmetric matrix, $\boxed{A=Q\Lambda Q^T}$ with $Q$ orthogonal.
+\end{theorem}
+\begin{proof}
+By Schur, $A=U\Delta U^H$ with $\Delta$ upper triangular. $A=A^H$ gives $\Delta=\Delta^H$, which is also
+lower triangular, so $\Delta$ is diagonal (and real).
+\end{proof}
+
+This is stronger than ordinary diagonalization: the eigenvector matrix can be chosen with orthonormal
+columns (within a repeated eigenvalue, choose an orthonormal basis of its eigenspace).

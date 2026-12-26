@@ -1,0 +1,23 @@
+\chapter{Linear Independence of Eigenvectors}
+\label{ch:eig-independence}
+
+\begin{theorem}
+Eigenvectors corresponding to distinct eigenvalues are linearly independent.
+\end{theorem}
+\begin{proof}
+Let $\lambda_1,\dots,\lambda_k$ be distinct eigenvalues with eigenvectors $x^{(1)},\dots,x^{(k)}$, and
+suppose $\alpha_1x^{(1)}+\cdots+\alpha_kx^{(k)}=0$. Apply $B=(A-\lambda_2I)\cdots(A-\lambda_kI)$. For
+$j\ge2$ one factor kills $x^{(j)}$ (since $(A-\lambda_jI)x^{(j)}=0$, and the factors commute), while
+$Bx^{(1)}=\prod_{j=2}^{k}(\lambda_1-\lambda_j)\,x^{(1)}$. Hence
+\[
+\alpha_1\prod_{j=2}^{k}(\lambda_1-\lambda_j)\,x^{(1)}=0 .
+\]
+The eigenvalues are distinct and $x^{(1)}\ne0$, so $\alpha_1=0$. The same argument (omitting a
+different factor each time) gives $\alpha_2=\cdots=\alpha_k=0$.
+\end{proof}
+
+\begin{keyresult}
+If an $n\times n$ matrix has $n$ distinct eigenvalues, it has $n$ linearly independent eigenvectors,
+so it is diagonalizable (Chapter~\ref{ch:diagonalization}). The converse is false: a matrix can be
+diagonalizable with repeated eigenvalues.
+\end{keyresult}

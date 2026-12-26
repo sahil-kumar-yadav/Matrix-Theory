@@ -1,0 +1,32 @@
+\chapter{Simultaneous Diagonalization}
+\label{ch:simdiag}
+
+\begin{definition}[Simultaneously diagonalizable]
+$A$ and $B$ are simultaneously diagonalizable if one nonsingular $S$ gives
+\[
+\boxed{S^{-1}AS=\Lambda_1},\qquad\boxed{S^{-1}BS=\Lambda_2}
+\]
+with $\Lambda_1,\Lambda_2$ diagonal: the same eigenvector basis diagonalizes both.
+\end{definition}
+
+\begin{theorem}
+Let $A$ and $B$ be diagonalizable over $\mathbb{C}$. Then
+\[
+\boxed{AB=BA\iff A,B\text{ are simultaneously diagonalizable}}
+\]
+\end{theorem}
+\begin{proof}
+\emph{($\Leftarrow$)} Diagonal matrices commute: $\Lambda_1\Lambda_2=\Lambda_2\Lambda_1$, so
+$S^{-1}ABS=S^{-1}BAS$ and $AB=BA$.
+
+\emph{($\Rightarrow$)} In a basis diagonalizing $A$, group equal eigenvalues:
+$A=\operatorname{diag}(\lambda_1I_{n_1},\dots,\lambda_dI_{n_d})$. If $Ax=\lambda x$ then
+$A(Bx)=BAx=\lambda Bx$, so $B$ maps each eigenspace of $A$ into itself; hence in this basis
+$B=\operatorname{diag}(B_1,\dots,B_d)$ (block diagonal). Since $B$ is diagonalizable, so is each block $B_i$
+(the minimal polynomial of $B_i$ divides that of $B$, which has distinct roots). Diagonalize each $B_i$
+separately by $T_i$; the matrix $T=\operatorname{diag}(T_1,\dots,T_d)$ leaves $A$ unchanged (it is scalar on each
+block) and diagonalizes $B$. So one basis diagonalizes both.
+\end{proof}
+
+\textbf{Important.} Commutativity alone is not sufficient; diagonalizability of both is needed. For
+example $A=\begin{bmatrix}1&1\\0&1\end{bmatrix}$ commutes with $I$, but $A$ is not diagonalizable.

@@ -1,0 +1,31 @@
+\chapter{Existence of Eigenvalues}
+\label{ch:existence}
+
+\begin{theorem}
+Every $A\in M_n(\mathbb{C})$ has at least one eigenvalue.
+\end{theorem}
+\begin{proof}
+$p_A(t)=\det(tI-A)$ has degree $n\ge1$, and by the Fundamental Theorem of Algebra every nonconstant
+complex polynomial has a root $\lambda$. Then $\det(\lambda I-A)=0$, so $A-\lambda I$ is singular and some
+$x\ne0$ satisfies $Ax=\lambda x$.
+\end{proof}
+
+\textbf{Remark.} Over $\mathbb{R}$ this can fail: the rotation $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ has
+characteristic polynomial $t^2+1$ and no real eigenvalue.
+
+\section{An eigenvector from any starting vector}
+
+\begin{theorem}
+For every nonzero $y\in\mathbb{C}^n$ there is a polynomial $g$ of degree at most $n-1$ such that
+$g(A)y$ is an eigenvector of $A$.
+\end{theorem}
+\begin{proof}
+The $n+1$ vectors $y,Ay,\dots,A^ny$ in an $n$-dimensional space are dependent. Let $m\le n$ be the
+smallest integer for which $y,Ay,\dots,A^my$ are dependent ($m\ge1$ since $y\ne0$). Then
+$y,\dots,A^{m-1}y$ are independent, and a relation $a_mA^my+\cdots+a_0y=0$ must have $a_m\ne0$.
+Divide by $a_m$ to get a monic $p$ of degree $m$ with $p(A)y=0$. Let $\lambda$ be a root of $p$ and write
+$p(t)=(t-\lambda)g(t)$, $\deg g=m-1$. Then $(A-\lambda I)\,g(A)y=0$. Since $g$ is monic of degree $m-1$ and
+$y,\dots,A^{m-1}y$ are independent, $g(A)y\ne0$. So $g(A)y$ is an eigenvector for $\lambda$.
+\end{proof}
+
+This theorem is more advanced and less central than the basic eigenvalue and diagonalization results.

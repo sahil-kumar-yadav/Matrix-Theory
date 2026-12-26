@@ -1,0 +1,56 @@
+\chapter{Diagonalization}
+\label{ch:diagonalization}
+
+\section{Definition}
+
+\begin{definition}[Diagonalizable matrix]
+$A$ is diagonalizable if it is similar to a diagonal matrix: there is a nonsingular $V$ with
+\[
+\boxed{A=V\Lambda V^{-1}},
+\]
+where the columns of $V$ are eigenvectors of $A$ and $\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$
+contains the corresponding eigenvalues.
+\end{definition}
+
+\section{Why does it work?}
+
+From $Av_i=\lambda_iv_i$ for all $i$ we can write $AV=V\Lambda$. Multiplying on the right by $V^{-1}$
+gives $A=V\Lambda V^{-1}$.
+
+\section{Conditions for diagonalizability}
+
+\begin{theorem}
+An $n\times n$ matrix is diagonalizable iff it has $n$ linearly independent eigenvectors.
+Equivalently,
+\[
+\boxed{\sum_{\lambda\in\sigma(A)}\mathrm{GM}(\lambda)=n}
+\qquad\text{or}\qquad
+\boxed{\mathrm{AM}(\lambda)=\mathrm{GM}(\lambda)\ \text{for every eigenvalue }\lambda}
+\]
+(the sum is over distinct eigenvalues).
+\end{theorem}
+
+If $A$ has $n$ distinct eigenvalues it is always diagonalizable (Chapter~\ref{ch:eig-independence}).
+Repeated eigenvalues do not by themselves prevent diagonalization: $\begin{bmatrix}2&0\\0&2\end{bmatrix}$
+is already diagonal. A defective matrix such as $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ is not
+diagonalizable.
+
+\section{Procedure}
+
+\begin{enumerate}
+\item Compute the characteristic polynomial.
+\item Find all eigenvalues.
+\item Find the eigenvectors for each eigenvalue.
+\item Check that there are $n$ linearly independent eigenvectors.
+\item Form $V$ with the eigenvectors as columns.
+\item Form $\Lambda$ with the corresponding eigenvalues in the same order.
+\end{enumerate}
+Then $A=V\Lambda V^{-1}$.
+
+\textbf{Important:} the order of the eigenvectors in $V$ must match the order of the eigenvalues in $\Lambda$.
+
+\begin{example}
+For $A=\begin{bmatrix}7&-2\\4&1\end{bmatrix}$ (Chapter~\ref{ch:eigen}), $V=\begin{bmatrix}1&1\\1&2\end{bmatrix}$
+and $\Lambda=\operatorname{diag}(5,3)$ with $A=V\Lambda V^{-1}$. The two eigenvalues are distinct, so the
+eigenvectors are independent.
+\end{example}

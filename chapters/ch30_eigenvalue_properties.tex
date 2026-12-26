@@ -1,0 +1,56 @@
+\chapter{Properties of Eigenvalues}
+\label{ch:eig-properties}
+
+These properties allow problems to be solved without computing eigenvectors.
+
+\section{Determinant and trace}
+
+Over $\mathbb{C}$, $p_A(t)=\prod_{i=1}^n(t-\lambda_i)$ (eigenvalues counted with multiplicity).
+
+\begin{theorem}
+\[
+\boxed{\det(A)=\prod_{i=1}^{n}\lambda_i},\qquad
+\boxed{\operatorname{tr}(A)=\sum_{i=1}^{n}\lambda_i}
+\]
+\end{theorem}
+\begin{proof}
+Put $t=0$: $p_A(0)=\det(-A)=(-1)^n\det A$ and $p_A(0)=\prod(-\lambda_i)=(-1)^n\prod\lambda_i$, so
+$\det A=\prod\lambda_i$. For the trace, expanding $\det(tI-A)$, the coefficient of $t^{n-1}$ comes only
+from the diagonal product $\prod(t-a_{ii})$ and equals $-\sum a_{ii}$; in $\prod(t-\lambda_i)$ it is
+$-\sum\lambda_i$. Hence
+\[
+p_A(t)=t^n-\operatorname{tr}(A)\,t^{n-1}+\cdots+(-1)^n\det(A),
+\]
+and $\operatorname{tr}A=\sum\lambda_i$.
+\end{proof}
+
+\begin{keyresult}
+Sum of eigenvalues $=$ trace. Product of eigenvalues $=$ determinant.
+(Check with $A=\begin{bmatrix}7&-2\\4&1\end{bmatrix}$: $5+3=8=7+1$ and $5\cdot3=15=\det A$.)
+\end{keyresult}
+
+\textbf{Singularity.}
+\[
+\boxed{A\text{ is singular}\iff0\in\sigma(A)}
+\]
+If $0$ is an eigenvalue then $\det A=0$; conversely $\det A=0$ makes the product of eigenvalues
+zero. Equivalently, $Ax=0$ has a nonzero solution, i.e.\ $\Nul(A)\neq\{0\}$
+(Theorem~\ref{thm:invertible}).
+
+\section{Shifted matrix}
+
+If $\lambda\in\sigma(A)$ with $Ax=\lambda x$, then $(A+\mu I)x=(\lambda+\mu)x$. Hence
+\[
+\boxed{\sigma(A+\mu I)=\{\lambda+\mu:\lambda\in\sigma(A)\}}
+\]
+(the eigenvectors are unchanged).
+
+\section{Transpose and Hermitian transpose}
+
+\[
+\boxed{\sigma(A^T)=\sigma(A)},\qquad
+\boxed{\sigma(A^H)=\{\overline\lambda:\lambda\in\sigma(A)\}}
+\]
+Reason: $\det(A^T-\lambda I)=\det((A-\lambda I)^T)=\det(A-\lambda I)$, and
+$\det(A^H-\overline\lambda I)=\overline{\det(A-\lambda I)}$. Here $A^H=\overline A^{\,T}$; for real $A$,
+$A^H=A^T$.

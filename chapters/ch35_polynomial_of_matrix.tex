@@ -1,0 +1,46 @@
+\chapter{Polynomial of a Matrix}
+\label{ch:poly-matrix}
+
+\section{Definition}
+
+\begin{definition}[Polynomial of a matrix]
+For $p(t)=a_kt^k+\cdots+a_1t+a_0$ and a square matrix $A$,
+\[
+\boxed{p(A)=a_kA^k+\cdots+a_1A+a_0I}
+\]
+(the constant term is multiplied by the identity). $p$ is \emph{monic} if its leading coefficient is $1$.
+\end{definition}
+
+Factorizations carry over: $p(t)=t^2-5t+6=(t-2)(t-3)$ gives $p(A)=(A-2I)(A-3I)$.
+
+\section{Eigenvalues of \texorpdfstring{$p(A)$}{p(A)}}
+
+\begin{theorem}
+If $(\lambda,x)$ is an eigenpair of $A$, then $\boxed{(p(\lambda),x)}$ is an eigenpair of $p(A)$.
+\end{theorem}
+\begin{proof}
+From $Ax=\lambda x$ we get $A^kx=\lambda^kx$ for every $k$ (apply $A$ repeatedly). Then
+\[
+p(A)x=(a_k\lambda^k+\cdots+a_1\lambda+a_0)x=p(\lambda)x.
+\]
+\end{proof}
+
+The eigenvector stays the same; the eigenvalue changes from $\lambda$ to $p(\lambda)$.
+
+\begin{theorem}[Spectral mapping for polynomials]
+If $\deg p\ge1$, every eigenvalue $\mu$ of $p(A)$ equals $p(\lambda)$ for some $\lambda\in\sigma(A)$, so
+\[
+\boxed{\sigma(p(A))=\{p(\lambda):\lambda\in\sigma(A)\}}
+\]
+\end{theorem}
+\begin{proof}
+By Schur (Chapter~\ref{ch:similarity}) $A=U\Delta U^H$, so $p(A)=Up(\Delta)U^H$ and $p(\Delta)$ is upper
+triangular with diagonal entries $p(\lambda_i)$. These are the eigenvalues of $p(A)$.
+\end{proof}
+
+\begin{example}
+Let $\sigma(A)=\{2,3\}$ and $p(t)=t^2+2t+1$. Then $p(2)=9$ and $p(3)=16$, so $\sigma(p(A))=\{9,16\}$.
+\end{example}
+
+\textbf{Connection.} Taking $p(t)=t^k$ gives $\sigma(A^k)=\{\lambda^k\}$ and hence
+$\rho(A^k)=\rho(A)^k$, used in Gelfand's formula (Chapter~\ref{ch:convergence}).

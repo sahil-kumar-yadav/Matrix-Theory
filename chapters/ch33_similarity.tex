@@ -1,0 +1,48 @@
+\chapter{Similarity of Matrices}
+\label{ch:similarity}
+
+\section{Definition}
+
+\begin{definition}[Similar matrices]
+Matrices $A$ and $B$ of the same order are similar if there is a nonsingular $S$ with
+\[
+\boxed{B=S^{-1}AS}.
+\]
+\end{definition}
+
+$S$ is an invertible change-of-basis matrix: similar matrices represent the same linear
+transformation in different coordinate systems. (Chapter~\ref{ch:similarity-norm} uses the same
+product $SAS^{-1}$ to build new matrix norms.)
+
+\section{Properties of similar matrices}
+
+If $A$ and $B$ are similar they have the same characteristic polynomial, eigenvalues, algebraic
+multiplicities, determinant, trace, rank and geometric multiplicities.
+
+\begin{theorem}
+Similar matrices have the same characteristic polynomial.
+\end{theorem}
+\begin{proof}
+\[
+p_B(t)=\det(tI-S^{-1}AS)=\det\bigl(S^{-1}(tI-A)S\bigr)=\det(S^{-1})\det(tI-A)\det(S)=p_A(t),
+\]
+since $\det(S^{-1})\det(S)=1$.
+\end{proof}
+
+Consequently eigenvalues, their algebraic multiplicities, the determinant (product of eigenvalues)
+and the trace (sum) agree. The rank is the same because $S$ and $S^{-1}$ are invertible. For
+geometric multiplicity: $Bx=\lambda x\iff A(Sx)=\lambda(Sx)$, so $x\mapsto Sx$ maps $E_\lambda(B)$
+one-to-one onto $E_\lambda(A)$ and the dimensions agree.
+
+\section{Schur triangularization}
+
+\begin{theorem}[Schur]
+Every $A\in M_n(\mathbb{C})$ is unitarily similar to an upper triangular matrix:
+$A=U\Delta U^H$, $U$ unitary, $\Delta$ upper triangular with the eigenvalues of $A$ on its diagonal.
+\end{theorem}
+\emph{Idea of proof.} Take a unit eigenvector $u_1$ (Chapter~\ref{ch:existence}) and complete it to a
+unitary matrix $[u_1\ \cdots\ u_n]$. In this basis $A$ becomes $\begin{bmatrix}\lambda_1&*\\0&A'\end{bmatrix}$;
+repeat the argument on the smaller matrix $A'$.
+
+The Schur form is used in Chapters~\ref{ch:spectral-radius}, \ref{ch:convergence} and in the
+proofs below.
