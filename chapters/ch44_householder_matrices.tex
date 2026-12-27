@@ -1,0 +1,93 @@
+\chapter{Householder Matrices}
+\label{ch:householder}
+
+\section{Definition}
+
+\begin{definition}[Householder matrix]
+For a nonzero $w\in\mathbb{C}^n$,
+\[
+\boxed{H_w=I-2\,\frac{ww^H}{w^Hw}}
+\qquad(\text{real case: } H_w=I-2\,\tfrac{ww^T}{w^Tw}).
+\]
+Since $w\ne0$, $w^Hw=\|w\|_2^2>0$ is a positive real number.
+\end{definition}
+
+Write $P=\dfrac{ww^H}{w^Hw}$. It is the orthogonal projector onto $\operatorname{Span}\{w\}$, and
+$H_w=I-2P$ is the \emph{reflection} of a vector across the hyperplane $w^{\perp}$.
+
+\section{Properties}
+
+\begin{theorem}
+$H_w$ is Hermitian, unitary and involutory:
+\[
+\boxed{H_w^H=H_w},\qquad \boxed{H_w^HH_w=I},\qquad \boxed{H_w^2=I}.
+\]
+\end{theorem}
+\begin{proof}
+$P^H=P$ gives $H_w^H=H_w$. Also $P^2=\dfrac{w(w^Hw)w^H}{(w^Hw)^2}=P$, so
+\[
+H_w^2=(I-2P)^2=I-4P+4P^2=I.
+\]
+Hence $H_w^HH_w=H_w^2=I$.
+\end{proof}
+
+Applying the same reflection twice returns the original vector.
+
+\begin{theorem}[Action of $H_w$]
+If $w^Hx=0$ then $H_wx=x$, and $H_ww=-w$.
+\end{theorem}
+\begin{proof}
+$H_wx=x-2w\dfrac{w^Hx}{w^Hw}=x$ when $w^Hx=0$; and $H_ww=w-2w\dfrac{w^Hw}{w^Hw}=-w$.
+\end{proof}
+
+Vectors perpendicular to $w$ stay fixed and the direction of $w$ is reversed.
+
+\textbf{Eigenvalues (consequence).} $H_w$ has eigenvalue $-1$ once (eigenvector $w$) and eigenvalue
+$1$ with multiplicity $n-1$ (the hyperplane $w^{\perp}$). Therefore
+\[
+\boxed{\det H_w=-1},\qquad \operatorname{tr}H_w=n-2.
+\]
+
+\begin{example}
+For $w=\begin{bmatrix}1\\0\end{bmatrix}$: $H_w=I-2\begin{bmatrix}1&0\\0&0\end{bmatrix}
+=\begin{bmatrix}-1&0\\0&1\end{bmatrix}$, so $H_w\begin{bmatrix}3\\2\end{bmatrix}=\begin{bmatrix}-3\\2\end{bmatrix}$:
+the first coordinate changes sign, the second is unchanged.
+\end{example}
+
+\section{Mapping one vector to another}
+
+\begin{theorem}
+Let $x,y\in\mathbb{C}^n$. There is a unitary $U$ with $Ux=y$ if and only if
+$\boxed{\|x\|_2=\|y\|_2}$.
+\end{theorem}
+\begin{proof}
+($\Rightarrow$) Unitary maps preserve the Euclidean norm (Chapter~\ref{ch:unitary}).
+
+($\Leftarrow$, real case) If $x\ne y$ put $w=x-y$. Using $\|x\|=\|y\|$,
+\[
+w^Tw=\|x\|^2-2x^Ty+\|y\|^2=2(\|x\|^2-x^Ty),\qquad w^Tx=\|x\|^2-y^Tx .
+\]
+So $w^Tw=2\,w^Tx$ and
+\[
+H_wx=x-2w\,\frac{w^Tx}{w^Tw}=x-w=y .
+\]
+If $x=y$ take $U=I$.
+
+($\Leftarrow$, complex case) The same computation works when $x^Hy$ is real. In general choose a
+phase $\varphi$ with $x^H(e^{i\varphi}y)\in\mathbb{R}$ (any $\varphi$ if $x^Hy=0$) and put
+$y'=e^{i\varphi}y$, so $\|y'\|=\|x\|$. Then $w=x-y'$ gives $H_wx=y'$ exactly as above, and
+$U=e^{-i\varphi}H_w$ satisfies $Ux=e^{-i\varphi}y'=y$. $U$ is unitary because $e^{-i\varphi}I$ and
+$H_w$ are (product of unitary matrices, Chapter~\ref{ch:unitary}).
+\end{proof}
+
+\begin{example}
+Map $x=(3,4)^T$ to $y=(5,0)^T$ (both have norm $5$). Then $w=x-y=(-2,4)^T$, $w^Tw=20$ and
+\[
+H_w=I-\tfrac{1}{10}\begin{bmatrix}4&-8\\-8&16\end{bmatrix}
+=\begin{bmatrix}0.6&0.8\\0.8&-0.6\end{bmatrix},\qquad
+H_wx=\begin{bmatrix}1.8+3.2\\2.4-2.4\end{bmatrix}=\begin{bmatrix}5\\0\end{bmatrix}.
+\]
+\end{example}
+
+This is exactly the step used in QR factorization (Chapter~\ref{ch:qr}): a Householder matrix
+zeroes all entries of a column below the first.

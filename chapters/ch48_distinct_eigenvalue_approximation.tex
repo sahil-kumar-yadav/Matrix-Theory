@@ -1,0 +1,46 @@
+\chapter{Approximation by Matrices with Distinct Eigenvalues}
+\label{ch:dense}
+
+\section{Statement}
+
+\begin{theorem}
+Let $A\in M_n(\mathbb{C})$. For every $\epsilon>0$ there is a matrix $A(\epsilon)$ with $n$ distinct
+eigenvalues such that
+\[
+\boxed{\sum_{i,j=1}^n|a_{ij}-a_{ij}(\epsilon)|^2=\|A-A(\epsilon)\|_F^2<\epsilon}.
+\]
+\end{theorem}
+
+So matrices with distinct eigenvalues are \emph{dense} in $M_n(\mathbb{C})$: any matrix can be
+approximated arbitrarily closely by one with simple eigenvalues. This does not say every matrix is
+diagonalizable.
+
+\section{Proof}
+
+By Schur (Chapter~\ref{ch:similarity}), $A=UTU^H$ with $T$ upper triangular and diagonal
+$\lambda_1,\dots,\lambda_n$. Choose small numbers $\epsilon_1,\dots,\epsilon_n$ with
+\[
+\lambda_i+\epsilon_i\ne\lambda_j+\epsilon_j\ (i\ne j),\qquad \sum_i|\epsilon_i|^2<\epsilon
+\]
+(possible because only finitely many values are forbidden for each $\epsilon_i$). Let
+$E=\operatorname{diag}(\epsilon_1,\dots,\epsilon_n)$ and
+\[
+\boxed{A(\epsilon)=U(T+E)U^H}.
+\]
+$T+E$ is upper triangular, so its eigenvalues are its diagonal entries $\lambda_i+\epsilon_i$, all
+distinct, and $A(\epsilon)$ has the same eigenvalues (similarity). Finally, by unitary invariance of
+the Frobenius norm (Chapter~\ref{ch:unitary}),
+\[
+\|A(\epsilon)-A\|_F^2=\|UEU^H\|_F^2=\|E\|_F^2=\sum_i|\epsilon_i|^2<\epsilon .
+\]
+\qed
+
+\section{Consequences}
+
+\begin{itemize}
+\item A matrix with $n$ distinct eigenvalues is diagonalizable (Chapter~\ref{ch:eig-independence}),
+so \emph{diagonalizable matrices are dense} too.
+\item The density argument is a standard way to prove identities such as Cayley--Hamilton
+(Chapter~\ref{ch:cayley}): check them for matrices with distinct eigenvalues, then pass to the limit,
+since both sides are continuous in the entries.
+\end{itemize}

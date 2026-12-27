@@ -1,0 +1,41 @@
+\chapter{Important Formulas: Unitary Matrices, Decompositions, Hessian}
+\label{ch:unitary-formulas}
+
+\begin{center}
+\begin{tabular}{@{}p{4.2cm}p{9cm}@{}}
+\toprule
+Topic & Result\\
+\midrule
+Unitary matrix & $U^HU=UU^H=I$, $U^{-1}=U^H$\\
+Columns / rows & $u_i^Hu_j=\delta_{ij}$; rows orthonormal too\\
+Preserved & $\|Ux\|_2=\|x\|_2$, $(Ux)^H(Uy)=x^Hy$, $\|UAV\|_F=\|A\|_F$\\
+Determinant, eigenvalues & $|\det U|=1$, $|\lambda_i|=1$\\
+Products & product and inverse of unitary matrices are unitary\\
+Normality & unitary $\Rightarrow$ unitarily diagonalizable\\
+Orthogonal vectors & nonzero and orthogonal $\Rightarrow$ linearly independent\\
+Householder & $H_w=I-2ww^H/(w^Hw)$; $H_w^H=H_w$, $H_w^2=I$, $\det H_w=-1$\\
+Householder action & $H_wx=x$ for $x\perp w$, $H_ww=-w$\\
+Map $x\mapsto y$ & unitary $U$ with $Ux=y$ exists $\iff\|x\|_2=\|y\|_2$ ($w=x-y$)\\
+QR factorization & $A=QR$, $Q^HQ=I$, $R$ upper triangular\\
+QR uniqueness & full column rank and positive diagonal of $R$\\
+Unitary similarity & $A=UBU^H$; keeps eigenvalues, trace, det, rank, $\|\cdot\|_F$\\
+Schur & $U^HAU=T$ upper triangular, diagonal $=$ eigenvalues\\
+Cayley--Hamilton & $p_A(A)=0$, $p_A(t)=\det(tI-A)$\\
+Inverse from C--H & $A^{-1}=-\tfrac1{c_0}(A^{n-1}+c_{n-1}A^{n-2}+\cdots+c_1I)$\\
+Approximation & matrices with distinct eigenvalues are dense in $M_n(\mathbb{C})$\\
+Hessian & $H=\nabla^2f$, symmetric; convex $\iff H\succeq0$ everywhere\\
+Two-variable test & $D=f_{xx}f_{yy}-f_{xy}^2$; $D>0,f_{xx}>0\Rightarrow$ strictly convex\\
+Stationary point & $\nabla f=0$; $H\succ0\Rightarrow$ min, $H\prec0\Rightarrow$ max, indefinite $\Rightarrow$ saddle\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Common mistakes}
+\begin{itemize}
+\item Orthogonal vectors must be \emph{nonzero} to be independent.
+\item In $p_A(A)$ the constant term is $c_0I$.
+\item Uniqueness of QR needs full column rank and a positive diagonal.
+\item Triangularization (Schur) is always possible; diagonalization is not.
+\item $D=0$ in the Hessian test is inconclusive, not ``neither convex nor concave''; and positive
+definiteness at one point does not give global convexity.
+\end{itemize}

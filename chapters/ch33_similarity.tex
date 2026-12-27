@@ -40,9 +40,38 @@ one-to-one onto $E_\lambda(A)$ and the dimensions agree.
 Every $A\in M_n(\mathbb{C})$ is unitarily similar to an upper triangular matrix:
 $A=U\Delta U^H$, $U$ unitary, $\Delta$ upper triangular with the eigenvalues of $A$ on its diagonal.
 \end{theorem}
-\emph{Idea of proof.} Take a unit eigenvector $u_1$ (Chapter~\ref{ch:existence}) and complete it to a
-unitary matrix $[u_1\ \cdots\ u_n]$. In this basis $A$ becomes $\begin{bmatrix}\lambda_1&*\\0&A'\end{bmatrix}$;
-repeat the argument on the smaller matrix $A'$.
+\begin{proof}
+Induction on $n$. For $n=1$ there is nothing to prove.
+
+\emph{Step 1.} $A$ has an eigenvalue $\lambda_1$ (Chapter~\ref{ch:existence}); take a unit eigenvector
+$x_1$, $Ax_1=\lambda_1x_1$, $x_1^Hx_1=1$.
+
+\emph{Step 2.} Extend $x_1$ to an orthonormal basis (Gram--Schmidt) and form the unitary matrix
+$U_1=[x_1\ u_2\ \cdots\ u_n]$.
+
+\emph{Step 3.} The first column of $U_1^HAU_1$ is $U_1^HAx_1=\lambda_1U_1^Hx_1=\lambda_1e_1$, so
+\[
+U_1^HAU_1=\begin{bmatrix}\lambda_1&*\\0&A_1\end{bmatrix},\qquad A_1\in M_{n-1}(\mathbb{C}).
+\]
+\emph{Step 4.} By the induction hypothesis $U_2^HA_1U_2=T_1$ is upper triangular for a unitary $U_2$.
+With $V=1\oplus U_2$ (unitary),
+\[
+(U_1V)^HA(U_1V)=\begin{bmatrix}\lambda_1&*\\0&T_1\end{bmatrix}=T,
+\]
+and $U=U_1V$ is unitary as a product of unitary matrices. The eigenvalues of $A$ are the diagonal
+entries of $T$, since $A$ and $T$ are similar and $T$ is triangular.
+\end{proof}
+
+\textbf{Triangularization is not diagonalization.} Schur's form always exists over $\mathbb{C}$;
+diagonalization does not (Chapter~\ref{ch:diagonalization}). The matrix $T$ is diagonal exactly when
+$A$ is normal (for example Hermitian or unitary, Chapters~\ref{ch:hermitian} and \ref{ch:unitary}).
+
+\textbf{Real Schur form.} If $A\in M_n(\mathbb{R})$ has only real eigenvalues, there is a real
+orthogonal $Q$ with $Q^TAQ=T$ real upper triangular. If $A$ has non-real eigenvalues the real form
+is only \emph{quasi}-triangular: $2\times2$ blocks on the diagonal correspond to complex conjugate
+pairs.
+
+Unitary similarity is studied in Chapter~\ref{ch:unitary-sim}.
 
 The Schur form is used in Chapters~\ref{ch:spectral-radius}, \ref{ch:convergence} and in the
 proofs below.

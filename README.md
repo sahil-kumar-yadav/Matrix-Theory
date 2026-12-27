@@ -40,5 +40,8 @@ chapters/
              similarity (+Schur), diagonalization, polynomial of a matrix, existence, simultaneous
              diagonalization, AB vs BA, left eigenvectors, Hermitian matrices, Rayleigh quotient
   ch42_eigenvalue_formulas.tex    (formula sheet)
+  ch43-ch49: unitary matrices, Householder matrices, QR factorization, unitary similarity,
+             Cayley-Hamilton, density of distinct-eigenvalue matrices, Hessian matrix
+  ch50_unitary_decomposition_formulas.tex  (formula sheet)
 templates/concept_template.tex    skeleton for a new topic
 ```

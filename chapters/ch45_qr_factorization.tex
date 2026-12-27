@@ -1,0 +1,93 @@
+\chapter{QR Factorization}
+\label{ch:qr}
+
+\section{Definition}
+
+\begin{definition}[QR factorization]
+Let $A\in\mathbb{C}^{n\times m}$ with $n\ge m$. A QR factorization is
+\[
+\boxed{A=QR},\qquad Q\in\mathbb{C}^{n\times m},\ Q^HQ=I_m,\qquad R\in\mathbb{C}^{m\times m}\text{ upper triangular}.
+\]
+$Q$ has orthonormal columns and $R$ is upper triangular.
+\end{definition}
+
+For $n=5$, $m=3$:
+$A_{5\times3}=Q_{5\times3}R_{3\times3}$ with
+$R=\begin{bmatrix}r_{11}&r_{12}&r_{13}\\0&r_{22}&r_{23}\\0&0&r_{33}\end{bmatrix}$.
+Column $j$ of $A$ is a combination of $q_1,\dots,q_j$ only.
+
+\section{The QR theorem}
+
+\begin{theorem}[QR factorization]
+Let $A\in\mathbb{C}^{n\times m}$, $n\ge m$.
+\begin{enumerate}
+\item[(a)] \textbf{Existence.} $A=QR$ with $Q^HQ=I$ and $R$ upper triangular with nonnegative
+diagonal entries.
+\item[(b)] \textbf{Uniqueness.} If $\operatorname{rank}A=m$, the factorization with positive diagonal
+entries in $R$ is unique.
+\item[(c)] If $n=m$, $Q$ is a square unitary matrix.
+\end{enumerate}
+\end{theorem}
+
+Uniqueness needs full column rank \emph{and} a positive diagonal: a nonnegative diagonal alone does
+not make the factorization unique when $A$ is rank deficient.
+
+\begin{proof}[Proof of uniqueness]
+Let $A=Q_1R_1=Q_2R_2$ with positive diagonals; $R_1,R_2$ are invertible because
+$\operatorname{rank}A=m$. Put $W=R_2R_1^{-1}$; it is upper triangular with positive diagonal and
+$Q_1=Q_2W$. Then $I=Q_1^HQ_1=W^HQ_2^HQ_2W=W^HW$, so $W$ is unitary and upper triangular, hence
+diagonal (Theorem~\ref{thm:unitary-diag}) with positive entries of modulus $1$. Thus $W=I$,
+so $R_1=R_2$ and $Q_1=Q_2$.
+\end{proof}
+
+\section{Construction using Householder matrices}
+
+Idea: reduce $A$ to upper triangular form with unitary matrices.
+
+\textbf{Step 1.} Choose a Householder matrix $H_1$ (Chapter~\ref{ch:householder}) with
+$H_1a_1=(r_{11},0,\dots,0)^T$, $r_{11}=\|a_1\|_2$. Then
+\[
+H_1A=\begin{bmatrix}r_{11}&*\\0&A_2\end{bmatrix}.
+\]
+\textbf{Step 2.} Choose $H_2$ acting on the rows $2,\dots,n$ that zeroes the first column of $A_2$,
+and embed it as $\widehat H_2=I_1\oplus H_2$. It leaves the first row and column unchanged.
+
+\textbf{Step 3.} Repeat until everything below the diagonal is zero:
+\[
+H_m\cdots H_2H_1A=\begin{bmatrix}R\\0\end{bmatrix}.
+\]
+Put $\widehat Q=H_m\cdots H_1$; it is unitary as a product of unitary matrices. Multiplying
+$\widehat QA=\begin{bmatrix}R\\0\end{bmatrix}$ by $\widehat Q^H$ gives
+$A=\widehat Q^H\begin{bmatrix}R\\0\end{bmatrix}$. Partition $\widehat Q^H=[\,Q\ \ Q_2\,]$ with
+$Q\in\mathbb{C}^{n\times m}$; then
+\[
+\boxed{A=QR}.
+\]
+
+\textbf{Numerical note.} In the real case, to map $a$ to $\pm\|a\|e_1$ take
+$w=a+\operatorname{sign}(a_1)\|a\|\,e_1$; subtracting nearly equal numbers (cancellation) is then
+avoided. This gives $r_{11}=-\operatorname{sign}(a_1)\|a\|$, and a diagonal sign matrix can be used
+afterwards to make the diagonal of $R$ positive. In the complex case an extra phase is needed
+(Chapter~\ref{ch:householder}).
+
+\section{Methods and use}
+
+QR factorization can be computed by (1) Gram--Schmidt, (2) modified Gram--Schmidt,
+(3) Householder transformations, (4) Givens rotations. Householder (and modified Gram--Schmidt) are
+more stable numerically than classical Gram--Schmidt.
+
+If $A$ is square and nonsingular, $Ax=b$ becomes $Rx=Q^Hb$, solved by back substitution.
+
+\begin{example}
+Gram--Schmidt on the columns $a_1=(3,4)^T$, $a_2=(1,2)^T$ of $A=\begin{bmatrix}3&1\\4&2\end{bmatrix}$:
+\begin{align*}
+r_{11}&=\|a_1\|=5,& q_1&=(0.6,\,0.8)^T,\\
+r_{12}&=q_1^Ha_2=0.6+1.6=2.2,& a_2-r_{12}q_1&=(-0.32,\,0.24)^T,\\
+r_{22}&=\|a_2-r_{12}q_1\|=0.4,& q_2&=(-0.8,\,0.6)^T.
+\end{align*}
+Hence
+\[
+A=\underbrace{\begin{bmatrix}0.6&-0.8\\0.8&0.6\end{bmatrix}}_{Q}
+\underbrace{\begin{bmatrix}5&2.2\\0&0.4\end{bmatrix}}_{R},\qquad Q^TQ=I .
+\]
+\end{example}

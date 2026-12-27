@@ -1,0 +1,133 @@
+\chapter{Unitary Matrices}
+\label{ch:unitary}
+
+\section{Definition}
+
+\begin{definition}[Unitary and orthogonal matrix]
+A matrix $U\in\mathbb{C}^{n\times n}$ is \emph{unitary} if
+\[
+\boxed{U^HU=UU^H=I}\qquad\Longleftrightarrow\qquad \boxed{U^{-1}=U^H}.
+\]
+Here $U^H$ is the conjugate transpose of $U$. A real unitary matrix $Q$ satisfies
+$Q^TQ=QQ^T=I$ and is called \emph{orthogonal}.
+\end{definition}
+
+For a square matrix one of the two equations is enough: a one-sided inverse of a square matrix is
+its inverse.
+
+\begin{example}
+$U=\dfrac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}$ is real and symmetric, so
+$U^HU=U^TU=\dfrac12\begin{bmatrix}2&0\\0&2\end{bmatrix}=I$. Hence $U$ is orthogonal (unitary).
+\end{example}
+
+\section{Orthonormal columns and rows}
+
+Write $U=[u_1\ \cdots\ u_n]$. The $(i,j)$ entry of $U^HU$ is $u_i^Hu_j$, so $U^HU=I$ says
+\[
+\boxed{u_i^Hu_j=\begin{cases}1,&i=j\\0,&i\ne j\end{cases}}
+\]
+Every column has unit norm and different columns are orthogonal (orthonormal columns).
+Likewise $UU^H=I$ says the rows are orthonormal.
+
+\section{Preserved quantities}
+
+\begin{theorem}[Unitary maps preserve length and inner product]
+For every $x,y\in\mathbb{C}^n$,
+\[
+\boxed{(Ux)^H(Uy)=x^Hy},\qquad \boxed{\|Ux\|_2=\|x\|_2}.
+\]
+\end{theorem}
+\begin{proof}
+$(Ux)^H(Uy)=x^HU^HUy=x^Hy$. Taking $y=x$ gives $\|Ux\|_2^2=x^Hx=\|x\|_2^2$.
+\end{proof}
+
+So a unitary map preserves lengths, inner products, angles and orthogonality; it can rotate or
+reflect a vector but never stretches it.
+
+\begin{theorem}[Unitary invariance of the Frobenius norm]
+For unitary $U,V$ of compatible sizes, $\boxed{\|UAV\|_F=\|A\|_F}$.
+\end{theorem}
+\begin{proof}
+Using $\|A\|_F^2=\operatorname{tr}(A^HA)$ (Chapter~\ref{ch:matrix-norm}),
+\[
+\|UAV\|_F^2=\operatorname{tr}(V^HA^HU^HUAV)=\operatorname{tr}(V^HA^HAV)
+=\operatorname{tr}(A^HAVV^H)=\operatorname{tr}(A^HA)=\|A\|_F^2,
+\]
+by the cyclic property $\operatorname{tr}(XY)=\operatorname{tr}(YX)$.
+\end{proof}
+
+The induced $2$-norm is also unitarily invariant, $\mn{UAV}_2=\mn{A}_2$: $V$ maps the unit sphere
+onto itself and $U$ preserves lengths. This is the fact used in Chapters~\ref{ch:induced} and
+\ref{ch:condition}.
+
+\section{Algebraic properties}
+
+\begin{theorem}
+Let $U,V\in\mathbb{C}^{n\times n}$ be unitary. Then:
+\begin{enumerate}
+\item $UV$ is unitary;
+\item $U^{-1}=U^H$ is unitary;
+\item $|\det U|=1$;
+\item every eigenvalue $\lambda$ of $U$ satisfies $|\lambda|=1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) $(UV)^H(UV)=V^HU^HUV=V^HV=I$, and similarly $(UV)(UV)^H=I$.\\
+(2) $(U^H)^HU^H=UU^H=I$ and $U^H(U^H)^H=U^HU=I$.\\
+(3) $1=\det(U^HU)=\overline{\det U}\,\det U=|\det U|^2$.\\
+(4) If $Ux=\lambda x$ with $x\neq0$, then $\|x\|_2=\|Ux\|_2=|\lambda|\,\|x\|_2$, so $|\lambda|=1$.
+\end{proof}
+
+Hence the unitary matrices form a group under multiplication, and all eigenvalues lie on the unit
+circle of the complex plane.
+
+\begin{theorem}[A unitary matrix is unitarily diagonalizable]
+\label{thm:unitary-diag}
+If $T$ is upper triangular and unitary, then $T$ is diagonal. Consequently, by Schur's theorem
+(Chapter~\ref{ch:similarity}), every unitary matrix is unitarily similar to a diagonal matrix
+$\operatorname{diag}(e^{i\theta_1},\dots,e^{i\theta_n})$.
+\end{theorem}
+\begin{proof}
+The first column of $T$ is $(t_{11},0,\dots,0)^T$ and has unit norm, so $|t_{11}|=1$. The first row
+also has unit norm: $|t_{11}|^2+\sum_{j>1}|t_{1j}|^2=1$, so $t_{1j}=0$ for $j>1$. Delete the
+first row and column; the remaining block is again upper triangular and unitary, and the argument
+repeats. For the second statement, $U^HAU=T$ with $A$ unitary makes $T$ unitary.
+\end{proof}
+
+\section{Orthogonal vectors are independent}
+
+\begin{theorem}
+Nonzero, mutually orthogonal vectors $x_1,\dots,x_k\in\mathbb{C}^n$ are linearly independent.
+\end{theorem}
+\begin{proof}
+Suppose $\alpha_1x_1+\cdots+\alpha_kx_k=0$. Multiply by $x_j^H$:
+$\sum_i\alpha_i\,x_j^Hx_i=\alpha_j\|x_j\|_2^2=0$, because $x_j^Hx_i=0$ for $i\ne j$.
+Since $x_j\ne0$, $\alpha_j=0$ for every $j$.
+\end{proof}
+
+The nonzero condition is necessary: a list containing $0$ is never independent. In particular
+$n$ orthonormal vectors in $\mathbb{C}^n$ form a basis, which is why the columns of a unitary matrix
+are an orthonormal basis.
+
+\section{Equivalent conditions}
+
+\begin{theorem}
+For $U\in\mathbb{C}^{n\times n}$ the following are equivalent:
+\begin{enumerate}
+\item $U$ is unitary;
+\item $U$ is nonsingular and $U^{-1}=U^H$;
+\item $UU^H=I$;
+\item $U^H$ is unitary;
+\item the columns of $U$ are orthonormal;
+\item the rows of $U$ are orthonormal;
+\item $\|Ux\|_2=\|x\|_2$ for every $x\in\mathbb{C}^n$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Proof of $(7)\Rightarrow(1)$]
+$H=U^HU-I$ is Hermitian and $x^HHx=\|Ux\|_2^2-\|x\|_2^2=0$ for all $x$. By the Rayleigh principle
+(Chapter~\ref{ch:rayleigh}) every eigenvalue of $H$ is a value of $x^HHx/x^Hx$, so all eigenvalues
+are $0$; a Hermitian matrix with only zero eigenvalues is $0$ (spectral theorem,
+Chapter~\ref{ch:hermitian}). Thus $U^HU=I$, and for a square matrix this gives (1).
+\end{proof}
+The remaining implications follow from the definition and Section~2: (1)--(4) are algebraic,
+(5)--(6) are orthonormality of columns and rows, and (7) is the geometric statement.

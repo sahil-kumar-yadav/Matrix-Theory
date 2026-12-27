@@ -1,0 +1,158 @@
+\chapter{Hessian Matrix}
+\label{ch:hessian}
+
+\section{Definition}
+
+\begin{definition}[Hessian matrix]
+Let $f:\mathbb{R}^n\to\mathbb{R}$ be twice continuously differentiable. Its \emph{Hessian} is the
+matrix of second-order partial derivatives
+\[
+\boxed{\nabla^2f(x)=\begin{bmatrix}
+f_{x_1x_1}&f_{x_1x_2}&\cdots&f_{x_1x_n}\\
+f_{x_2x_1}&f_{x_2x_2}&\cdots&f_{x_2x_n}\\
+\vdots&\vdots&\ddots&\vdots\\
+f_{x_nx_1}&f_{x_nx_2}&\cdots&f_{x_nx_n}
+\end{bmatrix}},\qquad f_{x_ix_j}=\frac{\partial^2f}{\partial x_i\partial x_j}.
+\]
+\end{definition}
+
+By Clairaut's theorem $f_{x_ix_j}=f_{x_jx_i}$ when the second derivatives are continuous, so
+\[
+\boxed{H=H^T}.
+\]
+The Hessian is real symmetric, hence has real eigenvalues and an orthonormal eigenbasis
+(Chapter~\ref{ch:hermitian}). Together with the gradient it gives the second-order Taylor expansion
+\[
+f(x+h)\approx f(x)+\nabla f(x)^Th+\tfrac12\,h^T\nabla^2f(x)\,h .
+\]
+
+\section{Convex and concave functions}
+
+\begin{definition}[Convex, concave]
+For all $x,y$ and $0\le\lambda\le1$,
+\[
+\text{convex: } f(\lambda x+(1-\lambda)y)\le\lambda f(x)+(1-\lambda)f(y),\qquad
+\text{concave: } \ge .
+\]
+\end{definition}
+
+Convex means cup-shaped ($\cup$): the chord lies on or above the graph. Concave means cap-shaped
+($\cap$): the chord lies on or below. Examples: $x^2$ is strictly convex ($f''=2>0$), $-x^2$ is
+strictly concave ($f''=-2<0$).
+
+\textbf{One variable.} If $f''>0$ on an interval, $f$ is strictly convex there; $f''\ge0$ gives
+convex; $f''<0$ strictly concave; $f''\le0$ concave. $f''(x_0)=0$ at a single point is inconclusive:
+$f(x)=x^4$ has $f''(0)=0$ yet is strictly convex. So $f''>0$ is sufficient, not necessary,
+for strict convexity.
+
+\section{Definiteness and eigenvalues}
+
+\begin{definition}[Definiteness]
+A real symmetric $H$ is \emph{positive definite} if $h^THh>0$ for all $h\ne0$,
+\emph{positive semidefinite} if $h^THh\ge0$ for all $h$; negative (semi)definite is defined with
+the inequalities reversed; \emph{indefinite} means $h^THh$ takes both signs.
+\end{definition}
+
+\begin{theorem}
+Let $\lambda_1,\dots,\lambda_n$ be the (real) eigenvalues of $H=H^T$. Then
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Eigenvalues & Classification\\
+\midrule
+all $\lambda_i>0$ & positive definite\\
+all $\lambda_i\ge0$ & positive semidefinite\\
+all $\lambda_i<0$ & negative definite\\
+all $\lambda_i\le0$ & negative semidefinite\\
+some $>0$ and some $<0$ & indefinite\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Write $H=Q\Lambda Q^T$ with $Q$ orthogonal (spectral theorem) and put $y=Q^Th$. Then
+$h^THh=\sum_i\lambda_iy_i^2$, and $y\ne0\iff h\ne0$. The sign of this sum for all $y$ is determined
+by the signs of the $\lambda_i$. In particular $\lambda_{\min}\|h\|^2\le h^THh\le\lambda_{\max}\|h\|^2$
+(Rayleigh quotient, Chapter~\ref{ch:rayleigh}).
+\end{proof}
+
+\section{Hessian test for convexity}
+
+\begin{theorem}
+Let $f$ be twice continuously differentiable on a convex region.
+\begin{itemize}
+\item $f$ is convex $\iff$ $\nabla^2f(x)$ is positive semidefinite for every $x$; concave
+$\iff$ negative semidefinite for every $x$.
+\item If $\nabla^2f(x)$ is positive definite for every $x$, then $f$ is strictly convex
+(negative definite everywhere $\Rightarrow$ strictly concave).
+\end{itemize}
+\end{theorem}
+
+The condition must hold on the whole region. Positive definiteness at a single point only gives local
+curvature, not global convexity. The converse of the second statement is false ($x^4$ at $0$).
+
+\subsection*{Two variables}
+
+For $f(x,y)$, $H=\begin{bmatrix}f_{xx}&f_{xy}\\f_{xy}&f_{yy}\end{bmatrix}$ and
+\[
+\boxed{D=\det H=f_{xx}f_{yy}-f_{xy}^2}.
+\]
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Condition & Hessian & Conclusion\\
+\midrule
+$D>0,\ f_{xx}>0$ & positive definite & strictly convex\\
+$D>0,\ f_{xx}<0$ & negative definite & strictly concave\\
+$D<0$ & indefinite & neither convex nor concave\\
+$D=0$ & singular & inconclusive for strictness\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Refinement.} $D=0$ only rules out \emph{strict} convexity at that point. If
+$D\ge0$, $f_{xx}\ge0$ and $f_{yy}\ge0$ throughout the region, $H$ is positive semidefinite and $f$ is
+convex. (Indefinite requires $D<0$ at some point of the region.)
+
+\begin{example}[Convex]
+$f=x^2+y^2$: $H=\begin{bmatrix}2&0\\0&2\end{bmatrix}$, $D=4>0$, $f_{xx}=2>0$, so $f$ is strictly convex.
+\end{example}
+\begin{example}[Concave]
+$f=-x^2-y^2$: $H=\begin{bmatrix}-2&0\\0&-2\end{bmatrix}$, $D=4>0$, $f_{xx}=-2<0$, so $f$ is strictly concave.
+\end{example}
+\begin{example}[Neither]
+$f=x^2-y^2$: $H=\begin{bmatrix}2&0\\0&-2\end{bmatrix}$, $D=-4<0$, so $H$ is indefinite: $f$ is
+neither convex nor concave.
+\end{example}
+
+\section{Optimization}
+
+To find a minimum or maximum of $f(x_1,\dots,x_n)$:
+\begin{enumerate}
+\item Solve $\nabla f=0$ for the stationary points.
+\item Compute $H=\nabla^2f$ there.
+\item Classify:
+\end{enumerate}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Hessian at the stationary point & Result\\
+\midrule
+positive definite & strict local minimum\\
+negative definite & strict local maximum\\
+indefinite & saddle point\\
+semidefinite & inconclusive in general\\
+\bottomrule
+\end{tabular}
+\end{center}
+Why: at a stationary point the Taylor expansion reduces to $f(x+h)-f(x)\approx\tfrac12h^THh$, whose
+sign is governed by the eigenvalues of $H$. The gradient gives where the slope vanishes; the Hessian
+gives the curvature there.
+
+\begin{example}
+$f=x^2+y^2-2x-4y$. $\nabla f=(2x-2,\,2y-4)=0$ gives $(1,2)$; $H=2I$ is positive definite, so
+$(1,2)$ is a strict local (indeed global) minimum, $f(1,2)=-5$.
+\end{example}
+
+The Hessian is used in machine learning, optimization algorithms, signal processing,
+wireless resource allocation and numerical methods.

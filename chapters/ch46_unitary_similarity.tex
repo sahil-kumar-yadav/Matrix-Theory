@@ -1,0 +1,58 @@
+\chapter{Unitary Similarity}
+\label{ch:unitary-sim}
+
+\section{Definition}
+
+\begin{definition}[Unitary similarity]
+$A,B\in M_n(\mathbb{C})$ are \emph{unitarily similar} if there is a unitary $U$ with
+\[
+\boxed{A=UBU^H}\qquad\Longleftrightarrow\qquad \boxed{B=U^HAU}.
+\]
+If $U=Q$ is real orthogonal this is \emph{orthogonal similarity}, $A=QBQ^T$.
+\end{definition}
+
+Because $U^H=U^{-1}$, unitary similarity is the special case $S=U^H$ of ordinary similarity
+(Chapter~\ref{ch:similarity}), but it also preserves lengths and angles.
+
+\section{Comparison of transformations}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Transformation & Definition\\
+\midrule
+Similarity & $A=P^{-1}BP$\\
+Unitary similarity & $A=UBU^H$\\
+Orthogonal similarity & $A=QBQ^T$\\
+Unitary equivalence & $A=UBV$ ($U,V$ unitary)\\
+Congruence & $A=P^TBP$ (real); Hermitian congruence $A=P^HBP$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Warning.} Similarity and unitary similarity preserve eigenvalues; unitary equivalence in
+general does not, since two different unitary matrices are involved. Example: for $A=I_2$,
+$U=\begin{bmatrix}0&1\\1&0\end{bmatrix}$, $V=I$, the matrix $UAV=U$ has eigenvalues $1,-1$,
+while $A$ has $1,1$.
+
+\section{Properties}
+
+If $A=UBU^H$ then $A$ and $B$ have the same characteristic polynomial, eigenvalues, determinant,
+trace and rank (Chapter~\ref{ch:similarity}), and in addition the same Frobenius norm
+(Chapter~\ref{ch:unitary}):
+\[
+\boxed{\sum_{i,j}|a_{ij}|^2=\sum_{i,j}|b_{ij}|^2}\qquad\text{(this holds even for } A=UBV).
+\]
+
+\begin{example}[Similar but not unitarily similar]
+$A=\begin{bmatrix}1&1\\0&2\end{bmatrix}$ and $B=\begin{bmatrix}1&0\\0&2\end{bmatrix}$ have distinct
+eigenvalues $1,2$, so they are similar (both diagonalizable with the same eigenvalues). But
+$\|A\|_F^2=1+1+4=6\neq5=\|B\|_F^2$, so they are \emph{not} unitarily similar. Unitary similarity is
+a strictly stronger relation; the off-diagonal entry $1$ of $A$ cannot be removed by a unitary change
+of basis.
+\end{example}
+
+\textbf{Where it appears.} Schur's theorem says every matrix is unitarily similar to a triangular
+matrix (Chapter~\ref{ch:similarity}); a Hermitian matrix is unitarily similar to a real diagonal
+matrix (Chapter~\ref{ch:hermitian}); a unitary matrix is unitarily similar to
+$\operatorname{diag}(e^{i\theta_j})$ (Chapter~\ref{ch:unitary}).

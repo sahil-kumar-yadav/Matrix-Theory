@@ -96,7 +96,7 @@ where $\sigma_{\max}(A)$ is the largest singular value of $A$.
 
 \begin{proof}[Proof using the SVD]
 Write $A=U\Sigma V^H$ with $U,V$ unitary and $\Sigma=\operatorname{diag}(\sigma_1,\dots,\sigma_n)$,
-$\sigma_1\ge\cdots\ge\sigma_n\ge0$. Unitary matrices preserve Euclidean norms, so
+$\sigma_1\ge\cdots\ge\sigma_n\ge0$. Unitary matrices preserve Euclidean norms (Chapter~\ref{ch:unitary}), so
 $\|Ax\|_2=\|\Sigma V^Hx\|_2$. Put $y=V^Hx$; then $\|y\|_2=\|x\|_2$ and
 \[
 \mn{A}_2=\max_{\|y\|_2=1}\|\Sigma y\|_2,\qquad

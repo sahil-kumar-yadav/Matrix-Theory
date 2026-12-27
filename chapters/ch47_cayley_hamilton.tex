@@ -1,0 +1,74 @@
+\chapter{Cayley--Hamilton Theorem}
+\label{ch:cayley}
+
+\section{Statement}
+
+Every square matrix satisfies its own characteristic polynomial.
+
+\begin{theorem}[Cayley--Hamilton]
+Let $A\in M_n(\mathbb{C})$ with characteristic polynomial
+\[
+p_A(t)=\det(tI-A)=t^n+c_{n-1}t^{n-1}+\cdots+c_1t+c_0 .
+\]
+Then
+\[
+\boxed{p_A(A)=A^n+c_{n-1}A^{n-1}+\cdots+c_1A+c_0I=0}.
+\]
+\end{theorem}
+
+The constant term becomes $c_0I$, not just $c_0$ (Chapter~\ref{ch:poly-matrix}). By spectral
+mapping, $\sigma(p_A(A))=\{p_A(\lambda):\lambda\in\sigma(A)\}=\{0\}$: the theorem says more than this,
+namely that $p_A(A)$ is exactly the zero matrix.
+
+\section{Proof using Schur triangularization}
+
+By Schur's theorem (Chapter~\ref{ch:similarity}), $U^HAU=T$ with $T$ upper triangular and
+diagonal entries $\lambda_1,\dots,\lambda_n$, the eigenvalues of $A$. Similar matrices have the same
+characteristic polynomial, so $p_A(t)=\prod_{i=1}^n(t-\lambda_i)$ and
+\[
+p_A(A)=\prod_{i=1}^n(A-\lambda_iI)=U\Bigl[\prod_{i=1}^n(T-\lambda_iI)\Bigr]U^H .
+\]
+It suffices to show $\prod_{i=1}^n(T-\lambda_iI)=0$.
+
+\begin{lemma}
+Let $R,S$ be upper triangular. If the leading $k\times k$ block of $R$ is zero and the
+$(k+1,k+1)$ entry of $S$ is zero, then the leading $(k+1)\times(k+1)$ block of $RS$ is zero.
+\end{lemma}
+\begin{proof}
+For $i,j\le k+1$, $(RS)_{ij}=\sum_lR_{il}S_{lj}$. The first $k$ columns of $R$ are zero (zero block
+plus triangularity), so only terms with $l\ge k+1$ can be nonzero. On the other
+hand $S_{lj}=0$ for $l>j$, and $j\le k+1$; hence only $l=k+1$ can contribute, and then
+$S_{k+1,j}=0$: for $j\le k$ because $S$ is upper triangular, and for $j=k+1$ by assumption.
+\end{proof}
+
+Apply the lemma with $R=(T-\lambda_1I)\cdots(T-\lambda_kI)$ and $S=T-\lambda_{k+1}I$, whose
+$(k+1,k+1)$ entry is $\lambda_{k+1}-\lambda_{k+1}=0$. Starting from $k=0$ (the first factor
+$T-\lambda_1I$ has a zero $(1,1)$ entry), the leading $k\times k$ block of
+$(T-\lambda_1I)\cdots(T-\lambda_kI)$ is zero for every $k$. For $k=n$ the whole matrix is zero.
+Hence $p_A(A)=0$. \qed
+
+\section{Applications}
+
+Let $A$ be $n\times n$. Comparing coefficients in $p_A(t)=\det(tI-A)$ gives
+$c_{n-1}=-\operatorname{tr}A$ and $c_0=(-1)^n\det A$. If $A$ is invertible ($c_0\ne0$), solving
+$p_A(A)=0$ for $I$ gives
+\[
+\boxed{A^{-1}=-\frac1{c_0}\bigl(A^{n-1}+c_{n-1}A^{n-2}+\cdots+c_1I\bigr)},
+\]
+an inverse without the adjugate. Also, $A^n$ is a combination of $I,A,\dots,A^{n-1}$, so every
+higher power can be reduced to degree $\le n-1$.
+
+\begin{example}
+$A=\begin{bmatrix}1&1\\0&2\end{bmatrix}$ has $p_A(t)=(t-1)(t-2)=t^2-3t+2$, so $A^2-3A+2I=0$.
+
+\emph{Inverse:} $A^2-3A=-2I\Rightarrow A-3I=-2A^{-1}$, hence
+\[
+A^{-1}=\frac{3I-A}2=\frac12\begin{bmatrix}2&-1\\0&1\end{bmatrix}=\begin{bmatrix}1&-\tfrac12\\0&\tfrac12\end{bmatrix}.
+\]
+\emph{Power:} $A^2=3A-2I$, so $A^3=3A^2-2A=7A-6I=\begin{bmatrix}1&7\\0&8\end{bmatrix}$.
+\end{example}
+
+Other uses: simplifying matrix polynomials, recurrences for $A^k$, and linear dynamical systems.
+
+\textbf{Remark.} $p_A$ need not be the \emph{smallest} polynomial annihilating $A$: for $A=I_2$,
+$p_A(t)=(t-1)^2$ but $A-I=0$ already.
