@@ -41,8 +41,8 @@ For every $x,y\in\mathbb{C}^n$,
 $(Ux)^H(Uy)=x^HU^HUy=x^Hy$. Taking $y=x$ gives $\|Ux\|_2^2=x^Hx=\|x\|_2^2$.
 \end{proof}
 
-So a unitary map preserves lengths, inner products, angles and orthogonality; it can rotate or
-reflect a vector but never stretches it.
+\textbf{Meaning.} A unitary map can change the direction of a vector but not its length. It
+preserves lengths, inner products, angles and orthogonality.
 
 \begin{theorem}[Unitary invariance of the Frobenius norm]
 For unitary $U,V$ of compatible sizes, $\boxed{\|UAV\|_F=\|A\|_F}$.
@@ -123,11 +123,12 @@ For $U\in\mathbb{C}^{n\times n}$ the following are equivalent:
 \item $\|Ux\|_2=\|x\|_2$ for every $x\in\mathbb{C}^n$.
 \end{enumerate}
 \end{theorem}
-\begin{proof}[Proof of $(7)\Rightarrow(1)$]
-$H=U^HU-I$ is Hermitian and $x^HHx=\|Ux\|_2^2-\|x\|_2^2=0$ for all $x$. By the Rayleigh principle
-(Chapter~\ref{ch:rayleigh}) every eigenvalue of $H$ is a value of $x^HHx/x^Hx$, so all eigenvalues
-are $0$; a Hermitian matrix with only zero eigenvalues is $0$ (spectral theorem,
-Chapter~\ref{ch:hermitian}). Thus $U^HU=I$, and for a square matrix this gives (1).
+\begin{proof}[Proof of $(7)\Rightarrow(5)$]
+Let $u_i$ be the $i$-th column, so $u_i=Ue_i$. Taking $x=e_i$ gives $\|u_i\|=1$.
+Taking $x=e_i+e_j$ ($i\ne j$): $2=\|u_i+u_j\|^2=2+2\operatorname{Re}(u_i^Hu_j)$, so $\operatorname{Re}(u_i^Hu_j)=0$.
+Taking $x=e_i+\mathrm{i}e_j$: $2=\|u_i+\mathrm{i}u_j\|^2=2+2\operatorname{Re}(\mathrm{i}\,u_i^Hu_j)
+=2-2\operatorname{Im}(u_i^Hu_j)$, so $\operatorname{Im}(u_i^Hu_j)=0$.
+Hence $u_i^Hu_j=0$: the columns are orthonormal.
 \end{proof}
-The remaining implications follow from the definition and Section~2: (1)--(4) are algebraic,
-(5)--(6) are orthonormality of columns and rows, and (7) is the geometric statement.
+The other implications follow from the definition and Sections~2--3. Conditions (1)--(4) are
+algebraic, (5)--(6) say rows and columns are orthonormal, and (7) is the geometric meaning.

@@ -16,11 +16,38 @@ Then
 \]
 \end{theorem}
 
-The constant term becomes $c_0I$, not just $c_0$ (Chapter~\ref{ch:poly-matrix}). By spectral
-mapping, $\sigma(p_A(A))=\{p_A(\lambda):\lambda\in\sigma(A)\}=\{0\}$: the theorem says more than this,
-namely that $p_A(A)$ is exactly the zero matrix.
+When $A$ is put into the polynomial, the constant term becomes $c_0I$, not just $c_0$
+(Chapter~\ref{ch:poly-matrix}).
 
-\section{Proof using Schur triangularization}
+\section{Proof using the adjugate}
+
+For every matrix $M$, $M\operatorname{adj}(M)=\det(M)\,I$. With $M=tI-A$,
+\[
+(tI-A)\operatorname{adj}(tI-A)=p_A(t)\,I .
+\]
+The entries of $\operatorname{adj}(tI-A)$ are polynomials in $t$ of degree at most $n-1$, so we can
+write
+\[
+\operatorname{adj}(tI-A)=B_0t^{n-1}+B_1t^{n-2}+\cdots+B_{n-1}
+\]
+with constant matrices $B_k$. Multiply out the left side and compare the coefficients of each power
+of $t$ with $p_A(t)I$:
+\begin{align*}
+B_0&=I,\\
+B_1-AB_0&=c_{n-1}I,\\
+B_2-AB_1&=c_{n-2}I,\\
+&\ \,\vdots\\
+B_{n-1}-AB_{n-2}&=c_1I,\\
+-AB_{n-1}&=c_0I .
+\end{align*}
+Now substitute step by step: $B_1=A+c_{n-1}I$, $B_2=A^2+c_{n-1}A+c_{n-2}I$, and so on, until
+$B_{n-1}=A^{n-1}+c_{n-1}A^{n-2}+\cdots+c_2A+c_1I$. The last equation then reads
+\[
+-A\bigl(A^{n-1}+c_{n-1}A^{n-2}+\cdots+c_2A+c_1I\bigr)=c_0I,
+\]
+that is, $A^n+c_{n-1}A^{n-1}+\cdots+c_1A+c_0I=0$. Hence $p_A(A)=0$. \qed
+
+\section{Second proof using Schur triangularization}
 
 By Schur's theorem (Chapter~\ref{ch:similarity}), $U^HAU=T$ with $T$ upper triangular and
 diagonal entries $\lambda_1,\dots,\lambda_n$, the eigenvalues of $A$. Similar matrices have the same
