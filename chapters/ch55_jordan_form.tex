@@ -1,0 +1,73 @@
+\chapter{Jordan Canonical Form}
+\label{ch:jordan}
+
+\section{Why it is needed}
+
+A matrix is diagonalizable only if it has $n$ independent eigenvectors (Chapter~\ref{ch:diagonalization}).
+For
+\[
+A=\begin{bmatrix}2&1\\0&2\end{bmatrix},\qquad p_A(t)=(t-2)^2,
+\]
+the eigenspace $\Nul(A-2I)$ is one-dimensional, so $A$ cannot be diagonalized. Jordan canonical form gives a
+standard shape even for such matrices.
+
+\section{Jordan block and Jordan form}
+
+\begin{definition}[Jordan block]
+The Jordan block of size $k$ for the eigenvalue $\lambda$ is
+\[
+\boxed{J_k(\lambda)=\begin{bmatrix}
+\lambda&1&&\\
+&\lambda&\ddots&\\
+&&\ddots&1\\
+&&&\lambda
+\end{bmatrix}}\quad(k\times k):
+\]
+$\lambda$ on the diagonal, $1$ on the superdiagonal, $0$ elsewhere. For example
+$J_2(2)=\begin{bmatrix}2&1\\0&2\end{bmatrix}$ and $J_3(2)=\begin{bmatrix}2&1&0\\0&2&1\\0&0&2\end{bmatrix}$.
+\end{definition}
+
+\begin{theorem}[Jordan canonical form]
+Every $A\in M_n(\mathbb{C})$ is similar to a block diagonal matrix of Jordan blocks:
+\[
+\boxed{A=SJS^{-1}},\qquad J=J_{n_1}(\lambda_1)\oplus J_{n_2}(\lambda_2)\oplus\cdots\oplus J_{n_q}(\lambda_q),
+\qquad n_1+\cdots+n_q=n,
+\]
+with $S$ nonsingular. $J$ is unique up to the order of the blocks. (The existence proof is long and is
+omitted; the result always holds over $\mathbb{C}$.)
+\end{theorem}
+
+\section{What \texorpdfstring{$J$}{J} tells us}
+
+\begin{enumerate}
+\item The eigenvalues of $A$ appear on the diagonal of $J$.
+\item The sizes of all Jordan blocks add up to $n$.
+\item Each Jordan block contributes exactly one independent eigenvector.
+\item The number of blocks for an eigenvalue $\lambda$ is $\mathrm{GM}(\lambda)=\dim\Nul(A-\lambda I)$.
+\item The sizes of the blocks for $\lambda$ add up to $\mathrm{AM}(\lambda)$.
+\end{enumerate}
+Hence $1\le\mathrm{GM}(\lambda)\le\mathrm{AM}(\lambda)$ (Chapter~\ref{ch:multiplicity}), and
+\[
+\boxed{A\ \text{diagonalizable}\iff\mathrm{GM}(\lambda)=\mathrm{AM}(\lambda)\ \text{for every }\lambda
+\iff\text{all Jordan blocks have size }1.}
+\]
+
+\begin{example}
+$A=\begin{bmatrix}2&1\\0&2\end{bmatrix}$: $\mathrm{AM}(2)=2$. $A-2I=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ and
+$(A-2I)x=0$ gives $x_2=0$, so $\mathrm{GM}(2)=1\ne\mathrm{AM}(2)$ and $A$ is not diagonalizable. It is
+already in Jordan form: $J=J_2(2)=A$.
+\end{example}
+
+\section{Use: powers}
+
+If $A=SJS^{-1}$ then $\boxed{A^m=SJ^mS^{-1}}$, even when $A$ is not diagonalizable. For one block,
+write $J_k(\lambda)=\lambda I+N$ where $N$ (ones on the superdiagonal) satisfies $N^k=0$. Since $\lambda I$
+and $N$ commute,
+\[
+J_k(\lambda)^m=\sum_{r=0}^{k-1}\binom mr\lambda^{m-r}N^r,
+\]
+so the entry in position $(i,i+r)$ is $\binom mr\lambda^{m-r}$. For example
+\[
+\begin{bmatrix}2&1\\0&2\end{bmatrix}^m=\begin{bmatrix}2^m&m2^{m-1}\\0&2^m\end{bmatrix}.
+\]
+Jordan form is also used for systems of differential equations and for understanding repeated eigenvalues.

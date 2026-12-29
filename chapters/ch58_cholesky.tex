@@ -1,0 +1,70 @@
+\chapter{Cholesky Decomposition}
+\label{ch:cholesky}
+
+\section{Definition}
+
+\begin{definition}[Cholesky factorization]
+A Hermitian positive definite matrix (Chapter~\ref{ch:psd}) can be written
+\[
+\boxed{A=LL^H},
+\]
+with $L$ lower triangular with positive diagonal entries. For a real symmetric positive definite matrix,
+$\boxed{A=LL^T}$.
+\end{definition}
+
+\begin{example}
+$A=\begin{bmatrix}4&2\\2&3\end{bmatrix}$. Let $L=\begin{bmatrix}a&0\\b&c\end{bmatrix}$, so
+$LL^T=\begin{bmatrix}a^2&ab\\ab&b^2+c^2\end{bmatrix}$. Matching entries: $a^2=4\Rightarrow a=2$, $ab=2\Rightarrow b=1$,
+$b^2+c^2=3\Rightarrow c=\sqrt2$. Hence
+\[
+L=\begin{bmatrix}2&0\\1&\sqrt2\end{bmatrix}.
+\]
+\end{example}
+
+In general, comparing entries gives
+\[
+l_{jj}=\sqrt{a_{jj}-\sum_{k<j}|l_{jk}|^2},\qquad
+l_{ij}=\frac1{l_{jj}}\Bigl(a_{ij}-\sum_{k<j}l_{ik}\overline{l_{jk}}\Bigr)\ (i>j).
+\]
+
+\section{Properties}
+
+\begin{theorem}
+Every Hermitian positive definite matrix has a Cholesky factorization, and $L$ is unique.
+\end{theorem}
+\begin{proof}
+\emph{Existence} (induction on $n$). Write $A=\begin{bmatrix}a&b^H\\b&C\end{bmatrix}$ with $a=e_1^HAe_1>0$. Then
+\[
+A=\begin{bmatrix}\sqrt a&0\\b/\sqrt a&I\end{bmatrix}
+\begin{bmatrix}1&0\\0&C-bb^H/a\end{bmatrix}
+\begin{bmatrix}\sqrt a&b^H/\sqrt a\\0&I\end{bmatrix}.
+\]
+The matrix $C-bb^H/a$ is positive definite: for $y\ne0$ take $x=(-b^Hy/a,\ y)$; then
+$x^HAx=y^H(C-bb^H/a)y>0$. By induction it equals $L_1L_1^H$, which gives $L$.
+
+\emph{Uniqueness.} If $LL^H=MM^H$ with positive diagonals, then $W=M^{-1}L$ is lower triangular with positive
+diagonal and $WW^H=I$. So $W^H$ is upper triangular and unitary, hence diagonal
+(Theorem~\ref{thm:unitary-diag}), with positive entries of modulus $1$: $W=I$ and $L=M$.
+\end{proof}
+
+\begin{itemize}
+\item A positive definite matrix is always nonsingular.
+\item For a PSD matrix a factorization $A=LL^H$ also exists, but the standard algorithm may meet a zero
+pivot and has to be modified.
+\item Cholesky is about half the work of a general $LU$ factorization and is the standard method for
+solving $Ax=b$ with positive definite $A$: solve $Ly=b$, then $L^Hx=y$ (two triangular systems).
+\item Relation to QR (Chapter~\ref{ch:qr}): if $A=B^HB$ and $B=QR$ has positive diagonal, then
+$A=R^HR$, so $L=R^H$.
+\end{itemize}
+
+\section{Uses}
+
+Solving linear equations, numerical optimization, generating Gaussian random vectors, factorizing
+covariance matrices, signal processing and Kalman filtering.
+
+\textbf{Correlated random signals.} Let a complex random vector have covariance $C=LL^H$. If $z$ has zero
+mean and identity covariance, then $x=Lz$ satisfies
+\[
+E[xx^H]=L\,E[zz^H]\,L^H=LL^H=C .
+\]
+So Cholesky turns uncorrelated variables into correlated ones with the desired covariance.

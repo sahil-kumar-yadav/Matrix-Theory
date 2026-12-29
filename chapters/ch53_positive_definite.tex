@@ -1,0 +1,83 @@
+\chapter{Positive Definite and Positive Semidefinite Matrices}
+\label{ch:psd}
+
+\section{Definitions}
+
+Throughout, $A$ is Hermitian. (Over $\mathbb{C}$, $x^HAx$ is real for all $x$ exactly when $A$ is
+Hermitian, so the Hermitian assumption is natural.)
+
+\begin{definition}[PSD and PD]
+\begin{align*}
+\text{positive semidefinite (PSD):}&\quad \boxed{x^HAx\ge0\ \ \forall x\in\mathbb{C}^n},\\
+\text{positive definite (PD):}&\quad \boxed{x^HAx>0\ \ \forall x\ne0}.
+\end{align*}
+Negative (semi)definite is defined with the inequalities reversed; \emph{indefinite} means $x^HAx$ takes
+both signs.
+\end{definition}
+
+\begin{theorem}[Eigenvalue test]
+\label{thm:psd-eig}
+For a Hermitian matrix $A$ with eigenvalues $\lambda_1,\dots,\lambda_n$:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Type & Quadratic form $x^HAx$ & Eigenvalues\\
+\midrule
+positive definite & $>0$ for $x\ne0$ & all $>0$\\
+positive semidefinite & $\ge0$ & all $\ge0$\\
+negative definite & $<0$ for $x\ne0$ & all $<0$\\
+negative semidefinite & $\le0$ & all $\le0$\\
+indefinite & both signs & both signs\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Write $A=U\Lambda U^H$ and put $y=U^Hx$ (so $y\ne0\iff x\ne0$). Then
+$x^HAx=y^H\Lambda y=\sum_i\lambda_i|y_i|^2$. Choosing $y=e_i$ shows that the sign of the form on all
+vectors forces the sign of each $\lambda_i$; conversely, if all $\lambda_i\ge0$ (or $>0$) the sum is
+$\ge0$ (or $>0$ for $y\ne0$). The other rows are identical.
+\end{proof}
+
+\textbf{PSD versus PD.}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+PSD & PD\\
+\midrule
+$x^HAx\ge0$ & $x^HAx>0$ for $x\ne0$\\
+eigenvalues $\ge0$ & eigenvalues $>0$\\
+may be singular & always nonsingular\\
+rank may be $<n$ & rank is $n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+PD implies nonsingular because $0$ is not an eigenvalue (Chapter~\ref{ch:invertible}); also
+$\det A=\prod\lambda_i>0$ and every diagonal entry is positive ($a_{ii}=e_i^HAe_i>0$).
+
+\begin{example}
+$A=\begin{bmatrix}2&0\\0&3\end{bmatrix}$: $x^HAx=2|x_1|^2+3|x_2|^2>0$ for $x\ne0$, eigenvalues $2,3$, so $A$
+is PD. $B=\begin{bmatrix}2&0\\0&0\end{bmatrix}$: $x^HBx=2|x_1|^2\ge0$, which is $0$ for $x=(0,1)^T$, so $B$
+is PSD but not PD.
+\end{example}
+
+\section{Where PSD matrices come from}
+
+PSD describes quantities that cannot be negative: energy, variance, squared error.
+
+\begin{itemize}
+\item \textbf{Gram matrices.} For any $B$ (square or rectangular), $B^HB$ is PSD, because
+$x^HB^HBx=\|Bx\|_2^2\ge0$. It is PD exactly when $B$ has full column rank ($Bx=0\Rightarrow x=0$).
+\item \textbf{Covariance matrices.} For a random vector $X$ with mean $\mu$, $C=E[(X-\mu)(X-\mu)^H]$ satisfies
+$x^HCx=E\bigl[|x^H(X-\mu)|^2\bigr]\ge0$, so $C$ is PSD (and PD if no nontrivial combination of the entries is constant).
+\item \textbf{Optimization.} The quadratic $f(x)=x^TAx+b^Tx+c$ ($A$ real symmetric) has Hessian $2A$
+(Chapter~\ref{ch:hessian}), so it is convex if and only if $A$ is PSD, and strictly convex if $A$ is PD.
+\item \textbf{Sums.} The sum of PSD matrices is PSD.
+\item \textbf{Factorization.} A PD matrix has a Cholesky factorization $A=LL^H$ (Chapter~\ref{ch:cholesky}).
+\end{itemize}
+
+\begin{remark}
+A common test for PD (stated without proof): a Hermitian matrix is PD if and only if all its leading
+principal minors are positive. For $2\times2$ matrices this is the Hessian test $D>0,\ f_{xx}>0$ of
+Chapter~\ref{ch:hessian}.
+\end{remark}

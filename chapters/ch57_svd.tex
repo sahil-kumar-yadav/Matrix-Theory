@@ -1,0 +1,107 @@
+\chapter{Singular Value Decomposition}
+\label{ch:svd}
+
+\section{Why it is needed}
+
+The eigenvalue decomposition is for square matrices, but in practice matrices are often rectangular
+(for example $A\in\mathbb{R}^{3\times5}$). The SVD works for every matrix.
+
+\begin{theorem}[SVD]
+Every $A\in\mathbb{C}^{n\times m}$ can be written
+\[
+\boxed{A=U\Sigma V^H},
+\]
+with $U\in\mathbb{C}^{n\times n}$ and $V\in\mathbb{C}^{m\times m}$ unitary (columns: left and right singular
+vectors) and $\Sigma\in\mathbb{R}^{n\times m}$ a rectangular diagonal matrix.
+\end{theorem}
+
+\section{Dimensions and the shape of \texorpdfstring{$\Sigma$}{Sigma}}
+
+\[
+\boxed{A_{n\times m}=U_{n\times n}\,\Sigma_{n\times m}\,V^H_{m\times m}}:
+\qquad(n\times n)(n\times m)=n\times m,\quad(n\times m)(m\times m)=n\times m .
+\]
+Let $q=\min(n,m)$. $\Sigma$ has the \emph{singular values}
+$\boxed{\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_q\ge0}$ on its main diagonal and zeros elsewhere:
+\begin{align*}
+n=m:&\quad \Sigma=\operatorname{diag}(\sigma_1,\dots,\sigma_n),\\
+n>m:&\quad \Sigma=\begin{bmatrix}\operatorname{diag}(\sigma_1,\dots,\sigma_m)\\0\end{bmatrix},\\
+n<m:&\quad \Sigma=\bigl[\operatorname{diag}(\sigma_1,\dots,\sigma_n)\ \ 0\bigr].
+\end{align*}
+
+\section{Relation with eigenvalues}
+
+From $A=U\Sigma V^H$:
+\[
+AA^H=U\,\Sigma\Sigma^H\,U^H,\qquad A^HA=V\,\Sigma^H\Sigma\,V^H .
+\]
+These are eigenvalue decompositions of the Hermitian PSD matrices $AA^H$ and $A^HA$
+(Chapter~\ref{ch:psd}). Therefore
+\begin{itemize}
+\item the columns of $U$ are eigenvectors of $AA^H$, and the columns of $V$ are eigenvectors of $A^HA$;
+\item $\boxed{\sigma_i=\sqrt{\lambda_i}}$, where $\lambda_i$ are the eigenvalues of $A^HA$ (or $AA^H$), taken in
+decreasing order, with zeros added as needed;
+\item $\boxed{\operatorname{rank}A=\text{number of nonzero singular values}}$ (rank of $\Sigma$, as $U,V$ are invertible).
+\end{itemize}
+
+\begin{proof}[Proof of existence]
+$A^HA$ is Hermitian PSD, so $A^HA=V\Lambda V^H$ with $\lambda_i\ge0$ and orthonormal $v_i$. Put
+$\sigma_i=\sqrt{\lambda_i}$. For $\sigma_i>0$ let $u_i=Av_i/\sigma_i$; then
+$u_i^Hu_k=v_i^HA^HAv_k/(\sigma_i\sigma_k)=\delta_{ik}$, so these $u_i$ are orthonormal. Extend them to an
+orthonormal basis $U$ of $\mathbb{C}^n$. Then $Av_i=\sigma_iu_i$ for all $i$ (and $Av_i=0$ when
+$\sigma_i=0$, since $\|Av_i\|^2=\lambda_i=0$), i.e.\ $AV=U\Sigma$.
+\end{proof}
+
+\section{Meaning}
+
+$A=U\Sigma V^H$ writes a linear map as three steps:
+\begin{enumerate}
+\item $V^H$ changes the coordinates of the input;
+\item $\Sigma$ stretches or compresses each orthogonal direction by $\sigma_i$;
+\item $U$ changes the coordinates of the output.
+\end{enumerate}
+A large singular value is strong stretching, a small one is strong compression, and a zero singular value
+means that direction is lost completely. Equivalently,
+$A=\sum_{i=1}^{r}\sigma_iu_iv_i^H$ with $r=\operatorname{rank}A$.
+
+\textbf{Consequences used elsewhere.}
+\begin{align*}
+\mn{A}_2&=\sigma_1 &&\text{(Chapter~\ref{ch:induced})},\\
+\|A\|_F^2&=\sum_i\sigma_i^2 &&\text{(unitary invariance, Chapter~\ref{ch:unitary})},\\
+\kappa_2(A)&=\frac{\sigma_{\max}}{\sigma_{\min}} &&\text{(Chapter~\ref{ch:condition})}.
+\end{align*}
+
+\begin{example}
+$A=\begin{bmatrix}3&0\\0&2\end{bmatrix}$ is already in SVD form with $U=V=I$, $\sigma_1=3$, $\sigma_2=2$:
+the first direction is stretched by $3$ and the second by $2$.
+
+$A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$: $A^TA=\begin{bmatrix}25&20\\20&25\end{bmatrix}$ has eigenvalues $45$ and $5$,
+so $\sigma_1=\sqrt{45}$, $\sigma_2=\sqrt5$. Check: $\sigma_1\sigma_2=15=|\det A|$ and
+$\sigma_1^2+\sigma_2^2=50=\|A\|_F^2$.
+\end{example}
+
+\section{Applications}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Application & Use\\
+\midrule
+Communication systems & MIMO channel decomposition\\
+PCA & dimensionality reduction\\
+Image processing & image compression\\
+Machine learning & low-rank approximation\\
+Numerical analysis & least-squares problems\\
+Signal processing & noise reduction, subspace estimation\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{MIMO.} For $y=Hx+n$ with $H=U\Sigma V^H$, send $x=V\tilde x$ and receive $\tilde y=U^Hy$. Then
+\[
+\tilde y=\Sigma\tilde x+U^Hn,
+\]
+so the channel becomes parallel, non-interfering spatial subchannels with gains $\sigma_i$. Because $U$ is
+unitary, white noise $n$ stays white in $U^Hn$. For low-rank approximation, keeping the $k$ largest terms of
+$\sum\sigma_iu_iv_i^H$ gives the best rank-$k$ approximation (Eckart--Young, stated without proof); its
+$2$-norm error is $\sigma_{k+1}$.

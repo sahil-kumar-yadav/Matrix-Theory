@@ -43,5 +43,9 @@ chapters/
   ch43-ch49: unitary matrices, Householder matrices, QR factorization, unitary similarity,
              Cayley-Hamilton, density of distinct-eigenvalue matrices, Hessian matrix
   ch50_unitary_decomposition_formulas.tex  (formula sheet)
+  ch51-ch58: skew-Hermitian and Hermitian-skew decomposition, normal matrices, PSD/PD matrices,
+             Rayleigh-Ritz and Courant-Fischer, Jordan form, minimal polynomial and
+             derogatory matrices, SVD, Cholesky
+  ch59_decomposition_summary.tex           (comparison table, key facts, connections)
 templates/concept_template.tex    skeleton for a new topic
 ```

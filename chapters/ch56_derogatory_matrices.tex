@@ -1,0 +1,86 @@
+\chapter{Minimal Polynomial; Derogatory and Nonderogatory Matrices}
+\label{ch:derogatory}
+
+\section{Minimal polynomial}
+
+\begin{definition}[Minimal polynomial]
+The \emph{minimal polynomial} $m_A(t)$ is the monic polynomial of smallest degree with $m_A(A)=0$.
+\end{definition}
+
+By Cayley--Hamilton (Chapter~\ref{ch:cayley}) $p_A(A)=0$, so $m_A$ exists and $\deg m_A\le n$.
+
+\begin{theorem}
+\begin{enumerate}
+\item If $q(A)=0$ then $m_A$ divides $q$. In particular $m_A\mid p_A$.
+\item The roots of $m_A$ are exactly the eigenvalues of $A$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Divide: $q=sm_A+r$ with $\deg r<\deg m_A$. Then $r(A)=q(A)-s(A)m_A(A)=0$, so $r=0$ by minimality.
+(2) $m_A\mid p_A$ gives roots of $m_A\subseteq$ eigenvalues. Conversely if $Ax=\lambda x$, $x\ne0$, then
+$0=m_A(A)x=m_A(\lambda)x$, so $m_A(\lambda)=0$.
+\end{proof}
+
+In terms of the Jordan form (Chapter~\ref{ch:jordan}): the multiplicity of $\lambda$ as a root of $p_A$ is the sum
+of the sizes of its Jordan blocks, whereas in $m_A$ it is the size of the \emph{largest} block of $\lambda$.
+Consequently $A$ is diagonalizable if and only if $m_A$ has only simple roots, which is the fact used in
+Chapter~\ref{ch:simdiag}. The characteristic polynomial need not be minimal: for $A=I_2$, $p_A=(t-1)^2$ but
+$m_A=t-1$.
+
+\section{Nonderogatory and derogatory matrices}
+
+\begin{definition}
+$A$ is \emph{nonderogatory} if every eigenvalue has geometric multiplicity $1$; it is \emph{derogatory}
+if some eigenvalue has $\mathrm{GM}>1$.
+\end{definition}
+
+By the Jordan structure these are equivalent descriptions:
+\begin{center}
+\begin{tabular}{@{}p{6.3cm}p{6.3cm}@{}}
+\toprule
+Nonderogatory & Derogatory\\
+\midrule
+$\mathrm{GM}=1$ for every eigenvalue & $\mathrm{GM}>1$ for at least one eigenvalue\\
+one Jordan block per distinct eigenvalue & some eigenvalue has several Jordan blocks\\
+$m_A=p_A$ ($\deg m_A=n$) & $\deg m_A<n$, so $m_A\ne p_A$\\
+\bottomrule
+\end{tabular}
+\end{center}
+(The number of blocks of $\lambda$ is $\mathrm{GM}(\lambda)$; the exponent of $(t-\lambda)$ is the sum of block
+sizes in $p_A$ and the largest block size in $m_A$, so these agree for all $\lambda$ iff there is one block
+per eigenvalue.)
+
+\begin{example}
+$A=\begin{bmatrix}2&1\\0&2\end{bmatrix}$ has one Jordan block $J_2(2)$: nonderogatory, with
+$m_A=p_A=(t-2)^2$. A nonderogatory matrix need not be diagonalizable.
+
+$B=\begin{bmatrix}2&0\\0&2\end{bmatrix}$ has two blocks $J_1(2)$: $\mathrm{GM}(2)=2$, derogatory, with
+$m_B=t-2\ne p_B=(t-2)^2$.
+\end{example}
+
+A matrix that is both diagonalizable and nonderogatory has $\mathrm{GM}=\mathrm{AM}=1$ for each eigenvalue,
+so its eigenvalues are distinct (Chapter~\ref{ch:eig-independence}).
+
+\section{Matrices commuting with a nonderogatory matrix}
+
+\begin{theorem}
+If $A$ is nonderogatory and $AB=BA$, then there is a polynomial $p$ of degree at most $n-1$ with
+\[
+\boxed{B=p(A)}.
+\]
+\end{theorem}
+
+Every polynomial in $A$ commutes with $A$; the theorem says that for nonderogatory $A$ there is nothing else
+that commutes with it. The general proof uses Jordan blocks and is not needed for most examinations. The
+idea is visible when $A$ has $n$ distinct eigenvalues:
+
+\begin{proof}[Proof for distinct eigenvalues]
+Let $A=S\Lambda S^{-1}$ with distinct $\lambda_i$. Then $C=S^{-1}BS$ commutes with $\Lambda$:
+$c_{ij}\lambda_j=\lambda_ic_{ij}$, so $c_{ij}=0$ for $i\ne j$ because $\lambda_i\ne\lambda_j$. Thus
+$C=\operatorname{diag}(\mu_1,\dots,\mu_n)$. Let $p$ be the interpolating polynomial of degree $\le n-1$ with
+$p(\lambda_i)=\mu_i$. Then $p(A)=Sp(\Lambda)S^{-1}=SCS^{-1}=B$.
+\end{proof}
+
+\textbf{Use.} It describes all matrices commuting with a given $A$; compare the simultaneous
+diagonalization of commuting matrices in Chapter~\ref{ch:simdiag}. For derogatory $A$ the conclusion is false:
+every matrix commutes with $A=I$, but not every matrix is a polynomial in $I$.

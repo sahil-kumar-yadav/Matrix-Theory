@@ -1,0 +1,86 @@
+\chapter{Normal Matrices}
+\label{ch:normal}
+
+\section{Definition}
+
+\begin{definition}[Normal matrix]
+$A\in M_n(\mathbb{C})$ is normal if
+\[
+\boxed{A^HA=AA^H}.
+\]
+\end{definition}
+
+In words: multiplying $A$ by its conjugate transpose in either order gives the same matrix.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Matrix type & Normal?\\
+\midrule
+Hermitian ($A^H=A$) & yes\\
+Skew-Hermitian ($A^H=-A$) & yes\\
+Unitary ($A^HA=AA^H=I$) & yes\\
+Diagonal, identity & yes\\
+$\begin{bmatrix}1&1\\0&1\end{bmatrix}$ & no\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $A=\begin{bmatrix}1&1\\0&1\end{bmatrix}$: $A^HA=\begin{bmatrix}1&1\\1&2\end{bmatrix}\ne
+\begin{bmatrix}2&1\\1&1\end{bmatrix}=AA^H$.
+
+Every Hermitian matrix is normal, but a normal matrix need not be Hermitian: the real matrix
+$\begin{bmatrix}0&1\\-1&0\end{bmatrix}$ is skew-symmetric, hence normal, with eigenvalues $\pm j$.
+
+\section{Spectral theorem for normal matrices}
+
+\begin{theorem}[Spectral theorem]
+\label{thm:normal}
+For $A\in M_n(\mathbb{C})$ the following are equivalent:
+\begin{enumerate}
+\item $A$ is normal;
+\item $A$ is unitarily diagonalizable: $\boxed{A=U\Lambda U^H}$ with $U$ unitary and $\Lambda$ diagonal;
+\item $A$ has $n$ orthonormal eigenvectors (the columns of $U$);
+\item $\displaystyle\sum_{i,j=1}^n|a_{ij}|^2=\sum_{i=1}^n|\lambda_i|^2$;
+\item $HK=KH$, where $A=H+K$ is the Hermitian--skew decomposition (Chapter~\ref{ch:skew}).
+\end{enumerate}
+\end{theorem}
+
+Condition (3) means $n$ linearly independent, mutually orthogonal, unit-length eigenvectors. One
+orthonormal eigenvector is not enough.
+
+\begin{proof}
+$(1)\Rightarrow(2)$. By Schur (Chapter~\ref{ch:similarity}), $A=UTU^H$ with $T$ upper triangular. Then
+$A^HA=UT^HTU^H$ and $AA^H=UTT^HU^H$, so $T^HT=TT^H$. Compare the $(1,1)$ entries:
+$(T^HT)_{11}=|t_{11}|^2$ and $(TT^H)_{11}=|t_{11}|^2+\sum_{j\ge2}|t_{1j}|^2$. Hence
+$\sum_{j\ge2}|t_{1j}|^2=0$, i.e.\ $t_{12}=\dots=t_{1n}=0$. Then $T=\begin{bmatrix}t_{11}&0\\0&T_2\end{bmatrix}$
+with $T_2$ again upper triangular and normal, and repeating the argument row by row makes $T$ diagonal.
+
+$(2)\Rightarrow(1)$. $A^HA=U\Lambda^H\Lambda U^H=U\Lambda\Lambda^HU^H=AA^H$ because diagonal matrices commute.
+
+$(2)\Leftrightarrow(3)$. $AU=U\Lambda$ says that the columns of $U$ are eigenvectors, and $U$ is unitary
+exactly when its columns are orthonormal (Chapter~\ref{ch:unitary}).
+
+$(2)\Rightarrow(4)$. By unitary invariance of the Frobenius norm (Chapter~\ref{ch:unitary}),
+$\|A\|_F^2=\|\Lambda\|_F^2=\sum|\lambda_i|^2$.
+
+$(4)\Rightarrow(2)$. In the Schur form, $\|A\|_F^2=\|T\|_F^2=\sum|\lambda_i|^2+\sum_{i<j}|t_{ij}|^2$.
+Condition (4) forces $t_{ij}=0$ for $i<j$, so $T$ is diagonal.
+
+$(1)\Leftrightarrow(5)$. $A^HA-AA^H=(H-K)(H+K)-(H+K)(H-K)=2(HK-KH)$.
+\end{proof}
+
+\section{Why it is useful}
+
+A normal matrix splits into independent eigen-components without losing orthogonality. This simplifies
+matrix powers and matrix functions:
+\[
+\boxed{A^k=U\Lambda^kU^H},\qquad f(A)=U\,f(\Lambda)\,U^H,
+\]
+which is far easier than multiplying $A$ by itself repeatedly, and it also helps in eigenvalue
+calculations, signal processing and stability analysis.
+
+\textbf{Hermitian versus normal.} Hermitian matrices have \emph{real} eigenvalues; a normal matrix may have
+complex eigenvalues. Both have a complete orthonormal eigenbasis. A normal matrix is Hermitian exactly
+when all its eigenvalues are real, skew-Hermitian when they are all imaginary, and unitary when they all
+have modulus $1$.

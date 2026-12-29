@@ -47,34 +47,14 @@ for strict convexity.
 
 \section{Definiteness and eigenvalues}
 
-\begin{definition}[Definiteness]
-A real symmetric $H$ is \emph{positive definite} if $h^THh>0$ for all $h\ne0$,
-\emph{positive semidefinite} if $h^THh\ge0$ for all $h$; negative (semi)definite is defined with
-the inequalities reversed; \emph{indefinite} means $h^THh$ takes both signs.
-\end{definition}
-
-\begin{theorem}
-Let $\lambda_1,\dots,\lambda_n$ be the (real) eigenvalues of $H=H^T$. Then
-\begin{center}
-\begin{tabular}{@{}ll@{}}
-\toprule
-Eigenvalues & Classification\\
-\midrule
-all $\lambda_i>0$ & positive definite\\
-all $\lambda_i\ge0$ & positive semidefinite\\
-all $\lambda_i<0$ & negative definite\\
-all $\lambda_i\le0$ & negative semidefinite\\
-some $>0$ and some $<0$ & indefinite\\
-\bottomrule
-\end{tabular}
-\end{center}
-\end{theorem}
-\begin{proof}
-Write $H=Q\Lambda Q^T$ with $Q$ orthogonal (spectral theorem) and put $y=Q^Th$. Then
-$h^THh=\sum_i\lambda_iy_i^2$, and $y\ne0\iff h\ne0$. The sign of this sum for all $y$ is determined
-by the signs of the $\lambda_i$. In particular $\lambda_{\min}\|h\|^2\le h^THh\le\lambda_{\max}\|h\|^2$
-(Rayleigh quotient, Chapter~\ref{ch:rayleigh}).
-\end{proof}
+The Hessian is real symmetric, so Chapter~\ref{ch:psd} applies: $H$ is positive definite (PD) if all its
+eigenvalues are $>0$, positive semidefinite (PSD) if all are $\ge0$, negative (semi)definite if all are
+$<0$ ($\le0$), and indefinite if it has eigenvalues of both signs. Equivalently, $h^THh=\sum\lambda_iy_i^2$
+in the eigenbasis, and
+\[
+\lambda_{\min}\|h\|^2\le h^THh\le\lambda_{\max}\|h\|^2
+\]
+(Rayleigh--Ritz, Chapter~\ref{ch:courant}).
 
 \section{Hessian test for convexity}
 

@@ -1,0 +1,101 @@
+\chapter{Rayleigh--Ritz and Courant--Fischer Theorems}
+\label{ch:courant}
+
+\section{Rayleigh quotient}
+
+\begin{definition}[Rayleigh quotient]
+For a Hermitian $A$ and $x\ne0$,
+\[
+\boxed{R_A(x)=\frac{x^HAx}{x^Hx}}.
+\]
+\end{definition}
+
+It is always real ($x^HAx$ is real for Hermitian $A$). If $Ax=\lambda x$ then
+$R_A(x)=\dfrac{\lambda x^Hx}{x^Hx}=\boxed{\lambda}$: at an eigenvector the quotient is the eigenvalue.
+
+\section{Rayleigh--Ritz theorem}
+
+\begin{theorem}[Rayleigh--Ritz]
+Let $A$ be Hermitian with eigenvalues $\lambda_1\le\lambda_2\le\cdots\le\lambda_n$. For every $x$,
+\[
+\boxed{\lambda_1x^Hx\le x^HAx\le\lambda_nx^Hx},
+\]
+so $\lambda_{\min}\le R_A(x)\le\lambda_{\max}$, and
+\[
+\boxed{\lambda_{\min}=\min_{x\ne0}R_A(x)},\qquad \boxed{\lambda_{\max}=\max_{x\ne0}R_A(x)}.
+\]
+\end{theorem}
+\begin{proof}
+Write $A=U\Lambda U^H$ and $y=U^Hx$. Then $x^HAx=\sum_i\lambda_i|y_i|^2$ and $x^Hx=\sum_i|y_i|^2$
+(unitary $U$ preserves length). Since $\lambda_1\le\lambda_i\le\lambda_n$,
+$\lambda_1\sum|y_i|^2\le\sum\lambda_i|y_i|^2\le\lambda_n\sum|y_i|^2$. Equality is attained at the
+eigenvectors of $\lambda_1$ and $\lambda_n$.
+\end{proof}
+
+This is the same computation as the second proof in Chapter~\ref{ch:rayleigh}, now for complex Hermitian
+matrices (that chapter also derives the maximum by Lagrange multipliers). It gives bounds on the
+smallest and largest eigenvalue without computing all eigenvalues, which is useful in numerical
+eigenvalue algorithms, stability analysis and signal-processing optimization.
+
+\section{Courant--Fischer (min--max) theorem}
+
+Rayleigh--Ritz gives only the extreme eigenvalues. Courant--Fischer describes every eigenvalue.
+
+\begin{theorem}[Courant--Fischer]
+Let $A\in M_n(\mathbb{C})$ be Hermitian with eigenvalues $\lambda_1\le\cdots\le\lambda_n$, and let $S$ range over
+subspaces of $\mathbb{C}^n$. Then
+\[
+\boxed{\lambda_k=\min_{\dim S=k}\ \max_{\substack{x\in S\\x\ne0}}R_A(x)},\qquad
+\boxed{\lambda_k=\max_{\dim S=n-k+1}\ \min_{\substack{x\in S\\x\ne0}}R_A(x)}.
+\]
+\end{theorem}
+
+\textbf{What the dimension means.} Take $n=5$, $k=2$:
+$\lambda_2=\min_{\dim S=2}\max_{x\in S}R_A(x)$. Go through every $2$-dimensional subspace $S$ of
+$\mathbb{C}^5$; for each, find the largest Rayleigh quotient on $S$; the \emph{smallest} of these maxima is
+$\lambda_2$. ``$\dim S=2$'' does not mean $x$ has two entries; it means $S=\operatorname{Span}\{v_1,v_2\}$
+for two independent vectors, each with five components.
+
+\begin{proof}
+Let $v_1,\dots,v_n$ be orthonormal eigenvectors for $\lambda_1\le\cdots\le\lambda_n$.
+
+\emph{The value $\lambda_k$ is reached.} For $S_0=\operatorname{Span}\{v_1,\dots,v_k\}$ the quotient of every
+vector is at most $\lambda_k$ (Rayleigh--Ritz computation), and $R_A(v_k)=\lambda_k$, so
+$\max_{S_0}R_A=\lambda_k$. Hence the minimum over $k$-dimensional subspaces is $\le\lambda_k$.
+
+\emph{It cannot be smaller.} Let $S$ be any $k$-dimensional subspace and
+$T=\operatorname{Span}\{v_k,\dots,v_n\}$, with $\dim T=n-k+1$. Since $\dim S+\dim T=n+1>n$, the subspaces
+$S$ and $T$ share a nonzero vector $x$. For $x\in T$ the quotient is at least $\lambda_k$, so
+$\max_{S}R_A\ge\lambda_k$. This proves the first formula.
+
+\emph{Second formula.} Apply the first formula to $-A$, whose eigenvalues are
+$-\lambda_n\le\cdots\le-\lambda_1$, so its $m$-th smallest is $-\lambda_{n-m+1}$ and $R_{-A}=-R_A$:
+\[
+-\lambda_{n-m+1}=\min_{\dim S=m}\max_SR_{-A}=-\max_{\dim S=m}\min_SR_A .
+\]
+Put $m=n-k+1$ to get $\lambda_k=\max_{\dim S=n-k+1}\min_SR_A$.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Formula & Subspace dimension & Operation\\
+\midrule
+First & $k$ & minimum of the maxima\\
+Second & $n-k+1$ & maximum of the minima\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Connection.} For $k=1$ the first formula gives $\lambda_1=\min_{x\ne0}R_A(x)$, and for $k=n$ the
+second (with $\dim S=1$) gives $\lambda_n=\max_{x\ne0}R_A(x)$. So Rayleigh--Ritz is the special case
+$k=1$ (and $k=n$) of Courant--Fischer.
+
+\begin{example}
+For $A=\operatorname{diag}(1,2,3)$ and $k=2$: the subspace $\operatorname{Span}\{e_1,e_2\}$ has
+$\max R_A=2$, while any other plane meets $\operatorname{Span}\{e_2,e_3\}$ in a vector with quotient $\ge2$.
+So $\min\max=2=\lambda_2$.
+\end{example}
+
+Uses: eigenvalue estimation and bounds, numerical linear algebra, principal component analysis,
+spectral graph theory and signal-subspace methods.

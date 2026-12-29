@@ -55,3 +55,24 @@ lower triangular, so $\Delta$ is diagonal (and real).
 
 This is stronger than ordinary diagonalization: the eigenvector matrix can be chosen with orthonormal
 columns (within a repeated eigenvalue, choose an orthonormal basis of its eigenspace).
+
+\section{Algebraic properties}
+
+Let $A,B$ be Hermitian.
+\begin{enumerate}
+\item $A+B$ is Hermitian, and $aA+bB$ is Hermitian for real $a,b$ (not for complex scalars:
+$(jA)^H=-jA$, see Chapter~\ref{ch:skew}).
+\item $A^k$ is Hermitian for every integer $k\ge0$; $A^{-1}$ is Hermitian if $A$ is invertible.
+\item $B^HB$ and $BB^H$ are Hermitian for any (even rectangular) $B$, and $B+B^H$ is Hermitian.
+\end{enumerate}
+\begin{proof}
+$(A+B)^H=A^H+B^H=A+B$; $(A^k)^H=(A^H)^k=A^k$; $(A^{-1})^H=(A^H)^{-1}=A^{-1}$;
+$(B^HB)^H=B^HB$; $(B+B^H)^H=B^H+B$.
+\end{proof}
+Note that $AB$ is Hermitian only when $AB=BA$.
+
+\textbf{Where Hermitian matrices occur.} Covariance and correlation matrices (the covariance matrix of a
+complex random vector is Hermitian, Chapter~\ref{ch:psd}), signal processing, quantum mechanics and
+optimization. Related classes: skew-Hermitian matrices (Chapter~\ref{ch:skew}), normal matrices
+(Chapter~\ref{ch:normal}, of which Hermitian matrices are a special case) and PSD matrices
+(Chapter~\ref{ch:psd}); the extreme eigenvalues are characterized in Chapter~\ref{ch:courant}.

@@ -1,0 +1,70 @@
+\chapter{Matrix Decompositions: Comparison and Formulas}
+\label{ch:decomp-summary}
+
+\section{Comparison of the decompositions}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.3cm}p{2.9cm}p{3.6cm}p{3.6cm}@{}}
+\toprule
+Decomposition & Form & Requirement & Main purpose\\
+\midrule
+Eigenvalue & $A=P\Lambda P^{-1}$ & diagonalizable square & eigenvalue analysis\\
+Unitary diagonalization & $A=U\Lambda U^H$ & normal & orthonormal eigenvectors\\
+Schur & $A=UTU^H$ & any square & triangular form, proofs\\
+Jordan & $A=SJS^{-1}$ & any square & non-diagonalizable matrices\\
+SVD & $A=U\Sigma V^H$ & any matrix & singular values, rank, MIMO\\
+QR & $A=QR$ & any $n\times m$, $n\ge m$ & least squares, stable algorithms\\
+Cholesky & $A=LL^H$ & Hermitian positive definite & efficient solving, sampling\\
+Hermitian--skew & $A=H+K$ & any square & separate the two parts\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Key facts}
+
+\begin{center}
+\begin{tabular}{@{}p{4.2cm}p{9cm}@{}}
+\toprule
+Topic & Result\\
+\midrule
+Hermitian & $A=A^H$: real eigenvalues, orthogonal eigenvectors, $A=U\Lambda U^H$\\
+Skew-Hermitian & $A^H=-A$: imaginary eigenvalues; $jA$ is Hermitian\\
+Decomposition & $A=H+K$, $H=\tfrac{A+A^H}2$, $K=\tfrac{A-A^H}2$ (unique)\\
+Normal & $A^HA=AA^H\iff A=U\Lambda U^H\iff HK=KH$\\
+Normal, Frobenius & $\sum|a_{ij}|^2=\sum|\lambda_i|^2\iff A$ normal\\
+PSD / PD & $x^HAx\ge0$ / $>0$; eigenvalues $\ge0$ / $>0$\\
+Gram matrix & $B^HB$ is PSD; PD iff $B$ has full column rank\\
+Rayleigh--Ritz & $\lambda_{\min}\le x^HAx/x^Hx\le\lambda_{\max}$\\
+Courant--Fischer & $\lambda_k=\min_{\dim S=k}\max_{S}R_A=\max_{\dim S=n-k+1}\min_{S}R_A$\\
+Jordan & $A=SJS^{-1}$; number of blocks of $\lambda$ is $\mathrm{GM}(\lambda)$, sum of their sizes is $\mathrm{AM}(\lambda)$\\
+Minimal polynomial & $m_A\mid p_A$; nonderogatory $\iff m_A=p_A$\\
+Commuting & $A$ nonderogatory, $AB=BA\Rightarrow B=p(A)$, $\deg p\le n-1$\\
+SVD & $A_{n\times m}=U_{n\times n}\Sigma_{n\times m}V^H_{m\times m}$; $\sigma_i=\sqrt{\lambda_i(A^HA)}$; rank $=\#\{\sigma_i>0\}$\\
+Cholesky & $A=LL^H$, $L$ lower triangular with positive diagonal\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Connections to understand, not just memorize}
+
+\begin{enumerate}
+\item \textbf{Hermitian versus normal.} Hermitian matrices have real eigenvalues; normal matrices may have
+complex ones. Both have a complete orthonormal eigenbasis.
+\item \textbf{PSD versus PD.} PSD allows zero eigenvalues, PD does not. This matters for covariance matrices
+and invertibility.
+\item \textbf{Rayleigh--Ritz versus Courant--Fischer.} The first gives the extreme eigenvalues; the second
+gives any eigenvalue through subspaces of fixed dimension.
+\item \textbf{Diagonalization versus Jordan form.} Diagonalization needs enough independent eigenvectors;
+Jordan form handles the case when there are not enough.
+\item \textbf{Derogatory versus nonderogatory.} This counts Jordan blocks per eigenvalue; it is not the same
+as being diagonalizable.
+\item \textbf{Eigenvalue decomposition versus SVD.} Eigenvalue decomposition describes square matrices by
+eigenvectors; the SVD also works for rectangular matrices and describes stretching along orthogonal
+directions.
+\item \textbf{SVD versus Cholesky.} SVD works for any matrix; Cholesky is a specialized, efficient
+factorization for positive definite matrices.
+\end{enumerate}
+
+Proofs worth practicing: the spectral theorem (Chapters~\ref{ch:hermitian} and \ref{ch:normal}),
+Rayleigh--Ritz, Courant--Fischer and the SVD.
